@@ -1,0 +1,188 @@
+{
+  "rieger": {
+    "n": 178,
+    "n_tp": 104,
+    "tp_rate": 0.5842696629213483,
+    "n_rule": 74,
+    "n_scenario": 0,
+    "by_source": {
+      "wazuh": 168,
+      "suricata": 10
+    },
+    "priority_crosstab": {
+      "critical": {
+        "critical": 1,
+        "high": 0,
+        "low": 4,
+        "medium": 0
+      },
+      "high": {
+        "critical": 0,
+        "high": 14,
+        "low": 11,
+        "medium": 0
+      },
+      "low": {
+        "critical": 0,
+        "high": 0,
+        "low": 136,
+        "medium": 0
+      },
+      "medium": {
+        "critical": 0,
+        "high": 0,
+        "low": 1,
+        "medium": 11
+      }
+    },
+    "top_rule_desc": [
+      {
+        "rule_desc": "Suspicious Windows cmd shell execution",
+        "n": 28,
+        "n_tp": 24,
+        "tp_rate": 0.8571428571428571
+      },
+      {
+        "rule_desc": "Windows command prompt started by an abnormal process",
+        "n": 18,
+        "n_tp": 15,
+        "tp_rate": 0.8333333333333334
+      },
+      {
+        "rule_desc": "Powershell process spawned powershell instance",
+        "n": 7,
+        "n_tp": 7,
+        "tp_rate": 1.0
+      },
+      {
+        "rule_desc": "Logon Failure - Unknown user or bad password",
+        "n": 4,
+        "n_tp": 1,
+        "tp_rate": 0.25
+      },
+      {
+        "rule_desc": "Executable file dropped in folder commonly used by malware",
+        "n": 4,
+        "n_tp": 0,
+        "tp_rate": 0.0
+      },
+      {
+        "rule_desc": "Possible abuse of Windows admin shares by binary dropped in Windows root folder by system process",
+        "n": 4,
+        "n_tp": 4,
+        "tp_rate": 1.0
+      },
+      {
+        "rule_desc": "New Windows Service Created to start from windows root path. Suspicious event as the binary may have been dropped using Windows Admin Shares.",
+        "n": 3,
+        "n_tp": 3,
+        "tp_rate": 1.0
+      },
+      {
+        "rule_desc": "Process loaded taskschd.dll module. May be used to create delayed malware execution",
+        "n": 3,
+        "n_tp": 0,
+        "tp_rate": 0.0
+      },
+      {
+        "rule_desc": "Scripting file created under Windows Temp or User folder",
+        "n": 3,
+        "n_tp": 0,
+        "tp_rate": 0.0
+      },
+      {
+        "rule_desc": "Powershell process spawned Windows command shell instance",
+        "n": 3,
+        "n_tp": 3,
+        "tp_rate": 1.0
+      }
+    ]
+  },
+  "ait": {
+    "n": 184874,
+    "n_tp": 659,
+    "tp_rate": 0.003564589936930017,
+    "n_rule": 31,
+    "n_scenario": 8,
+    "by_source": {
+      "wazuh": 100138,
+      "suricata": 84736
+    },
+    "priority_crosstab": {
+      "low": {
+        "critical": 32,
+        "high": 1,
+        "low": 172542,
+        "medium": 522
+      },
+      "medium": {
+        "critical": 0,
+        "high": 0,
+        "low": 11673,
+        "medium": 104
+      }
+    },
+    "top_rule_desc": [
+      {
+        "rule_desc": "IDS event.",
+        "n": 52701,
+        "n_tp": 0,
+        "tp_rate": 0.0
+      },
+      {
+        "rule_desc": "Suricata: Alert - SURICATA TLS invalid record/traffic",
+        "n": 31384,
+        "n_tp": 0,
+        "tp_rate": 0.0
+      },
+      {
+        "rule_desc": "Suricata: Alert - SURICATA TLS invalid handshake message",
+        "n": 31368,
+        "n_tp": 0,
+        "tp_rate": 0.0
+      },
+      {
+        "rule_desc": "Dovecot Authentication Success.",
+        "n": 29916,
+        "n_tp": 0,
+        "tp_rate": 0.0
+      },
+      {
+        "rule_desc": "Suricata: Alert - ET INFO Observed DNS Query to .biz TLD",
+        "n": 19947,
+        "n_tp": 0,
+        "tp_rate": 0.0
+      },
+      {
+        "rule_desc": "Multiple IDS alerts for same id.",
+        "n": 7036,
+        "n_tp": 0,
+        "tp_rate": 0.0
+      },
+      {
+        "rule_desc": "ClamAV database update",
+        "n": 3617,
+        "n_tp": 0,
+        "tp_rate": 0.0
+      },
+      {
+        "rule_desc": "Multiple IDS events from same source ip.",
+        "n": 2362,
+        "n_tp": 0,
+        "tp_rate": 0.0
+      },
+      {
+        "rule_desc": "Multiple IDS alerts for same id (ignoring now this id).",
+        "n": 1458,
+        "n_tp": 0,
+        "tp_rate": 0.0
+      },
+      {
+        "rule_desc": "Suricata: Alert - ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management",
+        "n": 1414,
+        "n_tp": 0,
+        "tp_rate": 0.0
+      }
+    ]
+  }
+}

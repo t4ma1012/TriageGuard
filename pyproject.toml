@@ -1,0 +1,31 @@
+[project]
+name = "soc-alert-llm"
+version = "0.1.0"
+description = "T30: LLM-based SOC alert classification and prioritisation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "jsonschema>=4.26.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "pyarrow>=26.0.1",
+    "pyyaml>=6.0.4",
+    "requests>=2.34.2",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "streamlit>=1.67.0",
+    "tabulate>=0.10.0",
+    "xgboost>=3.4.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

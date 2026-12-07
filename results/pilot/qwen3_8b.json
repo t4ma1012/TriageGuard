@@ -1,0 +1,24 @@
+{
+ "k0": {
+  "n": 20,
+  "valid_first": 1.0,
+  "fallback": 0,
+  "acc_tp": 0.65,
+  "prompt_tokens_mean": 716.15,
+  "prefill_s_mean": 11.3952935499,
+  "gen_s_mean": 27.27840835,
+  "wall_s_p50": 36.60495904700019,
+  "wall_s_p95": 67.12029050130027
+ },
+ "k4": {
+  "n": 20,
+  "valid_first": 1.0,
+  "fallback": 0,
+  "acc_tp": 0.75,
+  "prompt_tokens_mean": 2020.15,
+  "prefill_s_mean": 15.67583234995,
+  "gen_s_mean": 28.320675850000004,
+  "wall_s_p50": 40.6504871344996,
+  "wall_s_p95": 68.71027214760036
+ }
+}

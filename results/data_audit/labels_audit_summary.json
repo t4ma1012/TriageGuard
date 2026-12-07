@@ -1,0 +1,114 @@
+{
+ "rater": "v1–v2: Claude chấm mù, người dùng đã duyệt 2026-11-29. v3: 3 LLM chấm mù (Claude, GPT-6.1-sol qua Codex, Gemini Hydrogen); KHÔNG có người duyệt (người dùng chọn không chấm tay, 2026-12-03).",
+ "v1_labels_seed42": {
+  "TP": {
+   "agree": 35,
+   "n": 49
+  },
+  "FP_in_window": {
+   "agree": 25,
+   "n": 25
+  },
+  "FP_outside": {
+   "agree": 25,
+   "n": 25
+  },
+  "unsure": 1,
+  "note": "14 lỗi đều là Suricata 'Generic Protocol Command Decode' (TLS lỗi) → thêm luật protocol_anomaly"
+ },
+ "v2_labels_seed7": {
+  "TP": {
+   "agree": 48,
+   "n": 49,
+   "precision": 0.98,
+   "wilson95": [
+    0.893,
+    0.996
+   ]
+  },
+  "FP_in_window": {
+   "agree": 22,
+   "n": 24,
+   "wilson95": [
+    0.742,
+    0.977
+   ]
+  },
+  "FP_outside": {
+   "agree": 25,
+   "n": 25,
+   "wilson95": [
+    0.867,
+    1.0
+   ]
+  },
+  "unsure": 2,
+  "disagreements": {
+   "A082": "nhãn TP, Claude FP: DNS .biz từ IP attacker (cũng xuất hiện ngoài pha)",
+   "A076": "nhãn FP (protocol_anomaly), Claude TP: TLS SSLv2 từ IP attacker khi quét",
+   "A098": "nhãn FP (protocol_anomaly), Claude TP: SMTP lỗi do attacker quét cổng"
+  },
+  "verdict": "đạt ngưỡng precision TP ≥ 0.9; luật protocol_anomaly bỏ sót một ít TP thật lúc quét (hạn chế)"
+ },
+ "sources": [
+  "results/data_audit/labels_audit_claude_v1.csv",
+  "results/data_audit/labels_audit_claude_v2.csv",
+  "audit_key_v1.csv",
+  "audit_key_v2.csv",
+  "results/data_audit/labels_audit_claude_v3.csv",
+  "audit_key_v3.csv",
+  "results/data_audit/labels_audit_codex_v3.csv",
+  "results/data_audit/labels_audit_gemini_v3.csv",
+  "results/data_audit/audit_v3_llm_rater_prompt.txt"
+ ],
+ "v3_labels_seed11": {
+  "TP": {
+   "agree": 50,
+   "n": 50,
+   "wilson95": [
+    0.929,
+    1.0
+   ]
+  },
+  "FP_in_window": {
+   "agree": 25,
+   "n": 25,
+   "wilson95": [
+    0.867,
+    1.0
+   ]
+  },
+  "FP_outside": {
+   "agree": 25,
+   "n": 25,
+   "wilson95": [
+    0.867,
+    1.0
+   ]
+  },
+  "unsure": 1,
+  "note": "Đồng ý gần tuyệt đối chỉ cho thấy nhãn nhất quán với bằng chứng trong bản xem (pha tấn công, IP attacker, loại rule) và hướng dẫn chấm; người chấm thấy cùng loại bằng chứng mà luật gán nhãn dùng. Không phải kiểm chứng độc lập bằng con người hay ground truth.",
+  "raters": {
+   "claude": {
+    "TP": "50/50",
+    "FP": "50/50",
+    "unsure": 0
+   },
+   "gpt-6.1-sol": {
+    "TP": "49/49",
+    "FP": "49/49",
+    "unsure": 2
+   },
+   "gemini-4-hydrogen-high": {
+    "TP": "49/49",
+    "FP": "49/49",
+    "unsure": 2
+   },
+   "pairwise_agreement": "98/98 trên các alert cả hai bên quyết định (kappa 1.0)",
+   "unsure_items": [
+    "A001",
+    "A031"
+   ]
+  }
+ }
+}

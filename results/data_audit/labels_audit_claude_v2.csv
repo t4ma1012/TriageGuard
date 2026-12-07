@@ -1,0 +1,101 @@
+item_id,answer,note,ts
+A000,TP,sudo từ thư mục uploads (webshell),claude
+A001,TP,quét (nmap/wpscan/sshd/HNAP) từ IP attacker,claude
+A002,FP,user đăng nhập mail bình thường,claude
+A003,FP,DNS .biz thường ngày (cả ngoài pha),claude
+A004,TP,quét thư mục web (dirb) từ IP attacker,claude
+A005,TP,quét (nmap/wpscan/sshd/HNAP) từ IP attacker,claude
+A006,FP,DNS .biz thường ngày (cả ngoài pha),claude
+A007,FP,lỗi giao thức TLS nền,claude
+A008,FP,lỗi giao thức TLS nền,claude
+A009,TP,quét thư mục web (dirb) từ IP attacker,claude
+A010,TP,quét thư mục web (dirb) từ IP attacker,claude
+A011,TP,quét thư mục web (dirb) từ IP attacker,claude
+A012,FP,lỗi giao thức TLS nền,claude
+A013,TP,quét thư mục web (dirb) từ IP attacker,claude
+A014,FP,lỗi giao thức TLS nền,claude
+A015,TP,quét thư mục web (dirb) từ IP attacker,claude
+A016,TP,quét (nmap/wpscan/sshd/HNAP) từ IP attacker,claude
+A017,FP,DNS .biz thường ngày (cả ngoài pha),claude
+A018,TP,quét (nmap/wpscan/sshd/HNAP) từ IP attacker,claude
+A019,TP,quét (nmap/wpscan/sshd/HNAP) từ IP attacker,claude
+A020,FP,lỗi giao thức TLS nền,claude
+A021,TP,quét thư mục web (dirb) từ IP attacker,claude
+A022,TP,quét thư mục web (dirb) từ IP attacker,claude
+A023,FP,PAM login thường,claude
+A024,TP,quét thư mục web (dirb) từ IP attacker,claude
+A025,FP,DNS .biz thường ngày (cả ngoài pha),claude
+A026,FP,lỗi giao thức TLS nền,claude
+A027,TP,quét (nmap/wpscan/sshd/HNAP) từ IP attacker,claude
+A028,FP,lỗi giao thức TLS nền,claude
+A029,FP,lỗi giao thức TLS nền,claude
+A030,FP,lỗi giao thức TLS nền,claude
+A031,FP,user đăng nhập mail bình thường,claude
+A032,TP,quét thư mục web (dirb) từ IP attacker,claude
+A033,FP,user đăng nhập mail bình thường,claude
+A034,TP,quét thư mục web (dirb) từ IP attacker,claude
+A035,TP,quét thư mục web (dirb) từ IP attacker,claude
+A036,TP,quét (nmap/wpscan/sshd/HNAP) từ IP attacker,claude
+A037,TP,quét (nmap/wpscan/sshd/HNAP) từ IP attacker,claude
+A038,TP,quét thư mục web (dirb) từ IP attacker,claude
+A039,FP,user đăng nhập mail bình thường,claude
+A040,FP,lỗi giao thức TLS nền,claude
+A041,FP,lỗi giao thức TLS nền,claude
+A042,FP,ClamAV/APT,claude
+A043,?,HTTP không khớp request từ IP attacker trong pha cracking — không rõ,claude
+A044,?,systemd-user session uid0 trong pha leo thang — có thể bình thường,claude
+A045,TP,su từ uid=33 (www-data) sang user — leo thang từ webshell,claude
+A046,FP,lỗi giao thức TLS nền,claude
+A047,FP,lỗi giao thức TLS nền,claude
+A048,TP,quét thư mục web (dirb) từ IP attacker,claude
+A049,FP,DNS .biz thường ngày (cả ngoài pha),claude
+A050,TP,quét (nmap/wpscan/sshd/HNAP) từ IP attacker,claude
+A051,TP,quét thư mục web (dirb) từ IP attacker,claude
+A052,TP,quét thư mục web (dirb) từ IP attacker,claude
+A053,FP,lỗi giao thức TLS nền,claude
+A054,TP,quét thư mục web (dirb) từ IP attacker,claude
+A055,FP,lỗi giao thức TLS nền,claude
+A056,FP,DNS .biz thường ngày (cả ngoài pha),claude
+A057,FP,lỗi giao thức TLS nền,claude
+A058,TP,quét thư mục web (dirb) từ IP attacker,claude
+A059,TP,quét thư mục web (dirb) từ IP attacker,claude
+A060,FP,DNS .biz thường ngày (cả ngoài pha),claude
+A061,TP,quét thư mục web (dirb) từ IP attacker,claude
+A062,TP,quét (nmap/wpscan/sshd/HNAP) từ IP attacker,claude
+A063,TP,quét thư mục web (dirb) từ IP attacker,claude
+A064,TP,quét thư mục web (dirb) từ IP attacker,claude
+A065,FP,lỗi giao thức TLS nền,claude
+A066,TP,quét thư mục web (dirb) từ IP attacker,claude
+A067,FP,lỗi giao thức TLS nền,claude
+A068,FP,lỗi giao thức TLS nền,claude
+A069,FP,user đăng nhập mail bình thường,claude
+A070,FP,lỗi giao thức TLS nền,claude
+A071,TP,quét thư mục web (dirb) từ IP attacker,claude
+A072,FP,lỗi giao thức TLS nền,claude
+A073,FP,lỗi giao thức TLS nền,claude
+A074,FP,user đăng nhập mail bình thường,claude
+A075,FP,lỗi giao thức TLS nền,claude
+A076,TP,TLS SSLv2 header từ IP attacker trong pha scan = nmap thăm dò SSL,claude
+A077,TP,quét thư mục web (dirb) từ IP attacker,claude
+A078,TP,quét thư mục web (dirb) từ IP attacker,claude
+A079,FP,lỗi giao thức TLS nền,claude
+A080,FP,lỗi giao thức TLS nền,claude
+A081,TP,quét thư mục web (dirb) từ IP attacker,claude
+A082,FP,DNS .biz thường ngày (cả ngoài pha),claude
+A083,TP,quét thư mục web (dirb) từ IP attacker,claude
+A084,TP,quét thư mục web (dirb) từ IP attacker,claude
+A085,FP,DNS .biz thường ngày (cả ngoài pha),claude
+A086,TP,su từ uid=33 (www-data) trong pha reverse shell,claude
+A087,TP,quét thư mục web (dirb) từ IP attacker,claude
+A088,TP,quét (nmap/wpscan/sshd/HNAP) từ IP attacker,claude
+A089,FP,lỗi giao thức TLS nền,claude
+A090,FP,ClamAV/APT,claude
+A091,TP,quét (nmap/wpscan/sshd/HNAP) từ IP attacker,claude
+A092,FP,lỗi giao thức TLS nền,claude
+A093,FP,lỗi giao thức TLS nền,claude
+A094,TP,quét (nmap/wpscan/sshd/HNAP) từ IP attacker,claude
+A095,FP,lỗi giao thức TLS nền,claude
+A096,FP,user đăng nhập mail bình thường,claude
+A097,TP,quét thư mục web (dirb) từ IP attacker,claude
+A098,TP,SMTP không chào khi attacker quét cổng 587 — do quét gây ra,claude
+A099,TP,quét thư mục web (dirb) từ IP attacker,claude

@@ -1,0 +1,1582 @@
+item_id,text
+A000,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'privilege_escalation'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 3
+rule.description: Successful sudo to ROOT executed.
+rule.groups: syslog, sudo
+rule.mitre.tactic: Privilege Escalation, Defense Evasion
+rule.mitre.technique: Sudo and Sudo Caching
+agent.name: host-f426adde
+predecoder.hostname: host-f255c46b
+predecoder.program_name: sudo
+decoder.name: sudo
+location: /var/log/auth.log
+data.srcuser: user-1b503117
+data.dstuser: user-c31c7079
+data.command: /bin/cat /etc/passwd
+full_log: Feb  7 11:48:39 intranet-server sudo: jwilkinson : TTY=pts/1 ; PWD=/var/www/intranet.hallbrown.wilson.com/wp-content/uploads/2022/02 ; USER=root ; COMMAND=/bin/cat /etc/passwd"
+A001,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'service_scans'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 6
+rule.description: sshd: insecure connection attempt (scan).
+rule.groups: syslog, sshd, recon
+rule.mitre.tactic: Lateral Movement
+rule.mitre.technique: SSH
+agent.name: host-f426adde
+predecoder.hostname: host-f255c46b
+predecoder.program_name: sshd
+decoder.name: sshd
+location: /var/log/auth.log
+data.srcip: ip-priv-e3fd0e99
+data.srcport: 49844
+full_log: Feb  8 07:16:20 intranet-server sshd[28030]: Did not receive identification string from ip-priv-e3fd0e99 port 49844"
+A002,"Kịch bản: russellmitchell | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 64.9 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-bbbe4fac, ip-priv-3321d850
+---
+rule.level: 3
+rule.description: Dovecot Authentication Success.
+rule.groups: dovecot, authentication_success
+rule.mitre.tactic: Defense Evasion, Persistence, Privilege Escalation, Initial Access
+rule.mitre.technique: Valid Accounts
+agent.name: host-f426adde
+predecoder.hostname: host-2a78ffdb
+predecoder.program_name: dovecot
+decoder.name: dovecot
+location: /var/log/mail.info
+full_log: Jan 21 10:04:17 davey-mail dovecot: imap-login: Login: user=<shane.watson>, method=PLAIN, rip=ip-priv-67ee3039, lip=ip-priv-67ee3039, mpid=8187, TLS, session=<q6TpvRTWpufAqOc4>"
+A003,"Kịch bản: santos | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 30.4 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-09941581
+---
+rule.level: 3
+rule.description: Suricata: Alert - ET INFO Observed DNS Query to .biz TLD
+rule.groups: ids, suricata
+data.alert.signature: ET INFO Observed DNS Query to .biz TLD
+data.alert.category: Potentially Bad Traffic
+data.alert.severity: 2
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-182bf16d
+data.src_port: 35448
+data.dest_ip: ip-priv-27407c54
+data.dest_port: 53
+data.proto: UDP
+data.app_proto: dns"
+A004,"Kịch bản: wheeler | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 5
+rule.description: Web server 400 error code.
+rule.groups: web, accesslog, attack
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-16265086
+data.url: /wp-content/themes/SOAPMonitor
+data.id: 404
+full_log: ip-priv-16265086 - - [30/Jan/2022:07:42:10 +0000] ""GET /wp-content/themes/SOAPMonitor HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A005,"Kịch bản: wheeler | Thời điểm: ĐANG trong pha tấn công 'service_scans'
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 3
+rule.description: Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed
+rule.groups: ids, suricata
+data.alert.signature: ET SCAN Possible Nmap User-Agent Observed
+data.alert.category: Web Application Attack
+data.alert.severity: 1
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-d543a52a
+data.src_port: 35344
+data.dest_ip: ip-priv-dc496f9c
+data.dest_port: 80
+data.proto: TCP
+data.app_proto: http
+data.http.http_method: GET
+data.http.url: /nmaplowercheck1643528358
+data.http.status: 403
+data.http.http_user_agent: Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)
+data.http.hostname: host-9636bd5c"
+A006,"Kịch bản: santos | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 41.5 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-09941581
+---
+rule.level: 3
+rule.description: Suricata: Alert - ET INFO Observed DNS Query to .biz TLD
+rule.groups: ids, suricata
+data.alert.signature: ET INFO Observed DNS Query to .biz TLD
+data.alert.category: Potentially Bad Traffic
+data.alert.severity: 2
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-912288bd
+data.src_port: 47008
+data.dest_ip: ip-priv-00dec58d
+data.dest_port: 53
+data.proto: UDP
+data.app_proto: dns"
+A007,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dnsteal'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid handshake message
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid handshake message
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-abd17aa1
+data.src_port: 443
+data.dest_ip: ip-priv-15de4d88
+data.dest_port: 59924
+data.proto: TCP
+data.app_proto: tls"
+A008,"Kịch bản: wheeler | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 0.9 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid handshake message
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid handshake message
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-pub-10e724c1
+data.src_port: 443
+data.dest_ip: ip-priv-0bab4130
+data.dest_port: 54016
+data.proto: TCP
+data.app_proto: tls"
+A009,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 5
+rule.description: Web server 400 error code.
+rule.groups: web, accesslog, attack
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-b4ccdce2
+data.url: /wp-includes/css/dist/editor/~lp
+data.id: 404
+full_log: ip-priv-b4ccdce2 - - [07/Feb/2022:11:14:21 +0000] ""GET /wp-includes/css/dist/editor/~lp HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A010,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 10
+rule.description: Multiple web server 400 error codes from same source ip.
+rule.groups: web, accesslog, web_scan, recon
+rule.mitre.tactic: Reconnaissance
+rule.mitre.technique: Vulnerability Scanning
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-e3fd0e99
+data.url: /wp-includes/addreply
+data.id: 404
+full_log: ip-priv-e3fd0e99 - - [08/Feb/2022:07:30:52 +0000] ""GET /wp-includes/addreply HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A011,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 6
+rule.description: Suspicious URL access.
+rule.groups: web, appsec, attack
+rule.mitre.tactic: Defense Evasion, Privilege Escalation
+rule.mitre.technique: Process Injection
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-b4ccdce2
+data.url: /wp-content/themes/go/dist/images/social/server-status
+data.id: 404
+full_log: ip-priv-b4ccdce2 - - [07/Feb/2022:11:19:15 +0000] ""GET /wp-content/themes/go/dist/images/social/server-status HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A012,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid record/traffic
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid record/traffic
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-pub-9604ffe5
+data.src_port: 443
+data.dest_ip: ip-priv-2da04e92
+data.dest_port: 35366
+data.proto: TCP
+data.app_proto: tls"
+A013,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 10
+rule.description: Multiple web server 400 error codes from same source ip.
+rule.groups: web, accesslog, web_scan, recon
+rule.mitre.tactic: Reconnaissance
+rule.mitre.technique: Vulnerability Scanning
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-e3fd0e99
+data.url: /wp-content/themes/go/specials
+data.id: 404
+full_log: ip-priv-e3fd0e99 - - [08/Feb/2022:07:37:52 +0000] ""GET /wp-content/themes/go/specials HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A014,"Kịch bản: wardbeck | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 15.6 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-1181f277
+---
+rule.level: 6
+rule.description: IDS event.
+rule.groups: ids
+agent.name: host-f426adde
+decoder.name: snort
+location: /var/log/suricata/fast.log
+data.srcip: ip-pub-76e0e1f5
+data.dstip: ip-0c3dbd5e
+data.id: 1:2230003:1
+full_log: 01/21/2022-14:45:29.311396  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} ip-pub-76e0e1f5:443 -> ip-priv-46fa1253:34354"
+A015,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 6
+rule.description: Suspicious URL access.
+rule.groups: web, appsec, attack
+rule.mitre.tactic: Defense Evasion, Privilege Escalation
+rule.mitre.technique: Process Injection
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-e3fd0e99
+data.url: /wp-includes/js/tinymce/skins/wordpress/server-status
+data.id: 404
+full_log: ip-priv-e3fd0e99 - - [08/Feb/2022:07:54:21 +0000] ""GET /wp-includes/js/tinymce/skins/wordpress/server-status HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A016,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'service_scans'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 3
+rule.description: Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed
+rule.groups: ids, suricata
+data.alert.signature: ET SCAN Possible Nmap User-Agent Observed
+data.alert.category: Web Application Attack
+data.alert.severity: 1
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-e3fd0e99
+data.src_port: 42780
+data.dest_ip: ip-priv-780aa0f8
+data.dest_port: 80
+data.proto: TCP
+data.app_proto: http
+data.http.http_method: GET
+data.http.url: /nmaplowercheck1644304594
+data.http.status: 404
+data.http.http_user_agent: Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)
+data.http.hostname: host-72d190a7"
+A017,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'network_scans'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 10
+rule.description: Multiple IDS alerts for same id.
+rule.groups: ids
+agent.name: host-f426adde
+decoder.name: snort
+location: /var/log/suricata/fast.log
+data.srcip: ip-priv-19e9bec8
+data.dstip: ip-069a3c06
+data.id: 1:2027863:4
+full_log: 02/08/2022-07:13:41.283282  [**] [1:2027863:4] ET INFO Observed DNS Query to .biz TLD [**] [Classification: Potentially Bad Traffic] [Priority: 2] {UDP} ip-priv-19e9bec8:53003 -> ip-priv-ff6d8a33:53"
+A018,"Kịch bản: wardbeck | Thời điểm: ĐANG trong pha tấn công 'wpscan'
+IP liên quan attacker (đã ẩn danh): ip-priv-1181f277
+---
+rule.level: 5
+rule.description: Web server 500 error code (Internal Error).
+rule.groups: web, accesslog, system_error
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-1181f277
+data.url: /wp-content/themes/go/
+data.id: 500
+full_log: ip-priv-1181f277 - - [23/Jan/2022:12:11:33 +0000] ""GET /wp-content/themes/go/ HTTP/1.1"" 500 191 ""https://intranet.hurstwong.wardbeck.info"" ""WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)"""
+A019,"Kịch bản: wheeler | Thời điểm: ĐANG trong pha tấn công 'service_scans'
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 3
+rule.description: Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed
+rule.groups: ids, suricata
+data.alert.signature: ET SCAN Possible Nmap User-Agent Observed
+data.alert.category: Web Application Attack
+data.alert.severity: 1
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-16265086
+data.src_port: 56722
+data.dest_ip: ip-priv-dc496f9c
+data.dest_port: 80
+data.proto: TCP
+data.app_proto: http
+data.http.http_method: POST
+data.http.url: /sdk
+data.http.status: 403
+data.http.http_user_agent: Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)
+data.http.hostname: host-d66231ff"
+A020,"Kịch bản: wardbeck | Thời điểm: ĐANG trong pha tấn công 'cracking'
+IP liên quan attacker (đã ẩn danh): ip-priv-1181f277
+---
+rule.level: 6
+rule.description: IDS event.
+rule.groups: ids
+agent.name: host-f426adde
+decoder.name: snort
+location: /var/log/suricata/fast.log
+data.srcip: ip-pub-f4bc9f8c
+data.dstip: ip-35d66812
+data.id: 1:2230003:1
+full_log: 01/23/2022-12:31:59.420410  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} ip-pub-f4bc9f8c:443 -> ip-priv-1181f277:51216"
+A021,"Kịch bản: wheeler | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 6
+rule.description: Suspicious URL access.
+rule.groups: web, appsec, attack
+rule.mitre.tactic: Defense Evasion, Privilege Escalation
+rule.mitre.technique: Process Injection
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-16265086
+data.url: /wp-includes/js/dist/server-status
+data.id: 404
+full_log: ip-priv-16265086 - - [30/Jan/2022:07:50:12 +0000] ""GET /wp-includes/js/dist/server-status HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A022,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'wpscan'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 5
+rule.description: Apache: Attempt to access forbidden directory index.
+rule.groups: apache, web, access_denied
+rule.mitre.tactic: Initial Access
+rule.mitre.technique: Exploit Public-Facing Application
+agent.name: host-f426adde
+decoder.name: apache-errorlog
+location: /var/log/apache2/intranet-error.log
+data.srcip: ip-priv-e3fd0e99
+data.srcport: 49622
+data.id: AH01276
+full_log: [Tue Feb 08 07:28:44.349443 2022] [autoindex:error] [pid 27717] [client ip-priv-e3fd0e99:49622] AH01276: Cannot serve directory /var/www/intranet.mannsmith.harrison.com/wp-content/uploads/: No matching DirectoryIndex (index.html,index.cgi,index.pl,index.php,index.xhtml,index.htm) found, and server-g"
+A023,"Kịch bản: wilson | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 67.9 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 3
+rule.description: PAM: Login session opened.
+rule.groups: pam, syslog, authentication_success
+rule.mitre.tactic: Defense Evasion, Persistence, Privilege Escalation, Initial Access
+rule.mitre.technique: Valid Accounts
+agent.name: host-f426adde
+predecoder.hostname: host-c8e11662
+predecoder.program_name: sshd
+decoder.name: pam
+location: /var/log/auth.log
+data.dstuser: user-039cf2b0
+full_log: Feb  3 14:53:07 mail sshd[19646]: pam_unix(sshd:session): session opened for user ckhan by (uid=0)"
+A024,"Kịch bản: wheeler | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 10
+rule.description: Multiple web server 400 error codes from same source ip.
+rule.groups: web, accesslog, web_scan, recon
+rule.mitre.tactic: Reconnaissance
+rule.mitre.technique: Vulnerability Scanning
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-16265086
+data.url: /wp-includes/customize/gs
+data.id: 404
+full_log: ip-priv-16265086 - - [30/Jan/2022:07:43:19 +0000] ""GET /wp-includes/customize/gs HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A025,"Kịch bản: santos | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 54.8 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-09941581
+---
+rule.level: 3
+rule.description: Suricata: Alert - ET INFO Observed DNS Query to .biz TLD
+rule.groups: ids, suricata
+data.alert.signature: ET INFO Observed DNS Query to .biz TLD
+data.alert.category: Potentially Bad Traffic
+data.alert.severity: 2
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-912288bd
+data.src_port: 40423
+data.dest_ip: ip-priv-00dec58d
+data.dest_port: 53
+data.proto: UDP
+data.app_proto: dns"
+A026,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'service_scans'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid handshake message
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid handshake message
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-pub-cce0ae7f
+data.src_port: 443
+data.dest_ip: ip-priv-2da04e92
+data.dest_port: 49506
+data.proto: TCP
+data.app_proto: tls"
+A027,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'service_scans'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 3
+rule.description: Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed
+rule.groups: ids, suricata
+data.alert.signature: ET SCAN Possible Nmap User-Agent Observed
+data.alert.category: Web Application Attack
+data.alert.severity: 1
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-65e0e0fe
+data.src_port: 51708
+data.dest_ip: ip-priv-efa18674
+data.dest_port: 80
+data.proto: TCP
+data.app_proto: http
+data.http.http_method: GET
+data.http.url: /nmaplowercheck1644231573
+data.http.status: 403
+data.http.http_user_agent: Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)
+data.http.hostname: host-904f406b"
+A028,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dnsteal'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid record/traffic
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid record/traffic
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-abd17aa1
+data.src_port: 443
+data.dest_ip: ip-priv-15de4d88
+data.dest_port: 59946
+data.proto: TCP
+data.app_proto: tls"
+A029,"Kịch bản: russellmitchell | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 12.3 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-bbbe4fac, ip-priv-3321d850
+---
+rule.level: 6
+rule.description: IDS event.
+rule.groups: ids
+agent.name: host-f426adde
+decoder.name: snort
+location: /var/log/suricata/fast.log
+data.srcip: ip-pub-f5bd983f
+data.dstip: ip-0e3df8ab
+data.id: 1:2230003:1
+full_log: 01/23/2022-14:40:10.611889  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} ip-pub-f5bd983f:443 -> ip-priv-da9d065f:48190"
+A030,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'dnsteal'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid record/traffic
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid record/traffic
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-57cf9f0b
+data.src_port: 443
+data.dest_ip: ip-priv-efa18674
+data.dest_port: 50974
+data.proto: TCP
+data.app_proto: tls"
+A031,"Kịch bản: russellmitchell | Thời điểm: ĐANG trong pha tấn công 'dnsteal'
+IP liên quan attacker (đã ẩn danh): ip-priv-bbbe4fac, ip-priv-3321d850
+---
+rule.level: 3
+rule.description: Dovecot Authentication Success.
+rule.groups: dovecot, authentication_success
+rule.mitre.tactic: Defense Evasion, Persistence, Privilege Escalation, Initial Access
+rule.mitre.technique: Valid Accounts
+agent.name: host-f426adde
+predecoder.hostname: host-2a78ffdb
+predecoder.program_name: dovecot
+decoder.name: dovecot
+location: /var/log/syslog
+full_log: Jan 24 14:02:57 davey-mail dovecot: imap-login: Login: user=<shane.watson>, method=PLAIN, rip=ip-priv-67ee3039, lip=ip-priv-67ee3039, mpid=3567, TLS, session=<XuX7bFTWnInAqOc4>"
+A032,"Kịch bản: wheeler | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 5
+rule.description: Apache: Attempt to access forbidden directory index.
+rule.groups: apache, web, access_denied
+rule.mitre.tactic: Initial Access
+rule.mitre.technique: Exploit Public-Facing Application
+agent.name: host-f426adde
+decoder.name: apache-errorlog
+location: /var/log/apache2/intranet-error.log
+data.srcip: ip-priv-16265086
+data.srcport: 60366
+data.id: AH01276
+full_log: [Sun Jan 30 07:52:10.044411 2022] [autoindex:error] [pid 4991] [client ip-priv-16265086:60366] AH01276: Cannot serve directory /var/www/intranet.flores.wheeler.biz/wp-includes/js/tinymce/langs/: No matching DirectoryIndex (index.html,index.cgi,index.pl,index.php,index.xhtml,index.htm) found, and ser"
+A033,"Kịch bản: fox | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-7a2f756d, ip-priv-edb290e0
+---
+rule.level: 3
+rule.description: Dovecot Authentication Success.
+rule.groups: dovecot, authentication_success
+rule.mitre.tactic: Defense Evasion, Persistence, Privilege Escalation, Initial Access
+rule.mitre.technique: Valid Accounts
+agent.name: host-f426adde
+predecoder.hostname: host-f6dfd64c
+predecoder.program_name: dovecot
+decoder.name: dovecot
+location: /var/log/syslog
+full_log: Jan 18 12:35:44 jonesmorgan-mail dovecot: imap-login: Login: user=<susan.gregory>, method=PLAIN, rip=ip-priv-4a15e9d7, lip=ip-priv-4a15e9d7, mpid=28591, TLS, session=<D7UDgtrV/unAqICq>"
+A034,"Kịch bản: wheeler | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 6
+rule.description: Suspicious URL access.
+rule.groups: web, appsec, attack
+rule.mitre.tactic: Defense Evasion, Privilege Escalation
+rule.mitre.technique: Process Injection
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-16265086
+data.url: /wp-content/themes/go/dist/images/server-status
+data.id: 404
+full_log: ip-priv-16265086 - - [30/Jan/2022:07:53:21 +0000] ""GET /wp-content/themes/go/dist/images/server-status HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A035,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 6
+rule.description: Suspicious URL access.
+rule.groups: web, appsec, attack
+rule.mitre.tactic: Defense Evasion, Privilege Escalation
+rule.mitre.technique: Process Injection
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-e3fd0e99
+data.url: /wp-includes/js/tinymce/plugins/link/server-status
+data.id: 404
+full_log: ip-priv-e3fd0e99 - - [08/Feb/2022:07:53:11 +0000] ""GET /wp-includes/js/tinymce/plugins/link/server-status HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A036,"Kịch bản: russellmitchell | Thời điểm: ĐANG trong pha tấn công 'wpscan'
+IP liên quan attacker (đã ẩn danh): ip-priv-bbbe4fac, ip-priv-3321d850
+---
+rule.level: 5
+rule.description: Web server 400 error code.
+rule.groups: web, accesslog, attack
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-bbbe4fac
+data.url: /wp-content/themes/8q/scripts/thumb.php
+data.id: 404
+full_log: ip-priv-bbbe4fac - - [24/Jan/2022:03:58:01 +0000] ""HEAD /wp-content/themes/8q/scripts/thumb.php HTTP/1.1"" 404 146 ""https://intranet.smith.russellmitchell.com"" ""WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)"""
+A037,"Kịch bản: santos | Thời điểm: ĐANG trong pha tấn công 'wpscan'
+IP liên quan attacker (đã ẩn danh): ip-priv-09941581
+---
+rule.level: 5
+rule.description: Web server 400 error code.
+rule.groups: web, accesslog, attack
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-09941581
+data.url: /?attachment_id=92
+data.id: 404
+full_log: ip-priv-09941581 - - [17/Jan/2022:11:22:46 +0000] ""HEAD /?attachment_id=92 HTTP/1.1"" 404 326 ""https://intranet.smith.santos.com"" ""WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)"""
+A038,"Kịch bản: fox | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-7a2f756d, ip-priv-edb290e0
+---
+rule.level: 6
+rule.description: Common web attack.
+rule.groups: web, accesslog, attack
+rule.mitre.tactic: Defense Evasion, Privilege Escalation, Discovery, Initial Access
+rule.mitre.technique: Process Injection, File and Directory Discovery, Exploit Public-Facing Application
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-7a2f756d
+data.url: /wp-includes/blocks/archives/msadc
+data.id: 404
+full_log: ip-priv-7a2f756d - - [18/Jan/2022:12:24:47 +0000] ""GET /wp-includes/blocks/archives/msadc HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A039,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'cracking'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 3
+rule.description: Dovecot Authentication Success.
+rule.groups: dovecot, authentication_success
+rule.mitre.tactic: Defense Evasion, Persistence, Privilege Escalation, Initial Access
+rule.mitre.technique: Valid Accounts
+agent.name: host-f426adde
+predecoder.hostname: host-c8e11662
+predecoder.program_name: dovecot
+decoder.name: dovecot
+location: /var/log/mail.info
+full_log: Feb  8 08:09:50 mail dovecot: imap-login: Login: user=<jeffrey.green>, method=PLAIN, rip=ip-priv-abd17aa1, lip=ip-priv-abd17aa1, mpid=23881, TLS, session=<76zCPX3XDo8K7QL/>"
+A040,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dnsteal'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid handshake message
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid handshake message
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-pub-4f1103b2
+data.src_port: 443
+data.dest_ip: ip-priv-2da04e92
+data.dest_port: 42890
+data.proto: TCP
+data.app_proto: tls"
+A041,"Kịch bản: wilson | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 3.5 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 6
+rule.description: IDS event.
+rule.groups: ids
+agent.name: host-f426adde
+decoder.name: snort
+location: /var/log/suricata/fast.log
+data.srcip: ip-pub-92b251fd
+data.dstip: ip-d68a69d0
+data.id: 1:2230003:1
+full_log: 02/06/2022-15:15:41.641017  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} ip-pub-92b251fd:443 -> ip-priv-d0df55cc:42056"
+A042,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'cracking'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 3
+rule.description: Suricata: Alert - ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management
+rule.groups: ids, suricata
+data.alert.signature: ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management
+data.alert.category: Not Suspicious Traffic
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-d0df55cc
+data.src_port: 47766
+data.dest_ip: ip-pub-95fefe41
+data.dest_port: 80
+data.proto: TCP
+data.app_proto: http
+data.http.http_method: GET
+data.http.url: /oisf/suricata-stable/ubuntu/dists/bionic/InRelease
+data.http.status: 304
+data.http.http_user_agent: Debian APT-HTTP/1.3 (1.6.12ubuntu0.2)
+data.http.hostname: host-f3432060"
+A043,"Kịch bản: fox | Thời điểm: ĐANG trong pha tấn công 'cracking'
+IP liên quan attacker (đã ẩn danh): ip-priv-7a2f756d, ip-priv-edb290e0
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA HTTP unable to match response to request
+rule.groups: ids, suricata
+data.alert.signature: SURICATA HTTP unable to match response to request
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-edb290e0
+data.src_port: 80
+data.dest_ip: ip-priv-f812c315
+data.dest_port: 55754
+data.proto: TCP
+data.app_proto: http
+data.http.url: /libhtp::request_uri_not_seen"
+A044,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'privilege_escalation'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 3
+rule.description: PAM: Login session opened.
+rule.groups: pam, syslog, authentication_success
+rule.mitre.tactic: Defense Evasion, Persistence, Privilege Escalation, Initial Access
+rule.mitre.technique: Valid Accounts
+agent.name: host-f426adde
+predecoder.hostname: host-f255c46b
+predecoder.program_name: systemd
+decoder.name: pam
+location: /var/log/auth.log
+data.dstuser: user-41954c40
+full_log: Feb  8 08:36:38 intranet-server systemd: pam_unix(systemd-user:session): session opened for user jward by (uid=0)"
+A045,"Kịch bản: wardbeck | Thời điểm: ĐANG trong pha tấn công 'privilege_escalation'
+IP liên quan attacker (đã ẩn danh): ip-priv-1181f277
+---
+rule.level: 3
+rule.description: PAM: Login session opened.
+rule.groups: pam, syslog, authentication_success
+rule.mitre.tactic: Defense Evasion, Persistence, Privilege Escalation, Initial Access
+rule.mitre.technique: Valid Accounts
+agent.name: host-f426adde
+predecoder.hostname: host-f255c46b
+predecoder.program_name: su
+decoder.name: pam
+location: /var/log/auth.log
+data.dstuser: user-8bdd80bf
+full_log: Jan 23 12:55:01 intranet-server su[28708]: pam_unix(su:session): session opened for user blord by (uid=33)"
+A046,"Kịch bản: santos | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 3.1 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-09941581
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid record/traffic
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid record/traffic
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-pub-3dc80728
+data.src_port: 443
+data.dest_ip: ip-priv-182bf16d
+data.dest_port: 36952
+data.proto: TCP
+data.app_proto: tls"
+A047,"Kịch bản: wilson | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 70.8 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid record/traffic
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid record/traffic
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-pub-dd2c895c
+data.src_port: 443
+data.dest_ip: ip-priv-d0df55cc
+data.dest_port: 38842
+data.proto: TCP
+data.app_proto: tls"
+A048,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 5
+rule.description: Apache: Attempt to access forbidden file or directory.
+rule.groups: apache, web, access_denied
+agent.name: host-f426adde
+decoder.name: apache-errorlog
+location: /var/log/apache2/intranet-error.log
+data.srcip: ip-priv-b4ccdce2
+data.srcport: 56230
+data.id: AH01630
+full_log: [Mon Feb 07 11:13:29.184483 2022] [authz_core:error] [pid 5864] [client ip-priv-b4ccdce2:56230] AH01630: client denied by server configuration: /var/www/intranet.hallbrown.wilson.com/wp-includes/sitemaps/providers/.hta"
+A049,"Kịch bản: harrison | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 8.9 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 3
+rule.description: Suricata: Alert - ET INFO Observed DNS Query to .biz TLD
+rule.groups: ids, suricata
+data.alert.signature: ET INFO Observed DNS Query to .biz TLD
+data.alert.category: Potentially Bad Traffic
+data.alert.severity: 2
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-19e9bec8
+data.src_port: 40093
+data.dest_ip: ip-priv-ff6d8a33
+data.dest_port: 53
+data.proto: UDP
+data.app_proto: dns"
+A050,"Kịch bản: wardbeck | Thời điểm: ĐANG trong pha tấn công 'service_scans'
+IP liên quan attacker (đã ẩn danh): ip-priv-1181f277
+---
+rule.level: 3
+rule.description: Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed
+rule.groups: ids, suricata
+data.alert.signature: ET SCAN Possible Nmap User-Agent Observed
+data.alert.category: Web Application Attack
+data.alert.severity: 1
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-1181f277
+data.src_port: 49438
+data.dest_ip: ip-priv-7ab92c57
+data.dest_port: 80
+data.proto: TCP
+data.app_proto: http
+data.http.http_method: POST
+data.http.url: /sdk
+data.http.status: 404
+data.http.http_user_agent: Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)
+data.http.hostname: host-824617c1"
+A051,"Kịch bản: fox | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-7a2f756d, ip-priv-edb290e0
+---
+rule.level: 6
+rule.description: Common web attack.
+rule.groups: web, accesslog, attack
+rule.mitre.tactic: Defense Evasion, Privilege Escalation, Discovery, Initial Access
+rule.mitre.technique: Process Injection, File and Directory Discovery, Exploit Public-Facing Application
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-7a2f756d
+data.url: /wp-content/themes/go/includes/msadc
+data.id: 404
+full_log: ip-priv-7a2f756d - - [18/Jan/2022:12:32:18 +0000] ""GET /wp-content/themes/go/includes/msadc HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A052,"Kịch bản: wheeler | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 6
+rule.description: Common web attack.
+rule.groups: web, accesslog, attack
+rule.mitre.tactic: Defense Evasion, Privilege Escalation, Discovery, Initial Access
+rule.mitre.technique: Process Injection, File and Directory Discovery, Exploit Public-Facing Application
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-16265086
+data.url: /wp-includes/js/tinymce/plugins/msadc
+data.id: 404
+full_log: ip-priv-16265086 - - [30/Jan/2022:07:52:25 +0000] ""GET /wp-includes/js/tinymce/plugins/msadc HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A053,"Kịch bản: santos | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 2.3 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-09941581
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid handshake message
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid handshake message
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-pub-b214c883
+data.src_port: 443
+data.dest_ip: ip-priv-182bf16d
+data.dest_port: 52924
+data.proto: TCP
+data.app_proto: tls"
+A054,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 6
+rule.description: Suspicious URL access.
+rule.groups: web, appsec, attack
+rule.mitre.tactic: Defense Evasion, Privilege Escalation
+rule.mitre.technique: Process Injection
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-b4ccdce2
+data.url: /wp-includes/blocks/query/server-status
+data.id: 404
+full_log: ip-priv-b4ccdce2 - - [07/Feb/2022:11:10:29 +0000] ""GET /wp-includes/blocks/query/server-status HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A055,"Kịch bản: wheeler | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 36.5 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid record/traffic
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid record/traffic
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-pub-5bef5668
+data.src_port: 443
+data.dest_ip: ip-priv-0bab4130
+data.dest_port: 36278
+data.proto: TCP
+data.app_proto: tls"
+A056,"Kịch bản: harrison | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 11.8 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 3
+rule.description: Suricata: Alert - ET INFO Observed DNS Query to .biz TLD
+rule.groups: ids, suricata
+data.alert.signature: ET INFO Observed DNS Query to .biz TLD
+data.alert.category: Potentially Bad Traffic
+data.alert.severity: 2
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-19e9bec8
+data.src_port: 57159
+data.dest_ip: ip-priv-ff6d8a33
+data.dest_port: 53
+data.proto: UDP
+data.app_proto: dns"
+A057,"Kịch bản: wheeler | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 1.1 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 6
+rule.description: IDS event.
+rule.groups: ids
+agent.name: host-f426adde
+decoder.name: snort
+location: /var/log/suricata/fast.log
+data.srcip: ip-pub-89b5c61a
+data.dstip: ip-8ba73dfb
+data.id: 1:2230003:1
+full_log: 01/30/2022-09:05:22.469562  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} ip-pub-89b5c61a:443 -> ip-priv-16265086:49880"
+A058,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 5
+rule.description: Web server 400 error code.
+rule.groups: web, accesslog, attack
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-e3fd0e99
+data.url: /wp-includes/js/tinymce/skins/xmlrpc_server.php
+data.id: 404
+full_log: ip-priv-e3fd0e99 - - [08/Feb/2022:07:50:41 +0000] ""GET /wp-includes/js/tinymce/skins/xmlrpc_server.php HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A059,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 5
+rule.description: Apache: Attempt to access forbidden file or directory.
+rule.groups: apache, web, access_denied
+agent.name: host-f426adde
+decoder.name: apache-errorlog
+location: /var/log/apache2/intranet-error.log
+data.srcip: ip-priv-e3fd0e99
+data.srcport: 50540
+data.id: AH01630
+full_log: [Tue Feb 08 07:32:17.870432 2022] [authz_core:error] [pid 27716] [client ip-priv-e3fd0e99:50540] AH01630: client denied by server configuration: /var/www/intranet.mannsmith.harrison.com/wp-admin/js/.hta"
+A060,"Kịch bản: harrison | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 56.8 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 3
+rule.description: Suricata: Alert - ET INFO Observed DNS Query to .biz TLD
+rule.groups: ids, suricata
+data.alert.signature: ET INFO Observed DNS Query to .biz TLD
+data.alert.category: Potentially Bad Traffic
+data.alert.severity: 2
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-2da04e92
+data.src_port: 41785
+data.dest_ip: ip-priv-060a9508
+data.dest_port: 53
+data.proto: UDP
+data.app_proto: dns"
+A061,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 6
+rule.description: Common web attack.
+rule.groups: web, accesslog, attack
+rule.mitre.tactic: Defense Evasion, Privilege Escalation, Discovery, Initial Access
+rule.mitre.technique: Process Injection, File and Directory Discovery, Exploit Public-Facing Application
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-b4ccdce2
+data.url: /wp-includes/blocks/navigation/msadc
+data.id: 404
+full_log: ip-priv-b4ccdce2 - - [07/Feb/2022:11:10:14 +0000] ""GET /wp-includes/blocks/navigation/msadc HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A062,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'service_scans'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 5
+rule.description: Web server 400 error code.
+rule.groups: web, accesslog, attack
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-e3fd0e99
+data.url: /HNAP1
+data.id: 404
+full_log: ip-priv-e3fd0e99 - - [08/Feb/2022:07:16:34 +0000] ""GET /HNAP1 HTTP/1.1"" 404 3281 ""-"" ""Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"""
+A063,"Kịch bản: wheeler | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 6
+rule.description: Suspicious URL access.
+rule.groups: web, appsec, attack
+rule.mitre.tactic: Defense Evasion, Privilege Escalation
+rule.mitre.technique: Process Injection
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-16265086
+data.url: /javascript/jquery/server-status
+data.id: 404
+full_log: ip-priv-16265086 - - [30/Jan/2022:07:40:33 +0000] ""GET /javascript/jquery/server-status HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A064,"Kịch bản: fox | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-7a2f756d, ip-priv-edb290e0
+---
+rule.level: 5
+rule.description: Apache: Attempt to access forbidden directory index.
+rule.groups: apache, web, access_denied
+rule.mitre.tactic: Initial Access
+rule.mitre.technique: Exploit Public-Facing Application
+agent.name: host-f426adde
+decoder.name: apache-errorlog
+location: /var/log/apache2/intranet-error.log
+data.srcip: ip-priv-7a2f756d
+data.srcport: 58872
+data.id: AH01276
+full_log: [Tue Jan 18 12:27:03.013704 2022] [autoindex:error] [pid 28567] [client ip-priv-7a2f756d:58872] AH01276: Cannot serve directory /var/www/intranet.price.fox.org/wp-includes/blocks/file/: No matching DirectoryIndex (index.html,index.cgi,index.pl,index.php,index.xhtml,index.htm) found, and server-gener"
+A065,"Kịch bản: wardbeck | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 18.4 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-1181f277
+---
+rule.level: 6
+rule.description: IDS event.
+rule.groups: ids
+agent.name: host-f426adde
+decoder.name: snort
+location: /var/log/suricata/fast.log
+data.srcip: ip-pub-2d394d75
+data.dstip: ip-a9b9c4ed
+data.id: 1:2230003:1
+full_log: 01/22/2022-17:45:34.413569  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} ip-pub-2d394d75:443 -> ip-priv-46fa1253:33816"
+A066,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 5
+rule.description: Web server 400 error code.
+rule.groups: web, accesslog, attack
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-e3fd0e99
+data.url: /wp-includes/js/intelligence
+data.id: 404
+full_log: ip-priv-e3fd0e99 - - [08/Feb/2022:07:36:41 +0000] ""GET /wp-includes/js/intelligence HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A067,"Kịch bản: wardbeck | Thời điểm: ĐANG trong pha tấn công 'cracking'
+IP liên quan attacker (đã ẩn danh): ip-priv-1181f277
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid record/traffic
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid record/traffic
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-pub-62e91564
+data.src_port: 443
+data.dest_ip: ip-priv-46fa1253
+data.dest_port: 46518
+data.proto: TCP
+data.app_proto: tls"
+A068,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid record/traffic
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid record/traffic
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-57cf9f0b
+data.src_port: 443
+data.dest_ip: ip-priv-efa18674
+data.dest_port: 33004
+data.proto: TCP
+data.app_proto: tls"
+A069,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'network_scans'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 3
+rule.description: Dovecot Authentication Success.
+rule.groups: dovecot, authentication_success
+rule.mitre.tactic: Defense Evasion, Persistence, Privilege Escalation, Initial Access
+rule.mitre.technique: Valid Accounts
+agent.name: host-f426adde
+predecoder.hostname: host-c8e11662
+predecoder.program_name: dovecot
+decoder.name: dovecot
+location: /var/log/mail.info
+full_log: Feb  8 07:15:23 mail dovecot: imap-login: Login: user=<joann.moreno>, method=PLAIN, rip=ip-priv-abd17aa1, lip=ip-priv-abd17aa1, mpid=23243, TLS, session=<em4Ae3zX8o0K7QL/>"
+A070,"Kịch bản: wheeler | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 66.5 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 6
+rule.description: IDS event.
+rule.groups: ids
+agent.name: host-f426adde
+decoder.name: snort
+location: /var/log/suricata/fast.log
+data.srcip: ip-priv-82d705c7
+data.dstip: ip-b3776376
+data.id: 1:2230003:1
+full_log: 01/26/2022-10:58:11.659531  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} ip-priv-82d705c7:443 -> ip-priv-dc496f9c:52470"
+A071,"Kịch bản: shaw | Thời điểm: ĐANG trong pha tấn công 'wpscan'
+IP liên quan attacker (đã ẩn danh): ip-priv-f44e1753
+---
+rule.level: 5
+rule.description: Apache: Attempt to access forbidden directory index.
+rule.groups: apache, web, access_denied
+rule.mitre.tactic: Initial Access
+rule.mitre.technique: Exploit Public-Facing Application
+agent.name: host-f426adde
+decoder.name: apache-errorlog
+location: /var/log/apache2/intranet-error.log
+data.srcip: ip-priv-f44e1753
+data.srcport: 57758
+data.id: AH01276
+full_log: [Sat Jan 29 14:38:53.749892 2022] [autoindex:error] [pid 28261] [client ip-priv-f44e1753:57758] AH01276: Cannot serve directory /var/www/intranet.thomasmurray.shaw.info/wp-content/uploads/: No matching DirectoryIndex (index.html,index.cgi,index.pl,index.php,index.xhtml,index.htm) found, and server-g"
+A072,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid record/traffic
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid record/traffic
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-pub-c59c493c
+data.src_port: 443
+data.dest_ip: ip-priv-2da04e92
+data.dest_port: 52394
+data.proto: TCP
+data.app_proto: tls"
+A073,"Kịch bản: wheeler | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid record/traffic
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid record/traffic
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-82d705c7
+data.src_port: 443
+data.dest_ip: ip-priv-dc496f9c
+data.dest_port: 59216
+data.proto: TCP
+data.app_proto: tls"
+A074,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'dnsteal'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 3
+rule.description: Dovecot Authentication Success.
+rule.groups: dovecot, authentication_success
+rule.mitre.tactic: Defense Evasion, Persistence, Privilege Escalation, Initial Access
+rule.mitre.technique: Valid Accounts
+agent.name: host-f426adde
+predecoder.hostname: host-c8e11662
+predecoder.program_name: dovecot
+decoder.name: dovecot
+location: /var/log/mail.info
+full_log: Feb  6 11:46:28 mail dovecot: imap-login: Login: user=<mary.fernandez>, method=PLAIN, rip=ip-priv-57cf9f0b, lip=ip-priv-57cf9f0b, mpid=30480, TLS, session=<2fXJCFjXkOYKtsG1>"
+A075,"Kịch bản: fox | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 23.6 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-7a2f756d, ip-priv-edb290e0
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid record/traffic
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid record/traffic
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-pub-226435da
+data.src_port: 443
+data.dest_ip: ip-priv-7a2f756d
+data.dest_port: 44280
+data.proto: TCP
+data.app_proto: tls"
+A076,"Kịch bản: wardbeck | Thời điểm: ĐANG trong pha tấn công 'service_scans'
+IP liên quan attacker (đã ẩn danh): ip-priv-1181f277
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid SSLv2 header
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid SSLv2 header
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-1181f277
+data.src_port: 41330
+data.dest_ip: ip-priv-986be15d
+data.dest_port: 587
+data.proto: TCP"
+A077,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 5
+rule.description: Web server 400 error code.
+rule.groups: web, accesslog, attack
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-e3fd0e99
+data.url: /wp-content/themes/go/dist/images/admin/.passwd
+data.id: 404
+full_log: ip-priv-e3fd0e99 - - [08/Feb/2022:07:54:41 +0000] ""GET /wp-content/themes/go/dist/images/admin/.passwd HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A078,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 6
+rule.description: Common web attack.
+rule.groups: web, accesslog, attack
+rule.mitre.tactic: Defense Evasion, Privilege Escalation, Discovery, Initial Access
+rule.mitre.technique: Process Injection, File and Directory Discovery, Exploit Public-Facing Application
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-e3fd0e99
+data.url: /wp-includes/blocks/archives/msadc
+data.id: 404
+full_log: ip-priv-e3fd0e99 - - [08/Feb/2022:07:38:05 +0000] ""GET /wp-includes/blocks/archives/msadc HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A079,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid record/traffic
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid record/traffic
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-pub-a5a32e7e
+data.src_port: 443
+data.dest_ip: ip-priv-e3fd0e99
+data.dest_port: 51000
+data.proto: TCP
+data.app_proto: tls"
+A080,"Kịch bản: wheeler | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 67.0 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 6
+rule.description: IDS event.
+rule.groups: ids
+agent.name: host-f426adde
+decoder.name: snort
+location: /var/log/suricata/fast.log
+data.srcip: ip-priv-82d705c7
+data.dstip: ip-029bbe3b
+data.id: 1:2230003:1
+full_log: 01/26/2022-10:29:28.545984  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} ip-priv-82d705c7:443 -> ip-priv-dc496f9c:51268"
+A081,"Kịch bản: santos | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-09941581
+---
+rule.level: 6
+rule.description: Common web attack.
+rule.groups: web, accesslog, attack
+rule.mitre.tactic: Defense Evasion, Privilege Escalation, Discovery, Initial Access
+rule.mitre.technique: Process Injection, File and Directory Discovery, Exploit Public-Facing Application
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-09941581
+data.url: /_mem_bin
+data.id: 404
+full_log: ip-priv-09941581 - - [17/Jan/2022:11:22:02 +0000] ""GET /_mem_bin HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A082,"Kịch bản: wheeler | Thời điểm: ĐANG trong pha tấn công 'network_scans'
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 3
+rule.description: Suricata: Alert - ET INFO Observed DNS Query to .biz TLD
+rule.groups: ids, suricata
+data.alert.signature: ET INFO Observed DNS Query to .biz TLD
+data.alert.category: Potentially Bad Traffic
+data.alert.severity: 2
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-16265086
+data.src_port: 34010
+data.dest_ip: ip-priv-9d0ebcdb
+data.dest_port: 53
+data.proto: UDP
+data.app_proto: dns"
+A083,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 5
+rule.description: Apache: Attempt to access forbidden directory index.
+rule.groups: apache, web, access_denied
+rule.mitre.tactic: Initial Access
+rule.mitre.technique: Exploit Public-Facing Application
+agent.name: host-f426adde
+decoder.name: apache-errorlog
+location: /var/log/apache2/intranet-error.log
+data.srcip: ip-priv-e3fd0e99
+data.srcport: 53194
+data.id: AH01276
+full_log: [Tue Feb 08 07:40:44.013358 2022] [autoindex:error] [pid 28071] [client ip-priv-e3fd0e99:53194] AH01276: Cannot serve directory /var/www/intranet.mannsmith.harrison.com/wp-includes/blocks/embed/: No matching DirectoryIndex (index.html,index.cgi,index.pl,index.php,index.xhtml,index.htm) found, and se"
+A084,"Kịch bản: wheeler | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 6
+rule.description: Suspicious URL access.
+rule.groups: web, appsec, attack
+rule.mitre.tactic: Defense Evasion, Privilege Escalation
+rule.mitre.technique: Process Injection
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-16265086
+data.url: /wp-includes/images/server-status
+data.id: 404
+full_log: ip-priv-16265086 - - [30/Jan/2022:07:43:43 +0000] ""GET /wp-includes/images/server-status HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A085,"Kịch bản: wheeler | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 15.4 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-16265086, ip-priv-d543a52a
+---
+rule.level: 3
+rule.description: Suricata: Alert - ET INFO Observed DNS Query to .biz TLD
+rule.groups: ids, suricata
+data.alert.signature: ET INFO Observed DNS Query to .biz TLD
+data.alert.category: Potentially Bad Traffic
+data.alert.severity: 2
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-16265086
+data.src_port: 36855
+data.dest_ip: ip-priv-9d0ebcdb
+data.dest_port: 53
+data.proto: UDP
+data.app_proto: dns"
+A086,"Kịch bản: santos | Thời điểm: ĐANG trong pha tấn công 'reverse_shell'
+IP liên quan attacker (đã ẩn danh): ip-priv-09941581
+---
+rule.level: 3
+rule.description: PAM: Login session opened.
+rule.groups: pam, syslog, authentication_success
+rule.mitre.tactic: Defense Evasion, Persistence, Privilege Escalation, Initial Access
+rule.mitre.technique: Valid Accounts
+agent.name: host-f426adde
+predecoder.hostname: host-f255c46b
+predecoder.program_name: su
+decoder.name: pam
+location: /var/log/auth.log
+data.dstuser: user-8bdea3ed
+full_log: Jan 17 11:58:17 intranet-server su[20749]: pam_unix(su:session): session opened for user gmorgan by (uid=33)"
+A087,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 6
+rule.description: Suspicious URL access.
+rule.groups: web, appsec, attack
+rule.mitre.tactic: Defense Evasion, Privilege Escalation
+rule.mitre.technique: Process Injection
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-e3fd0e99
+data.url: /wp-includes/blocks/quote/server-status
+data.id: 404
+full_log: ip-priv-e3fd0e99 - - [08/Feb/2022:07:44:01 +0000] ""GET /wp-includes/blocks/quote/server-status HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A088,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'service_scans'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 3
+rule.description: Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed
+rule.groups: ids, suricata
+data.alert.signature: ET SCAN Possible Nmap User-Agent Observed
+data.alert.category: Web Application Attack
+data.alert.severity: 1
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-priv-b4ccdce2
+data.src_port: 49980
+data.dest_ip: ip-priv-a82c9c0e
+data.dest_port: 80
+data.proto: TCP
+data.app_proto: http
+data.http.http_method: GET
+data.http.url: /nmaplowercheck1644231573
+data.http.status: 404
+data.http.http_user_agent: Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)
+data.http.hostname: host-ad6a708e"
+A089,"Kịch bản: russellmitchell | Thời điểm: ĐANG trong pha tấn công 'dnsteal'
+IP liên quan attacker (đã ẩn danh): ip-priv-bbbe4fac, ip-priv-3321d850
+---
+rule.level: 6
+rule.description: IDS event.
+rule.groups: ids
+agent.name: host-f426adde
+decoder.name: snort
+location: /var/log/suricata/fast.log
+data.srcip: ip-priv-cccc36b0
+data.dstip: ip-4ee4024d
+data.id: 1:2230010:1
+full_log: 01/24/2022-14:15:44.676240  [**] [1:2230010:1] SURICATA TLS invalid record/traffic [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} ip-priv-cccc36b0:443 -> ip-priv-50c8b5c1:38220"
+A090,"Kịch bản: wilson | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 41.0 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 3
+rule.description: ClamAV database update
+rule.groups: clamd, freshclam, virus
+agent.name: host-f426adde
+predecoder.hostname: host-e5bf0fb7
+predecoder.program_name: freshclam
+decoder.name: freshclam
+location: /var/log/syslog
+full_log: Feb  4 17:46:55 lane-mail freshclam[30136]: Fri Feb  4 17:46:55 2022 -> ClamAV update process started at Fri Feb  4 17:46:55 2022"
+A091,"Kịch bản: shaw | Thời điểm: ĐANG trong pha tấn công 'wpscan'
+IP liên quan attacker (đã ẩn danh): ip-priv-f44e1753
+---
+rule.level: 5
+rule.description: Web server 500 error code (Internal Error).
+rule.groups: web, accesslog, system_error
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-f44e1753
+data.url: /wp-content/themes/go/
+data.id: 500
+full_log: ip-priv-f44e1753 - - [29/Jan/2022:14:38:56 +0000] ""GET /wp-content/themes/go/ HTTP/1.1"" 500 191 ""https://intranet.thomasmurray.shaw.info"" ""WPScan v3.8.20 (https://wpscan.com/wordpress-security-scanner)"""
+A092,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'dnsteal'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 6
+rule.description: IDS event.
+rule.groups: ids
+agent.name: host-f426adde
+decoder.name: snort
+location: /var/log/suricata/fast.log
+data.srcip: ip-pub-d4cbb052
+data.dstip: ip-27b9536e
+data.id: 1:2230010:1
+full_log: 02/08/2022-09:43:51.681340  [**] [1:2230010:1] SURICATA TLS invalid record/traffic [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} ip-pub-d4cbb052:443 -> ip-priv-2da04e92:49826"
+A093,"Kịch bản: harrison | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 85.5 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 3
+rule.description: Suricata: Alert - SURICATA TLS invalid handshake message
+rule.groups: ids, suricata
+data.alert.signature: SURICATA TLS invalid handshake message
+data.alert.category: Generic Protocol Command Decode
+data.alert.severity: 3
+agent.name: host-f426adde
+decoder.name: json
+location: /var/log/suricata/eve.json
+data.src_ip: ip-pub-0adf9a8c
+data.src_port: 443
+data.dest_ip: ip-priv-2da04e92
+data.dest_port: 34984
+data.proto: TCP
+data.app_proto: tls"
+A094,"Kịch bản: harrison | Thời điểm: ĐANG trong pha tấn công 'service_scans'
+IP liên quan attacker (đã ẩn danh): ip-priv-e3fd0e99, ip-priv-5316b991
+---
+rule.level: 5
+rule.description: Apache: Attempt to access forbidden file or directory.
+rule.groups: apache, web, access_denied
+agent.name: host-f426adde
+decoder.name: apache-errorlog
+location: /var/log/apache2/proxy-error-error.log
+data.srcip: ip-priv-5316b991
+data.srcport: 57440
+data.id: AH01630
+full_log: [Tue Feb 08 07:16:26.684422 2022] [authz_core:error] [pid 25596] [client ip-priv-5316b991:57440] AH01630: client denied by server configuration: /var/www/html/"
+A095,"Kịch bản: fox | Thời điểm: KHÔNG trong pha tấn công nào (cách pha gần nhất 3.9 giờ)
+IP liên quan attacker (đã ẩn danh): ip-priv-7a2f756d, ip-priv-edb290e0
+---
+rule.level: 6
+rule.description: IDS event.
+rule.groups: ids
+agent.name: host-f426adde
+decoder.name: snort
+location: /var/log/suricata/fast.log
+data.srcip: ip-pub-fb091492
+data.dstip: ip-e8d0fb33
+data.id: 1:2230003:1
+full_log: 01/18/2022-17:06:17.235727  [**] [1:2230003:1] SURICATA TLS invalid handshake message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} ip-pub-fb091492:443 -> ip-priv-f812c315:44064"
+A096,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 3
+rule.description: Dovecot Authentication Success.
+rule.groups: dovecot, authentication_success
+rule.mitre.tactic: Defense Evasion, Persistence, Privilege Escalation, Initial Access
+rule.mitre.technique: Valid Accounts
+agent.name: host-f426adde
+predecoder.hostname: host-b59e8aee
+predecoder.program_name: dovecot
+decoder.name: dovecot
+location: /var/log/mail.log
+full_log: Feb  7 11:06:08 wilsonahmed-mail dovecot: imap-login: Login: user=<stephanie.franco>, method=PLAIN, rip=ip-priv-1e48a167, lip=ip-priv-1e48a167, mpid=27165, TLS, session=<3MdtlmvXoNPAqOC5>"
+A097,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 10
+rule.description: Multiple web server 400 error codes from same source ip.
+rule.groups: web, accesslog, web_scan, recon
+rule.mitre.tactic: Reconnaissance
+rule.mitre.technique: Vulnerability Scanning
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-b4ccdce2
+data.url: /wp-includes/js/tinymce/plugins/image/rte
+data.id: 404
+full_log: ip-priv-b4ccdce2 - - [07/Feb/2022:11:17:33 +0000] ""GET /wp-includes/js/tinymce/plugins/image/rte HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""
+A098,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'service_scans'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 8
+rule.description: First time this IDS alert is generated.
+rule.groups: ids, fts
+agent.name: host-f426adde
+decoder.name: snort
+location: /var/log/suricata/fast.log
+data.srcip: ip-priv-57cf9f0b
+data.dstip: ip-ac31322e
+data.id: 1:2220006:1
+full_log: 02/07/2022-10:59:26.392219  [**] [1:2220006:1] SURICATA SMTP no server welcome message [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} ip-priv-57cf9f0b:587 -> ip-priv-65e0e0fe:38748"
+A099,"Kịch bản: wilson | Thời điểm: ĐANG trong pha tấn công 'dirb'
+IP liên quan attacker (đã ẩn danh): ip-priv-b4ccdce2, ip-priv-65e0e0fe
+---
+rule.level: 10
+rule.description: Multiple web server 400 error codes from same source ip.
+rule.groups: web, accesslog, web_scan, recon
+rule.mitre.tactic: Reconnaissance
+rule.mitre.technique: Vulnerability Scanning
+agent.name: host-f426adde
+decoder.name: web-accesslog
+location: /var/log/apache2/intranet-access.log
+data.srcip: ip-priv-b4ccdce2
+data.url: /wp-admin/js/widgets/achitecture
+data.id: 404
+full_log: ip-priv-b4ccdce2 - - [07/Feb/2022:11:05:33 +0000] ""GET /wp-admin/js/widgets/achitecture HTTP/1.1"" 404 363 ""-"" ""Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)"""

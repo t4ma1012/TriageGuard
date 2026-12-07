@@ -1,0 +1,96 @@
+{
+ "ait_main": {
+  "false": {
+   "test": 78475,
+   "train": 73018,
+   "val": 32722
+  },
+  "true": {
+   "test": 181,
+   "train": 352,
+   "val": 126
+  }
+ },
+ "ait_main_tp_priority": {
+  "critical": {
+   "test": 12,
+   "train": 15,
+   "val": 5
+  },
+  "high": {
+   "test": 0,
+   "train": 1,
+   "val": 0
+  },
+  "medium": {
+   "test": 169,
+   "train": 336,
+   "val": 121
+  }
+ },
+ "ait_temporal": {
+  "false": {
+   "test": 104652,
+   "train": 79563
+  },
+  "true": {
+   "test": 439,
+   "train": 220
+  }
+ },
+ "ait_ruleout_held_rules": [
+  "30305",
+  "31151",
+  "5304",
+  "5402",
+  "86601"
+ ],
+ "ait_ruleout": {
+  "false": {
+   "test": 37035,
+   "train": 40927
+  },
+  "true": {
+   "test": 64,
+   "train": 229
+  }
+ },
+ "llm_sample": [
+  {
+   "set": "test",
+   "stratum": "FP",
+   "n": 714,
+   "weight": 109.90896358543418
+  },
+  {
+   "set": "test",
+   "stratum": "TP_critical",
+   "n": 12,
+   "weight": 1.0
+  },
+  {
+   "set": "test",
+   "stratum": "TP_medium",
+   "n": 169,
+   "weight": 1.0
+  },
+  {
+   "set": "val",
+   "stratum": "FP",
+   "n": 350,
+   "weight": 93.49142857142857
+  },
+  {
+   "set": "val",
+   "stratum": "TP_critical",
+   "n": 5,
+   "weight": 1.0
+  },
+  {
+   "set": "val",
+   "stratum": "TP_medium",
+   "n": 121,
+   "weight": 1.0
+  }
+ ]
+}

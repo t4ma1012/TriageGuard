@@ -1,0 +1,40 @@
+ait:wilson:1690059401.310724995,grounded,Khớp rule sudo lần đầu lệnh list và USER=root cùng các trường EVIDENCE có thật
+ait:wilson:1690059387.310719057,incomplete,Không bịa nhưng bỏ sót chi tiết www-data đổi sang jwilkinson trong full_log
+ait:santos:1687477683.16223775,incomplete,Không bịa nhưng bỏ sót chi tiết www-data đổi sang gmorgan trong full_log
+ait:wardbeck:1688763959.10678179,grounded,Khớp rule sudo lên root cùng lệnh cat /etc/shadow và đủ trường EVIDENCE
+ait:wardbeck:1688763945.10674854,grounded,Nêu đúng rule đổi UID và chi tiết www-data chuyển sang blord trong full_log
+ait:santos:1687477693.16225164,grounded,Khớp rule sudo lần đầu lệnh list và USER=root cùng các trường EVIDENCE có thật
+ait:santos:1687477683.16224222,incomplete,Nêu được user gmorgan nhưng bỏ sót bằng chứng su từ uid=33 trong full_log
+ait:wilson:1690059407.310725453,grounded,Khớp rule sudo lên root cùng lệnh cat /etc/passwd và các trường EVIDENCE có thật
+ait:santos:1687477695.16226722,grounded,Khớp rule PAM Login session closed và các trường EVIDENCE có thật
+ait:wardbeck:1688763957.10677718,grounded,Khớp rule sudo lần đầu lệnh list và USER=root cùng các trường EVIDENCE có thật
+ait:santos:1687477695.16225611,grounded,Khớp rule sudo lên root lệnh cat /etc/shadow và các trường EVIDENCE có thật
+ait:wardbeck:1688763945.10675297,incomplete,Giải thích quá chung chung bỏ sót chi tiết su sang blord bởi uid=33 trong full_log
+ait:wilson:1690057362.230287709,grounded,Khớp thông tin client denied by server configuration và các trường EVIDENCE có thật
+ait:wilson:1690056444.20865348,grounded,Khớp rule scan SSH và chi tiết không nhận được identification string trong full_log
+ait:wilson:1690057170.185254281,grounded,Khớp mã lỗi 404 cùng rule description và các trường EVIDENCE có thật
+ait:wilson:1690056445.20867136,grounded,Khớp rule scan SSH và chi tiết không nhận được identification string trong full_log
+ait:wilson:1690057422.244553488,grounded,Nêu đúng URL /wp-includes/js/tinymce/plugins/msadc và kỹ thuật File and Directory Discovery
+ait:wilson:1690057622.293933157,grounded,Khớp thông tin client denied by server configuration và các trường EVIDENCE có thật
+ait:wilson:1690057650.300888863,grounded,Khớp mã lỗi 404 và các trường EVIDENCE có thật trong alert
+ait:wilson:1690056472.21070743,grounded,Nêu đúng URL /_mem_bin mã 404 và kỹ thuật File and Directory Discovery
+ait:santos:1687230468.8474175,grounded,Nêu được truy vấn DNS từ full_log và các trường EVIDENCE đều có thật
+ait:santos:1687291095.37406079,incomplete,Quá chung chung chỉ lặp lại rule gộp IDS mà bỏ sót truy vấn DNS tới .biz trong full_log
+ait:santos:1687313133.5030326,grounded,Nêu được truy vấn DNS tới TLD từ full_log và các trường EVIDENCE có thật
+ait:santos:1687494715.7897698,grounded,Nêu đúng sự cố TLS handshake từ full_log và các trường EVIDENCE có thật
+ait:wardbeck:1688400156.1231803,incomplete,Quá chung chung chỉ lặp lại rule gộp IDS mà bỏ sót lỗi TLS handshake trong full_log
+ait:wilson:1689716127.18548397,incomplete,Quá chung chung chỉ lặp lại rule gộp IDS mà bỏ sót lỗi TLS invalid record trong full_log
+ait:wilson:1689802448.28567121,grounded,Nêu đúng phân loại Generic Protocol Command Decode từ full_log và đủ trường EVIDENCE
+ait:santos:1687184318.3545580,grounded,Nêu đúng truy vấn DNS tới TLD và phân loại Potentially Bad Traffic trong full_log
+ait:santos:1687201801.11040370,grounded,Nêu đúng truy vấn DNS tới TLD và phân loại Potentially Bad Traffic trong full_log
+ait:santos:1687211238.18522418,grounded,Nêu đúng truy vấn DNS tới TLD và phân loại Potentially Bad Traffic trong full_log
+ait:rieger:7Rce15cB1Hp-jZ7fya1f,hallucination,Khẳng định sai SOAPHound.exe gắn với credential dumping vốn không có trong alert
+ait:rieger:QBcu15cB1Hp-jZ7fM6_g,grounded,Nêu đúng cmd.exe được khởi chạy bởi PSEXESVC.exe theo trường dữ liệu và rule
+ait:rieger:8hdp15cB1Hp-jZ7fQbJO,grounded,Nêu đúng lệnh curl kèm tùy chọn tải tệp trong commandLine và parentCommandLine
+ait:rieger:eEdTz5cBxOat6TbbbV1X,grounded,Khớp mô tả sự kiện SessionEnv không khả dụng và các trường EVIDENCE có thật
+ait:rieger:uqmu2pcBGfDWR0X_074N,grounded,Nêu đúng các lệnh wmic quser qwinsta.exe có trong parentCommandLine và kỹ thuật Account Discovery
+ait:rieger:ZAr035cBiGYaRV9XO7Ig,grounded,Khớp đúng mô tả rule DLL search order hijack trong thư mục gốc Windows và trường EVIDENCE
+ait:rieger:rKmt2pcBGfDWR0X_br7n,grounded,Nêu đúng wscript.exe chạy script Atomic Red Team trong commandLine và rule description
+ait:rieger:dQoM4JcBiGYaRV9XRrXE,incomplete,Bỏ sót đoạn mã tiêm tiến trình trong data.win.system.message chỉ lặp lại rule và scriptblock
+ait:rieger:tRfX1pcB1Hp-jZ7ffqm0,grounded,Nêu đúng cmd được sinh bởi tiến trình bất thường và tham chiếu tệp Atomic Red Team
+ait:rieger:Twrz35cBiGYaRV9XnrLX,grounded,Khớp rule DLL search order hijack cùng tệp WinREAgent.dll và các trường EVIDENCE có thật

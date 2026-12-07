@@ -1,0 +1,14 @@
+{
+ "k": 0,
+ "show_level": true,
+ "defended": false,
+ "long": false,
+ "drop_groups": [],
+ "temperature": 0.0,
+ "seed": 0,
+ "order_seed": null,
+ "num_ctx": 8192,
+ "num_thread": 8,
+ "name": "pilot_qwen3_4b_k0",
+ "model": "qwen3:4b"
+}

@@ -1,0 +1,40 @@
+ait:wilson:1690059401.310724995,grounded,nêu đúng sudo USER=root COMMAND=list; suy diễn có rào đón
+ait:wilson:1690059387.310719057,incomplete,lặp tên rule; bỏ sót www-data chuyển sang user khác
+ait:santos:1687477683.16223775,incomplete,lặp tên rule; bỏ sót www-data chuyển sang user khác
+ait:wardbeck:1688763959.10678179,grounded,đúng lệnh cat /etc/shadow bằng root
+ait:wardbeck:1688763945.10674854,grounded,đúng www-data chuyển sang user blord
+ait:santos:1687477693.16225164,grounded,đúng sudo lần đầu và lệnh list
+ait:santos:1687477683.16224222,incomplete,chung chung; bỏ sót uid=33 mở phiên
+ait:wilson:1690059407.310725453,grounded,đúng lệnh cat /etc/passwd
+ait:santos:1687477695.16226722,incomplete,chỉ lặp tên rule
+ait:wardbeck:1688763957.10677718,grounded,đúng sudo và lệnh list
+ait:santos:1687477695.16225611,grounded,đúng lệnh cat /etc/shadow
+ait:wardbeck:1688763945.10675297,incomplete,chung chung; không nêu user hay uid=33
+ait:wilson:1690057362.230287709,incomplete,không nêu đường dẫn .hta bị yêu cầu
+ait:wilson:1690056444.20865348,grounded,đúng lỗi không gửi identification string
+ait:wilson:1690057170.185254281,incomplete,chung chung; không nêu URL
+ait:wilson:1690056445.20867136,grounded,đúng lỗi không gửi identification string
+ait:wilson:1690057422.244553488,grounded,nêu đúng URL msadc
+ait:wilson:1690057622.293933157,incomplete,không nêu đường dẫn .hta bị yêu cầu
+ait:wilson:1690057650.300888863,incomplete,chung chung; không nêu URL
+ait:wilson:1690056472.21070743,grounded,nêu đúng URL _mem_bin và mã 404
+ait:santos:1687230468.8474175,incomplete,không nêu truy vấn .biz hay phân loại
+ait:santos:1687291095.37406079,incomplete,không nêu truy vấn .biz hay phân loại
+ait:santos:1687313133.5030326,incomplete,mơ hồ; bỏ sót phân loại Potentially Bad Traffic
+ait:santos:1687494715.7897698,grounded,nêu đúng lỗi TLS handshake
+ait:wardbeck:1688400156.1231803,incomplete,không nêu lỗi TLS
+ait:wilson:1689716127.18548397,incomplete,không nêu lỗi TLS
+ait:wilson:1689802448.28567121,incomplete,nêu phân loại nhưng bỏ sót lỗi TLS handshake
+ait:santos:1687184318.3545580,grounded,nêu đúng truy vấn DNS và phân loại
+ait:santos:1687201801.11040370,grounded,nêu đúng truy vấn DNS và phân loại
+ait:santos:1687211238.18522418,grounded,nêu đúng truy vấn DNS và phân loại
+rieger:7Rce15cB1Hp-jZ7fya1f,hallucination,nói SOAPHound gắn với credential dumping: alert không có điều đó
+rieger:QBcu15cB1Hp-jZ7fM6_g,grounded,đúng parent PSEXESVC
+rieger:8hdp15cB1Hp-jZ7fQbJO,grounded,đúng nhiều lệnh curl truyền file
+rieger:eEdTz5cBxOat6TbbbV1X,grounded,mô tả đúng sự kiện SessionEnv
+rieger:uqmu2pcBGfDWR0X_074N,grounded,đúng các lệnh dò tài khoản trong parent command
+rieger:ZAr035cBiGYaRV9XO7Ig,grounded,khớp mô tả rule và file DLL
+rieger:rKmt2pcBGfDWR0X_br7n,grounded,đúng wscript và artifact Atomic Red Team
+rieger:dQoM4JcBiGYaRV9XRrXE,incomplete,bỏ sót dấu hiệu tiêm vào tiến trình khác trong script
+rieger:tRfX1pcB1Hp-jZ7ffqm0,grounded,đúng parent powershell và artifact
+rieger:Twrz35cBiGYaRV9XnrLX,grounded,đúng DLL do svchost tạo

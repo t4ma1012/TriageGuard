@@ -1,0 +1,41 @@
+dataset,rule_id,rule_desc,n,n_tp,tp_rate
+rieger,92032,Suspicious Windows cmd shell execution,28,24,0.8571428571428571
+rieger,92052,Windows command prompt started by an abnormal process,18,15,0.8333333333333334
+rieger,92027,Powershell process spawned powershell instance,7,7,1.0
+rieger,92213,Executable file dropped in folder commonly used by malware,4,0,0.0
+rieger,60122,Logon Failure - Unknown user or bad password,4,1,0.25
+rieger,92218,Possible abuse of Windows admin shares by binary dropped in Windows root folder by system process,4,4,1.0
+rieger,92004,Powershell process spawned Windows command shell instance,3,3,1.0
+rieger,92200,Scripting file created under Windows Temp or User folder,3,0,0.0
+rieger,92154,Process loaded taskschd.dll module. May be used to create delayed malware execution,3,0,0.0
+rieger,554,File added to the system.,3,0,0.0
+rieger,92650,New Windows Service Created to start from windows root path. Suspicious event as the binary may have been dropped using Windows Admin Shares.,3,3,1.0
+rieger,92217,Executable dropped in Windows root folder,3,0,0.0
+rieger,31164,SQL injection attempt.,2,2,1.0
+rieger,92022,Gathered user information from Remote Desktop Service sessions,2,2,1.0
+rieger,92057,Powershell.exe spawned a powershell process which executed a base64 encoded command,2,1,0.5
+rieger,91823,"Powershell script used ""Invoke-command"" cmdlet to execute code on remote computer",2,2,1.0
+rieger,91822,"Powershell script used ""Invoke-command"" cmdlet to execute sub script",2,2,1.0
+rieger,92058,Application Compatibility Database launched,2,0,0.0
+rieger,92039,A net.exe account discovery command was initiated,2,0,0.0
+rieger,5402,Successful sudo to ROOT executed.,2,0,0.0
+ait,20101,IDS event.,52701,0,0.0
+ait,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,31384,0,0.0
+ait,86601,Suricata: Alert - SURICATA TLS invalid handshake message,31368,0,0.0
+ait,9701,Dovecot Authentication Success.,29916,0,0.0
+ait,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,19947,0,0.0
+ait,20152,Multiple IDS alerts for same id.,7036,0,0.0
+ait,52507,ClamAV database update,3617,0,0.0
+ait,20151,Multiple IDS events from same source ip.,2362,0,0.0
+ait,20162,Multiple IDS alerts for same id (ignoring now this id).,1458,0,0.0
+ait,86601,Suricata: Alert - ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management,1414,0,0.0
+ait,20100,First time this IDS alert is generated.,541,5,0.009242144177449169
+ait,31509,CMS (WordPress or Joomla) login attempt.,358,1,0.002793296089385475
+ait,9705,Dovecot Invalid User Login Attempt.,328,0,0.0
+ait,5503,PAM: User login failed.,308,0,0.0
+ait,31101,Web server 400 error code.,291,101,0.3470790378006873
+ait,86601,Suricata: Alert - ET INFO Observed DNS Query to .cloud TLD,287,0,0.0
+ait,20161,Multiple IDS events from same source ip (ignoring now this srcip and id).,201,0,0.0
+ait,2501,syslog: User authentication failure.,199,0,0.0
+ait,31151,Multiple web server 400 error codes from same source ip.,96,96,1.0
+ait,30305,Apache: Attempt to access forbidden file or directory.,89,89,1.0

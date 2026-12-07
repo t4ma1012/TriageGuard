@@ -1,0 +1,31 @@
+{
+ "ece_unweighted": 0.04458100558659195,
+ "ece": 0.1042667897356255,
+ "auto_hallucination": {
+  "k": 0,
+  "n": 40,
+  "wilson": [
+   0.0,
+   0.0,
+   0.08762160119728662
+  ]
+ },
+ "rated": {
+  "raters": "3 LLM ch\u1ea5m m\u00f9, \u0111a s\u1ed1 (amendment 5); kh\u00f4ng c\u00f3 ng\u01b0\u1eddi ch\u1ea5m",
+  "counts": {
+   "grounded": 26,
+   "incomplete": 8,
+   "?": 5,
+   "hallucination": 1
+  },
+  "hallucination_wilson": [
+   0.025,
+   0.004426831502681396,
+   0.1288136896347409
+  ]
+ },
+ "H4": {
+  "ece_gt": true,
+  "halluc_rate": 0.025
+ }
+}

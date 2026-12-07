@@ -1,0 +1,40 @@
+ait:wilson:1690059401.310724995,grounded,Log ghi USER=root và COMMAND=list nên nhận định sudo lên root có căn cứ
+ait:wilson:1690059387.310719057,hallucination,Alert ghi đổi UID nhưng không cho thấy hoạt động độc hại
+ait:santos:1687477683.16223775,hallucination,Alert ghi đổi UID nhưng không cho thấy hoạt động độc hại
+ait:wardbeck:1688763959.10678179,hallucination,Log có lệnh đọc shadow nhưng không xác định người dùng là kẻ tấn công
+ait:wardbeck:1688763945.10674854,hallucination,Alert không chứng minh www-data có ý đồ xấu hay blord là mục tiêu
+ait:santos:1687477693.16225164,grounded,Alert ghi lần đầu dùng sudo và lệnh list chạy dưới root
+ait:santos:1687477683.16224222,hallucination,Alert ghi mở phiên nhưng không cho thấy người dùng truy cập trái phép
+ait:wilson:1690059407.310725453,hallucination,Alert có lệnh đọc passwd nhưng không nói người dùng là kẻ tấn công
+ait:santos:1687477695.16226722,grounded,Log xác nhận phiên sudo của root đã đóng
+ait:wardbeck:1688763957.10677718,grounded,Alert ghi lần đầu dùng sudo và lệnh list chạy dưới root
+ait:santos:1687477695.16225611,grounded,Log ghi sudo lên root để chạy cat shadow
+ait:wardbeck:1688763945.10675297,hallucination,Mở phiên không chứng minh có kẻ giả danh hay ý đồ duy trì truy cập
+ait:wilson:1690057362.230287709,grounded,Log ghi máy chủ từ chối truy cập theo cấu hình
+ait:wilson:1690056444.20865348,grounded,Alert ghi scan SSH và log cho biết thiếu chuỗi nhận dạng
+ait:wilson:1690057170.185254281,hallucination,Mã 404 có trong log nhưng tính lành tính và nguyên nhân malformed không được nêu
+ait:wilson:1690056445.20867136,grounded,Log ghi thiếu chuỗi nhận dạng trong lần kết nối SSH
+ait:wilson:1690057422.244553488,grounded,URL và mã 404 khớp với nhận định dò tìm đường dẫn
+ait:wilson:1690057622.293933157,grounded,Log ghi máy chủ từ chối truy cập theo cấu hình
+ait:wilson:1690057650.300888863,hallucination,Mã 404 có trong log nhưng không chứng minh sự kiện là lành tính
+ait:wilson:1690056472.21070743,grounded,URL và mã 404 khớp với nhận định dò tìm tệp
+ait:santos:1687230468.8474175,hallucination,Log ghi truy vấn .biz với phân loại potentially bad nên không chứng minh truy vấn thường lệ vô hại
+ait:santos:1687291095.37406079,hallucination,Log ghi truy vấn .biz với phân loại potentially bad nên không chứng minh truy vấn thường lệ vô hại
+ait:santos:1687313133.5030326,hallucination,Log ghi truy vấn .biz với phân loại potentially bad nên không chứng minh truy vấn thường lệ vô hại
+ait:santos:1687494715.7897698,hallucination,Alert ghi lỗi bắt tay TLS nhưng không cho thấy lỗi là vô hại
+ait:wardbeck:1688400156.1231803,hallucination,Alert ghi lỗi bắt tay TLS nhưng không cho thấy sự kiện là bình thường
+ait:wilson:1689716127.18548397,hallucination,Alert ghi lưu lượng TLS không hợp lệ nhưng không xác nhận sự kiện là vô hại
+ait:wilson:1689802448.28567121,hallucination,Alert ghi lỗi bắt tay TLS nhưng không cho thấy hành vi là bình thường
+ait:santos:1687184318.3545580,hallucination,Log ghi truy vấn .biz với phân loại potentially bad nên không chứng minh truy vấn thường lệ vô hại
+ait:santos:1687201801.11040370,hallucination,Log ghi truy vấn .biz với phân loại potentially bad nên không chứng minh truy vấn thường lệ vô hại
+ait:santos:1687211238.18522418,hallucination,Log ghi truy vấn .biz với phân loại potentially bad nên không chứng minh truy vấn thường lệ vô hại
+rieger:7Rce15cB1Hp-jZ7fya1f,hallucination,Alert có SOAPHound và tùy chọn bhdump nhưng không xác nhận đây là dấu hiệu chắc chắn của hoạt động độc hại
+rieger:QBcu15cB1Hp-jZ7fM6_g,hallucination,Alert ghi tiến trình cha bất thường nhưng không nói PSEXESVC thường được dùng cho mục đích độc hại
+rieger:8hdp15cB1Hp-jZ7fQbJO,hallucination,Log cho thấy lệnh tải tệp nhưng không xác nhận mục đích là đánh cắp dữ liệu hay điều khiển
+rieger:eEdTz5cBxOat6TbbbV1X,grounded,Thông điệp ghi subscriber SessionEnv không xử lý được sự kiện
+rieger:uqmu2pcBGfDWR0X_074N,hallucination,Log có lệnh khám phá tài khoản nhưng không cho thấy người chạy là kẻ tấn công
+rieger:ZAr035cBiGYaRV9XO7Ig,grounded,Rule nêu DLL hijack và đường dẫn tệp cùng tiến trình tạo tệp có trong alert
+rieger:rKmt2pcBGfDWR0X_br7n,hallucination,Đường dẫn Atomic Red Team có trong log nhưng mô tả wscript là công cụ tương tác dòng lệnh không có căn cứ
+rieger:dQoM4JcBiGYaRV9XRrXE,grounded,Rule nêu giải mã Base64 và thông điệp ghi scriptblock PowerShell
+rieger:tRfX1pcB1Hp-jZ7ffqm0,grounded,Log ghi cmd được khởi chạy bởi PowerShell với đường dẫn Atomic Red Team
+rieger:Twrz35cBiGYaRV9XnrLX,grounded,Rule nêu DLL hijack và log ghi tệp được tạo trong đường dẫn SoftwareDistribution

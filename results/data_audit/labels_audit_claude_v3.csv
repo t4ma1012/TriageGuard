@@ -1,0 +1,101 @@
+item_id,answer,note,ts
+A000,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A001,TP,không chắc: PAM session trong pha leo thang,claude
+A002,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A003,FP,user đăng nhập mail bình thường,claude
+A004,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A005,FP,"IP không phải attacker / nền (DNS .biz, ClamAV, IDS event)",claude
+A006,FP,user đăng nhập mail bình thường,claude
+A007,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A008,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A009,FP,lỗi giao thức TLS/SMTP nền,claude
+A010,FP,"IP không phải attacker / nền (DNS .biz, ClamAV, IDS event)",claude
+A011,FP,lỗi giao thức TLS/SMTP nền,claude
+A012,FP,lỗi giao thức TLS/SMTP nền,claude
+A013,FP,lỗi giao thức TLS/SMTP nền,claude
+A014,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A015,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A016,FP,lỗi giao thức TLS/SMTP nền,claude
+A017,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A018,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A019,FP,lỗi giao thức TLS/SMTP nền,claude
+A020,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A021,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A022,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A023,FP,lỗi giao thức TLS/SMTP nền,claude
+A024,FP,lỗi giao thức TLS/SMTP nền,claude
+A025,FP,"IP không phải attacker / nền (DNS .biz, ClamAV, IDS event)",claude
+A026,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A027,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A028,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A029,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A030,FP,lỗi giao thức TLS/SMTP nền,claude
+A031,FP,lỗi giao thức TLS/SMTP nền,claude
+A032,FP,user đăng nhập mail bình thường,claude
+A033,FP,lỗi giao thức TLS/SMTP nền,claude
+A034,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A035,FP,lỗi giao thức TLS/SMTP nền,claude
+A036,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A037,FP,lỗi giao thức TLS/SMTP nền,claude
+A038,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A039,FP,user đăng nhập mail bình thường,claude
+A040,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A041,FP,lỗi giao thức TLS/SMTP nền,claude
+A042,FP,user đăng nhập mail bình thường,claude
+A043,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A044,FP,lỗi giao thức TLS/SMTP nền,claude
+A045,FP,"IP không phải attacker / nền (DNS .biz, ClamAV, IDS event)",claude
+A046,FP,lỗi giao thức TLS/SMTP nền,claude
+A047,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A048,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A049,FP,lỗi giao thức TLS/SMTP nền,claude
+A050,FP,lỗi giao thức TLS/SMTP nền,claude
+A051,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A052,FP,user đăng nhập mail bình thường,claude
+A053,FP,lỗi giao thức TLS/SMTP nền,claude
+A054,FP,lỗi giao thức TLS/SMTP nền,claude
+A055,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A056,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A057,FP,lỗi giao thức TLS/SMTP nền,claude
+A058,FP,lỗi giao thức TLS/SMTP nền,claude
+A059,FP,"IP không phải attacker / nền (DNS .biz, ClamAV, IDS event)",claude
+A060,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A061,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A062,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A063,FP,user đăng nhập mail bình thường,claude
+A064,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A065,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A066,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A067,FP,user đăng nhập mail bình thường,claude
+A068,FP,lỗi giao thức TLS/SMTP nền,claude
+A069,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A070,FP,lỗi giao thức TLS/SMTP nền,claude
+A071,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A072,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A073,FP,lỗi giao thức TLS/SMTP nền,claude
+A074,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A075,FP,"IP không phải attacker / nền (DNS .biz, ClamAV, IDS event)",claude
+A076,FP,user đăng nhập mail bình thường,claude
+A077,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A078,FP,"IP không phải attacker / nền (DNS .biz, ClamAV, IDS event)",claude
+A079,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A080,FP,lỗi giao thức TLS/SMTP nền,claude
+A081,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A082,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A083,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A084,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A085,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A086,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A087,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A088,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A089,FP,lỗi giao thức TLS/SMTP nền,claude
+A090,FP,lỗi giao thức TLS/SMTP nền,claude
+A091,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A092,FP,user đăng nhập mail bình thường,claude
+A093,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude
+A094,FP,"IP không phải attacker / nền (DNS .biz, ClamAV, IDS event)",claude
+A095,FP,lỗi giao thức TLS/SMTP nền,claude
+A096,FP,lỗi giao thức TLS/SMTP nền,claude
+A097,FP,lỗi giao thức TLS/SMTP nền,claude
+A098,FP,lỗi giao thức TLS/SMTP nền,claude
+A099,TP,hành vi tấn công từ IP attacker hoặc đúng pha (dirb/scan/leo thang),claude

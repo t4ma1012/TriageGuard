@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+/data/*
+!/data/DATA_CARD.md
+*.pcap
+*.pcapng
+*.parquet
+*.npy
+*.npz
+*.pt
+*.ckpt
+*.zip
+/tools/
+/.ollama_models/
+/logs/

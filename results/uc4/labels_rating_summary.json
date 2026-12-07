@@ -1,0 +1,28 @@
+{
+ "raters": [
+  "claude",
+  "gpt",
+  "gemini"
+ ],
+ "n": 40,
+ "majority": {
+  "grounded": 26,
+  "incomplete": 8,
+  "?": 5,
+  "hallucination": 1
+ },
+ "pairwise": {
+  "claude-gpt": {
+   "agree": 13,
+   "kappa": 0.10596026490066235
+  },
+  "claude-gemini": {
+   "agree": 32,
+   "kappa": 0.5778364116094987
+  },
+  "gpt-gemini": {
+   "agree": 16,
+   "kappa": 0.11111111111111116
+  }
+ }
+}

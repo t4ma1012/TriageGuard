@@ -1,0 +1,101 @@
+item_id,answer,note,ts
+A000,TP,IP attacker dò tệp .hta trong pha dirb,codex
+A001,?,Phiên systemd mở cho jward nhưng thiếu bằng chứng liên hệ attacker,codex
+A002,TP,IP attacker dò URL lạ gây 404 trong pha dirb,codex
+A003,FP,Đăng nhập mail từ IP khác attacker,codex
+A004,TP,IP attacker dò tệp .hta bị máy chủ chặn,codex
+A005,FP,Truy vấn tên miền .biz ngoài pha tấn công từ IP khác attacker,codex
+A006,FP,Đăng nhập mail thông thường từ IP khác attacker,codex
+A007,TP,IP attacker dò tệp .hta trong pha dirb,codex
+A008,TP,IP attacker dò đường dẫn msadc trong pha dirb,codex
+A009,FP,Lỗi TLS giữa các IP không liên quan attacker,codex
+A010,FP,Truy vấn .biz cách xa pha tấn công từ IP khác attacker,codex
+A011,FP,Lỗi bắt tay TLS ngoài pha tấn công không có dấu hiệu khai thác,codex
+A012,FP,Lỗi TLS cách xa pha tấn công và không liên quan IP attacker,codex
+A013,FP,Lỗi bắt tay TLS ngoài pha tấn công không chứng minh hoạt động attacker,codex
+A014,TP,IP attacker dò đường dẫn msadc gây 404,codex
+A015,TP,Nhiều lỗi 404 từ IP attacker đang quét dirb,codex
+A016,FP,Lỗi TLS không liên quan IP attacker trong pha cracking,codex
+A017,TP,IP attacker thăm dò SSH không gửi chuỗi nhận dạng,codex
+A018,TP,IP attacker dò đường dẫn _mem_bin trong pha dirb,codex
+A019,FP,Lỗi TLS ngoài pha tấn công giữa các IP khác attacker,codex
+A020,TP,IP attacker dùng Nmap Scripting Engine quét HTTP,codex
+A021,TP,IP attacker dò URL web3 gây 404 trong pha dirb,codex
+A022,TP,Sudo đọc /etc/shadow từ thư mục uploads trong pha leo thang quyền,codex
+A023,FP,Lỗi TLS giữa các IP khác attacker dù trùng pha dirb,codex
+A024,FP,Lỗi TLS không liên quan IP attacker hay tuồn dữ liệu DNS,codex
+A025,FP,Truy vấn .biz từ IP khác attacker cách xa pha tấn công,codex
+A026,TP,IP attacker dò server-status trong pha dirb,codex
+A027,TP,IP attacker dò tệp .hta bị từ chối truy cập,codex
+A028,TP,IP attacker thăm dò HTTP nhận 403 trong pha quét dịch vụ,codex
+A029,TP,Yêu cầu dò admin.php từ IP attacker gây lỗi 500,codex
+A030,FP,Lỗi TLS giữa các IP khác attacker trong pha dnsteal,codex
+A031,?,Lỗi TLS tới IP attacker trên cổng 587 nhưng chưa rõ liên hệ tấn công,codex
+A032,FP,Đăng nhập mail từ IP khác attacker trong pha dnsteal,codex
+A033,FP,Lỗi bắt tay TLS ngoài pha tấn công và không liên quan IP attacker,codex
+A034,TP,IP attacker dùng WPScan dò plugin WordPress,codex
+A035,FP,Lỗi TLS giữa các IP khác attacker trong pha cracking,codex
+A036,TP,IP attacker dò tệp .passwd trong pha dirb,codex
+A037,FP,Lỗi TLS ngoài pha tấn công giữa các IP khác attacker,codex
+A038,TP,IP attacker dò chỉ mục thư mục trong pha dirb,codex
+A039,FP,Đăng nhập mail thông thường ngoài pha tấn công,codex
+A040,TP,IP attacker dò thư mục WordPress không có trang chỉ mục,codex
+A041,FP,Lỗi TLS không liên quan IP attacker trong pha cracking,codex
+A042,FP,Đăng nhập mail từ IP khác attacker ngoài pha tấn công,codex
+A043,TP,IP attacker dò URL saml gây 404 trong pha dirb,codex
+A044,FP,Lỗi TLS ngoài pha tấn công và không liên quan IP attacker,codex
+A045,FP,ClamAV cập nhật cơ sở dữ liệu định kỳ,codex
+A046,FP,Lỗi TLS giữa các IP khác attacker trong pha dnsteal,codex
+A047,TP,IP attacker dò tệp .hta trong thư mục WordPress,codex
+A048,TP,IP attacker dò chỉ mục thư mục trong pha dirb,codex
+A049,FP,Lỗi TLS giữa các IP khác attacker trong pha quét mạng,codex
+A050,FP,Lỗi bắt tay TLS ngoài pha tấn công từ IP khác attacker,codex
+A051,TP,IP attacker dò tệp .hta bị cấu hình máy chủ chặn,codex
+A052,FP,Đăng nhập mail từ IP khác attacker không có dấu hiệu bất thường,codex
+A053,FP,Lỗi TLS không liên quan IP attacker trong pha quét mạng,codex
+A054,FP,Lỗi TLS giữa các IP khác attacker trong pha dnsteal,codex
+A055,TP,IP attacker dò tệp .hta trong pha dirb,codex
+A056,TP,IP attacker dò thư mục wp-admin trong pha dirb,codex
+A057,FP,Lỗi TLS giữa các IP khác attacker không cho thấy tuồn dữ liệu,codex
+A058,FP,Lỗi TLS ngoài pha tấn công giữa các IP khác attacker,codex
+A059,FP,Truy vấn .biz cách xa pha tấn công từ IP khác attacker,codex
+A060,TP,IP attacker dùng Nmap Scripting Engine thăm dò /sdk,codex
+A061,TP,IP attacker dò chỉ mục thư mục sitemaps trong pha dirb,codex
+A062,TP,IP attacker dò URL _test gây 404 trong pha dirb,codex
+A063,FP,Đăng nhập mail thông thường ngoài pha tấn công,codex
+A064,TP,IP attacker dùng Nmap thăm dò HTTP,codex
+A065,TP,Nhiều lỗi 404 do IP attacker quét đường dẫn web,codex
+A066,TP,IP attacker dùng Nmap Scripting Engine dò /sdk,codex
+A067,FP,Đăng nhập mail thông thường từ IP khác attacker,codex
+A068,FP,Lỗi TLS không liên quan IP attacker trong pha cracking,codex
+A069,TP,IP attacker dò tệp .hta trong pha dirb,codex
+A070,FP,Lỗi TLS lặp lại ngoài pha tấn công từ IP khác attacker,codex
+A071,TP,Nhiều lỗi 404 từ IP attacker đang quét dirb,codex
+A072,TP,IP attacker quét đường dẫn web gây nhiều lỗi 404,codex
+A073,FP,Lỗi TLS giữa các IP khác attacker trong pha quét mạng,codex
+A074,TP,IP attacker dò tệp .hta trong thư mục plugin giao diện,codex
+A075,FP,ClamAV cập nhật cơ sở dữ liệu trong lúc pha cracking diễn ra,codex
+A076,FP,Đăng nhập mail từ IP khác attacker trong pha dnsteal,codex
+A077,TP,IP attacker quét SSH không gửi chuỗi nhận dạng,codex
+A078,FP,Truy vấn .biz ngoài pha tấn công từ IP khác attacker,codex
+A079,TP,IP attacker thăm dò SSH trong pha quét dịch vụ,codex
+A080,FP,Lỗi TLS giữa các IP khác attacker trong pha dirb,codex
+A081,TP,Nhiều lỗi 404 từ IP attacker quét đường dẫn web,codex
+A082,TP,IP attacker dò server-status trong pha dirb,codex
+A083,TP,IP attacker dò đường dẫn msadc trong pha dirb,codex
+A084,TP,IP attacker dò đường dẫn _mem_bin trong pha dirb,codex
+A085,TP,IP attacker dùng WPScan dò URL thử nghiệm,codex
+A086,TP,IP attacker quét đường dẫn WordPress gây nhiều lỗi 404,codex
+A087,TP,IP attacker dò server-status trong pha dirb,codex
+A088,TP,Chuyển từ www-data sang jwilkinson qua su trong pha reverse_shell,codex
+A089,FP,Lỗi TLS cách xa pha tấn công giữa các IP khác attacker,codex
+A090,FP,Lỗi bắt tay TLS không liên quan IP attacker trong pha cracking,codex
+A091,TP,IP attacker dò tệp .history trong pha quét dịch vụ,codex
+A092,FP,Đăng nhập mail thông thường cách xa pha tấn công,codex
+A093,TP,IP attacker dò tệp .hta trong pha dirb,codex
+A094,FP,Truy vấn .biz từ IP khác attacker không cho thấy hoạt động cracking,codex
+A095,FP,Lỗi TLS ngoài pha tấn công giữa các IP khác attacker,codex
+A096,FP,Lỗi TLS lặp lại ngoài pha tấn công từ IP khác attacker,codex
+A097,FP,Lỗi TLS ngoài pha tấn công và không liên quan IP attacker,codex
+A098,FP,Lỗi bắt tay TLS giữa các IP khác attacker trong pha dnsteal,codex
+A099,TP,IP attacker dò server-status trong pha dirb,codex

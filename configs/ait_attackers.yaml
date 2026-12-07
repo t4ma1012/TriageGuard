@@ -1,0 +1,16 @@
+# IP liên quan attacker cho từng kịch bản AIT-ADS (labels.csv KHÔNG có IP).
+# Chọn từ results/data_audit/ait_ip_enrichment.csv (src/data/ait_enrich.py), quy tắc chọn (Claude, 2026-11-28):
+#  - IP private có n_in lớn nhất (≫ 1000, tỉ lệ tần suất trong/ngoài khung ≥ 20): có vẻ là cổng/NAT mà traffic tấn công đi qua
+#    (ngoài khung chỉ sinh nhiễu TLS hai chiều) -> CHỈ dùng kèm điều kiện "rule giàu trong khung" (xem src/data/ait.py);
+#  - IP private có n_out = 0 và n_in ≥ 20 (chỉ xuất hiện khi tấn công).
+#  - IP public KHÔNG chọn (đa số thuộc CDN/cloud, số lần nhỏ) — là hạn chế, ghi trong DATA_CARD.
+# Số trong ngoặc: n_in / n_out / tỉ lệ tần suất.
+fox: ["172.17.130.196", "192.168.130.77"]          # 410943/7005/3092 ; 61/0/3216
+harrison: ["10.237.1.238", "172.28.192.242"]       # 416339/11827/1156 ; 57/0/1871
+russellmitchell: ["172.19.131.174", "192.168.230.122"]  # 7793/3860/72 ; 66/0/2342
+santos: ["172.21.128.119"]                         # 7829/4171/101
+shaw: ["172.24.249.224"]                           # 5189/10269/41
+wardbeck: ["10.132.56.81"]                         # 5427/14788/24
+wheeler: ["10.38.243.125", "172.27.181.218"]       # 419952/47681/749 ; 57/0/4845
+wilson: ["10.182.193.78", "192.168.226.71"]        # 427259/16406/1976 ; 58/0/4401
+rule_ratio_min: 10   # rule phải có tần suất trong khung ≥ 10× ngoài khung mới được tính TP

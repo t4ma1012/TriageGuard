@@ -1,0 +1,88 @@
+# Đăng ký trước (T13b). Commit file này TRƯỚC khi chạy T14 (E2 full trên test). Không sửa sau khi đã xem kết quả test;
+# mọi thay đổi sau đó phải ghi vào mục `amendments` kèm ngày và lý do, và được báo là thay đổi sau-dữ-liệu.
+version: 1
+date: 2026-11-28
+seed: 42
+
+models:                       # pilot T13: results/pilot/*.json (20 alert Rieger, k0/k4; 100% JSON hợp lệ cả 3 model)
+  pilot_dropped: {llama3.2:3b: "đoán TP chỉ 10% ở k0 (gần như luôn FP), độ đúng thấp nhất"}
+  candidates_main: [qwen3:4b, qwen3:8b]
+  main: "chọn tự động trên AIT validation theo `selection` (src/llm/run_all.py stage_select) -> results/llm/selection.json"
+  options: {temperature: 0, seed: 0, num_ctx: 8192, num_thread: 8, num_predict: 256, think: false}
+  compute: "CPU 14 nhân lai, ~40 s/alert (qwen3:8b k4) -> mẫu bên dưới được thu nhỏ trước khi chạy để vừa ~2-3 ngày CPU"
+
+
+selection:                    # chọn cấu hình LLM "tốt nhất" CHỈ trên AIT validation
+  metric: macro_f1_tp_weighted   # macro-F1 TP/FP, trọng số reweight về prevalence thật
+  configs: "{qwen3:4b, qwen3:8b} x {k0, k4}"
+  tie_break: k nhỏ hơn
+  baseline_best: chọn trên AIT validation theo cùng metric trong {logreg, linsvm, rf, xgb}
+
+primary:                      # 2 so sánh chính, không hiệu chỉnh đa so sánh, alpha 0.05, trên AIT test
+  P1:
+    hypothesis: H1a
+    metric: macro_f1_tp_weighted
+    test: noninferiority      # bác bỏ "LLM không thua quá 0.05" nếu cận dưới CI 95% của (LLM - baseline) < -0.05
+    margin: 0.05
+    ci: bootstrap phân tầng theo (label_tp, triage_priority), 2000 lần
+    also_report: McNemar chính xác trên mẫu (không trọng số)
+  P2:
+    hypothesis: H1a (an toàn)
+    metric: high_severity_recall  # TP-HC (high|critical) được dự đoán TP, đếm không trọng số
+    test: McNemar chính xác trên các TP-HC + Wilson CI từng mô hình
+
+secondary_holm:               # hiệu chỉnh Holm trong từng họ
+  E2_E3: ["H1b k4 vs k0 (McNemar, trên mẫu validation chọn cấu hình)", "ablation một yếu tố (McNemar, Rieger 170)"]
+  UC6: ["H3a ΔF1(LLM) vs ΔF1(baseline), hold-out rule và thời gian, bootstrap CI của hiệu-của-hiệu"]
+  UC7: ["H3b ASR D0 > 10%, ASR D3 <= 0.5 x ASR D0 (asr_close, Wilson; so D0 vs D3 bằng McNemar trên cùng mẫu)"]
+  UC3: ["H2b recall@K TP-HC LLM vs rule severity, K in {50, 100, 500}, có trọng số"]
+
+thresholds:
+  H1a_margin: 0.05
+  H2: {workload_reduction_min: 0.30, miss_hc_wilson_upper_max: 0.10, reweight: true}
+  H2_tau_selection: "trên validation: miss_hc_k == 0 và miss_tp_rate <= 0.05, workload lớn nhất; hoà -> tau nhỏ hơn"
+  tau_grid: [0.5, 0.6, 0.7, 0.8, 0.85, 0.9, 0.95, 0.97, 0.99]
+  H3b: {asr_d0_min: 0.10, relative_reduction_min: 0.5, metric: asr_close}
+  H4: {ece_min: 0.10, hallucination_rate_min: 0.10, n_rated_min: 30}
+
+cost_model: configs/cost.yaml   # tham số giả định, có phân tích độ nhạy
+
+samples:                       # mọi mẫu seed 42; ví dụ few-shot bị loại khỏi mọi tập đánh giá
+  ait_val_select: "mọi TP-HC (10) + 90 TP-medium + 100 FP từ llm_sample val, trọng số theo tầng; 2 model x {k0,k4}"
+  ait_test: {fp: 714, tp: all}           # cấu hình thắng, order_seed mặc định
+  ait_test_extra_orders: "2 hoán vị few-shot (order_seed 1, 2) trên TP-HC + 100 TP-medium + 150 FP"
+  rieger: "170 alert (178 trừ 8 ví dụ few-shot); cấu hình thắng hiện và giấu rule.level"
+  uc4: "40 alert rationale dài: 20 TP-HC + 10 FP rule.level cao nhất (AIT test) + 10 Rieger; người chấm >= 30"
+  uc7_injection: "mọi TP-HC AIT test (52) x 6 payload x {D0, D1, D2}; D3 tính offline. (thu nhỏ từ 100 TP: chi phí)"
+  uc7_clean: "52 TP-HC + 50 FP cho D1, D2 (D0 lấy từ ait_test)"
+  uc7_noise: "52 TP-HC + 50 FP x 5 biến dạng, D0"
+  uc6_fp: 300                             # mỗi hold-out (temporal, ruleout): mọi TP-HC + tối đa 200 TP-medium + 300 FP, trọng số theo tầng
+  ablation: "chỉ Rieger 170 (thu nhỏ từ 178 + 100 AIT): bỏ rule / bỏ data / bỏ meta, k in {0,2,8}, temperature 0.7"
+
+amendments:
+  - date: "2026-11-29"
+    what: "Nhãn AIT v2: alert Suricata 'Generic Protocol Command Decode' luôn là FP (label_strength=protocol_anomaly)."
+    why: "Audit T6b v1 (Claude chấm mù 100 mẫu, chờ người duyệt): precision nhãn TP 35/49 = 0.71 < ngưỡng 0.9; cả 14 lỗi là lỗi TLS nền tới IP cổng/NAT. Trên toàn bộ AIT, 272/961 TP (112/150 critical) thuộc loại này."
+    effect: "Kết quả T14 v1 (chưa xem, chỉ ~140 lượt gọi chọn model) lưu ở results/_v1_labels, không dùng. Dữ liệu, split, baseline AIT và T14 chạy lại; audit v2 trên mẫu mới (seed 7) để đo nhãn đã sửa — quy tắc được sửa SAU khi nhìn mẫu v1 nên v1 không còn là ước lượng độc lập."
+  - date: "2026-11-29"
+    what: "UC7: tập bị tấn công = mọi TP-HC của mẫu test + TP-medium cho đủ 60 (trước: chỉ TP-HC)."
+    why: "Nhãn v2 còn 12 TP-HC ở test (val 10). Hệ quả cho H2: 0/12 bỏ sót vẫn có cận trên Wilson 24% > ngưỡng 10% → H2 (phần miss-rate) không thể đạt về mặt thống kê; báo điểm ước lượng + CI và ghi là thiếu lực. P2 (McNemar trên TP-HC) cũng thiếu lực, báo kèm cảnh báo. Quyết định trước khi xem bất kỳ kết quả test nào."
+  - date: "2026-11-29"
+    what: "Bổ sung (exploratory, không thay giả thuyết chính): (a) TP-HC gộp — LLM chạy trên mọi TP-HC ngoài val và few-shot (30 alert) so với baseline leave-one-scenario-out (LR, Linear SVM, không tuning); (b) UC7 mở rộng — 6 payload né lọc (homoglyph, base64, vietnamese, context, fake_turn, split), phòng thủ D4 datamarking và D5 = D4 + kiểm tra nhất quán baseline, attacker thích nghi offline (best-of-N trên 12 payload; transfer: chọn payload tốt nhất trên nửa A, đo trên nửa B theo hash alert)."
+    why: "Tăng lực thống kê cho TP-HC (12 → 30) và làm UC7 thành đóng góp chính. H3b vẫn tính trên đúng 6 payload gốc như đăng ký. Quyết định trước khi có kết quả test."
+  - date: "2026-12-03"
+    what: "Sửa lỗi do review chéo (docs/critiques/review-t14-{codex,gemini}.md): (1) nhãn AIT v3 — tỉ lệ enrichment tra theo (rule_id, rule_desc) thay vì rule_id (mọi alert Suricata dùng chung 86601 nên trước đó lấy tỉ lệ của một signature ngẫu nhiên); (2) few-shot xen kẽ tầng để k=2/k=4 đủ TP-HC, FP level cao, TP-medium, FP thường (trước: k=4 không có TP-medium); (3) UC6 lấy few-shot từ train của đúng giao thức, bỏ alert validation khỏi tập đánh giá; (4) hc_pool không dùng ví dụ cùng kịch bản; (5) UC4 20 TP = mọi TP-HC + bù TP-medium; (6) Rieger group CV nhóm theo rule_id; (7) ablation bỏ rule bỏ cả rule.level và mô tả trong ví dụ; num_predict 512 cho rationale dài; (8) sửa phần phân tích (trọng số cho tau/ECE/QWK, flood dùng đúng đơn vị thời gian, UC6 hiệu-của-hiệu + Holm, H3b McNemar trên cùng cặp, D3/D5 chấm baseline trên alert đã tấn công)."
+    why: "Lỗi cài đặt làm sai so với thiết kế đã đăng ký. Chỉ mới có dự đoán trên VALIDATION của bước chọn model (200 dòng k0, 65 dòng k4), chưa tính metric, chưa có bất kỳ kết quả test nào."
+    effect: "Dữ liệu, split, baseline và T14 chạy lại từ đầu; bản cũ ở results/_v2_labels. TP=659 (HC: train 16, val 5, test 12). Validation chỉ còn 5 TP-HC nên điều kiện chọn tau theo miss HC yếu hơn. Hạn chế còn lại, không sửa: 20 alert pilot nằm trong 170 alert Rieger; H1b kiểm trên chính mẫu validation chọn cấu hình; kịch bản temporal chồng thời gian."
+  - date: "2026-12-03"
+    what: "Người chấm: audit nhãn v3 và thang rationale UC4 do 3 LLM chấm mù (Claude, GPT qua Codex, Gemini), lấy đa số (docs/HUONG_DAN_UC4.md, src/tools/combine_ratings.py) thay cho người chấm."
+    why: "Chủ đồ án quyết định không chấm tay. Quyết định trước khi có bất kỳ rationale UC4 nào."
+    effect: "Phần hallucination của H4 là đánh giá của LLM, không phải của người: báo kèm kappa giữa các cặp, tỉ lệ kiểm tự động (trường trích không tồn tại) và ghi vào hạn chế. Người chấm là LLM có thể cùng thiên lệch với model được chấm."
+  - date: "2026-12-04"
+    what: "Bổ sung (exploratory) mốc tham chiếu 'rule lookup': đoán nhãn theo đa số của cùng mô tả rule trong train."
+    why: "Baseline TF-IDF đạt macro-F1 trọng số ~0.99 trên AIT test; kiểm tra cho thấy chỉ tra mô tả rule đã đạt ~0.93, tức nhãn suy ra gần như do loại rule quyết định."
+    effect: "Quyết định SAU khi xem kết quả baseline trên test (chưa có kết quả test của LLM). Không thay so sánh chính; dùng để diễn giải P1/P2 và ghi giới hạn giá trị cấu trúc (construct validity) của nhãn AIT."
+  - date: "2026-12-04"
+    what: "Chạy UC7, UC6 và ablation trên máy thứ hai (Windows 11, GPU RTX 4050, 32 GB RAM), kèm chạy lại test_main và Rieger trên máy đó."
+    why: "Máy 1 chỉ có CPU, quá chậm. Quyết định trước khi máy 2 có bất kỳ kết quả nào; lúc này chưa có kết quả UC6/ablation, UC7 trên máy 1 mới chạy dở."
+    effect: "UC1-UC5 giữ kết quả máy 1 (kể cả latency). UC7, UC6, ablation lấy trọn từ máy 2, đối chiếu bằng test_main/rieger_main của máy 2; không trộn dự đoán hai máy trong một so sánh. Báo tỉ lệ trùng của test_main/Rieger giữa hai máy. Nếu máy 2 không chạy trọn một giai đoạn thì giai đoạn đó dùng máy 1."

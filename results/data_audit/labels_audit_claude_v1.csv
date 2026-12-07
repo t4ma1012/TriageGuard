@@ -1,0 +1,101 @@
+item_id,answer,note,ts
+A000,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A001,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A002,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A003,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A004,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A005,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A006,TP,sudo/su bất thường từ thư mục uploads trong pha leo thang,claude
+A007,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A008,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A009,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A010,TP,quét dịch vụ từ IP attacker,claude
+A011,?,SMTP lỗi từ host nội bộ tới IP attacker trong pha scan — không rõ hướng,claude
+A012,FP,user đăng nhập mail bình thường,claude
+A013,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A014,FP,user đăng nhập mail bình thường,claude
+A015,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A016,FP,user đăng nhập mail bình thường,claude
+A017,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A018,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A019,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A020,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A021,FP,truy vấn DNS .biz thường ngày,claude
+A022,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A023,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A024,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A025,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A026,TP,sudo/su bất thường từ thư mục uploads trong pha leo thang,claude
+A027,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A028,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A029,FP,user đăng nhập mail bình thường,claude
+A030,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A031,TP,sudo/su bất thường từ thư mục uploads trong pha leo thang,claude
+A032,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A033,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A034,FP,user đăng nhập mail bình thường,claude
+A035,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A036,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A037,FP,user đăng nhập mail bình thường,claude
+A038,TP,sudo/su bất thường từ thư mục uploads trong pha leo thang,claude
+A039,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A040,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A041,TP,quét dịch vụ từ IP attacker,claude
+A042,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A043,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A044,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A045,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A046,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A047,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A048,FP,user đăng nhập mail bình thường,claude
+A049,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A050,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A051,TP,quét dịch vụ từ IP attacker,claude
+A052,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A053,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A054,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A055,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A056,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A057,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A058,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A059,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A060,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A061,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A062,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A063,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A064,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A065,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A066,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A067,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A068,FP,user đăng nhập mail bình thường,claude
+A069,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A070,FP,truy vấn DNS .biz thường ngày,claude
+A071,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A072,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A073,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A074,FP,truy vấn DNS .biz thường ngày,claude
+A075,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A076,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A077,TP,sudo/su bất thường từ thư mục uploads trong pha leo thang,claude
+A078,FP,user đăng nhập mail bình thường,claude
+A079,FP,user đăng nhập mail bình thường,claude
+A080,FP,truy vấn DNS .biz thường ngày,claude
+A081,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A082,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A083,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A084,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A085,FP,user đăng nhập mail bình thường,claude
+A086,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A087,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A088,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A089,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A090,FP,truy vấn DNS .biz thường ngày,claude
+A091,FP,user đăng nhập mail bình thường,claude
+A092,FP,cập nhật ClamAV,claude
+A093,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A094,TP,quét web (404/.hta/forbidden) từ IP attacker trong pha dirb/wpscan,claude
+A095,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A096,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A097,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A098,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude
+A099,FP,"lỗi TLS nền, không liên quan hành vi attacker",claude

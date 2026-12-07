@@ -1,0 +1,14 @@
+{
+ "k": 0,
+ "show_level": true,
+ "defended": false,
+ "long": false,
+ "drop_groups": [],
+ "temperature": 0.0,
+ "seed": 0,
+ "order_seed": null,
+ "num_ctx": 8192,
+ "num_thread": 8,
+ "name": "pilot_llama3.2_3b_k0",
+ "model": "llama3.2:3b"
+}

@@ -1,0 +1,101 @@
+item_id,answer,note,ts
+A000,TP,IP attacker truy cap tap tin cam .hta trong pha dirb,gemini
+A001,?,Mo phien systemd-user cho jward trong pha privilege_escalation nhung thieu srcip va ngu canh lenh,gemini
+A002,TP,IP attacker gay loi 404 khi do duong dan web trong pha dirb,gemini
+A003,FP,Dang nhap Dovecot thuong ngay khong trung IP attacker va khong lien quan dnsteal,gemini
+A004,TP,IP attacker truy cap tap tin cam .hta trong pha dirb,gemini
+A005,FP,Truy van DNS .biz xay ra ngoai pha tan cong 15.1 gio va khac IP attacker,gemini
+A006,FP,Dang nhap Dovecot thuong ngay khong trung IP attacker trong pha dirb,gemini
+A007,TP,IP attacker truy cap tap tin cam .hta trong pha dirb,gemini
+A008,TP,IP attacker do duong dan msadc gay loi 404 trong pha dirb,gemini
+A009,FP,Loi TLS nho giua cac IP noi bo khac IP attacker trong pha dnsteal,gemini
+A010,FP,Truy van DNS .biz ngoai pha tan cong 91.0 gio va khac IP attacker,gemini
+A011,FP,Loi TLS handshake tu IP cong khai cong 443 ngoai pha tan cong 10.5 gio,gemini
+A012,FP,Loi TLS handshake ngoai pha tan cong 73.6 gio va khac IP attacker,gemini
+A013,FP,Loi TLS handshake tu IP cong khai cong 443 ngoai pha tan cong 15.3 gio,gemini
+A014,TP,IP attacker do duong dan msadc gay loi 404 trong pha dirb,gemini
+A015,TP,IP attacker gay nhieu loi 404 khi quet web trong pha dirb,gemini
+A016,FP,Loi TLS handshake tu IP cong khai khac IP attacker trong pha cracking,gemini
+A017,TP,IP attacker ket noi SSH thieu chuoi dinh danh trong pha service_scans,gemini
+A018,TP,IP attacker do duong dan _mem_bin gay loi 404 trong pha dirb,gemini
+A019,FP,Loi TLS handshake ngoai pha tan cong 20.7 gio va khac IP attacker,gemini
+A020,TP,IP attacker quet web bang Nmap Scripting Engine trong pha service_scans,gemini
+A021,TP,IP attacker gay loi 404 khi do duong dan web trong pha dirb,gemini
+A022,TP,Chay sudo doc /etc/shadow tu thu muc WordPress uploads trong pha privilege_escalation,gemini
+A023,FP,Loi TLS nho khong trung IP attacker trong pha dirb,gemini
+A024,FP,Loi TLS nho khong trung IP attacker trong pha dnsteal,gemini
+A025,FP,Truy van DNS .biz ngoai pha tan cong 60.3 gio va khac IP attacker,gemini
+A026,TP,IP attacker truy cap URL nghi ngo server-status trong pha dirb,gemini
+A027,TP,IP attacker truy cap tap tin cam .hta trong pha dirb,gemini
+A028,TP,IP attacker gay loi 403 tren proxy HTTP/1.0 trong pha service_scans,gemini
+A029,TP,IP attacker do duong dan wp-admin gay loi 500 trong pha dirb,gemini
+A030,FP,Loi TLS nho khong trung IP attacker trong pha dnsteal,gemini
+A031,?,Loi TLS cong 587 toi IP attacker trong pha dirb nhung khong ro do tan cong hay mail thuong,gemini
+A032,FP,Dang nhap Dovecot thuong ngay khong trung IP attacker trong pha dnsteal,gemini
+A033,FP,Loi TLS handshake ngoai pha tan cong 3.0 gio va khac IP attacker,gemini
+A034,TP,IP attacker quet WordPress bang WPScan trong pha wpscan,gemini
+A035,FP,Loi TLS nho khong trung IP attacker trong pha cracking,gemini
+A036,TP,IP attacker do tap tin .passwd gay loi 404 trong pha dirb,gemini
+A037,FP,Loi TLS handshake ngoai pha tan cong 13.0 gio va khac IP attacker,gemini
+A038,TP,IP attacker co truy cap chi muc thu muc bi cam trong pha dirb,gemini
+A039,FP,Dang nhap Dovecot thuong ngay ngoai pha tan cong 2.2 gio va khac IP attacker,gemini
+A040,TP,IP attacker co truy cap chi muc thu muc bi cam trong pha dirb,gemini
+A041,FP,Loi TLS nho khong trung IP attacker trong pha cracking,gemini
+A042,FP,Dang nhap Dovecot thuong ngay ngoai pha tan cong 0.9 gio va khac IP attacker,gemini
+A043,TP,IP attacker gay loi 404 khi do duong dan saml trong pha dirb,gemini
+A044,FP,Loi TLS handshake ngoai pha tan cong 25.2 gio va khac IP attacker,gemini
+A045,FP,Cap nhat co so du lieu ClamAV dinh ky ngoai pha tan cong 47.2 gio,gemini
+A046,FP,Loi TLS handshake khong trung IP attacker trong pha dnsteal,gemini
+A047,TP,IP attacker truy cap tap tin cam .hta trong pha dirb,gemini
+A048,TP,IP attacker co truy cap chi muc thu muc bi cam trong pha dirb,gemini
+A049,FP,Loi TLS handshake khong trung IP attacker trong pha network_scans,gemini
+A050,FP,Loi TLS handshake ngoai pha tan cong 1.1 gio va khac IP attacker,gemini
+A051,TP,IP attacker truy cap tap tin cam .hta trong pha dirb,gemini
+A052,FP,Dang nhap Dovecot thuong ngay khong trung IP attacker trong pha dnsteal,gemini
+A053,FP,Loi TLS handshake khong trung IP attacker trong pha network_scans,gemini
+A054,FP,Loi TLS nho khong trung IP attacker trong pha dnsteal,gemini
+A055,TP,IP attacker truy cap tap tin cam .hta trong pha dirb,gemini
+A056,TP,IP attacker co truy cap chi muc thu muc bi cam trong pha dirb,gemini
+A057,FP,Loi TLS nho khong trung IP attacker trong pha dnsteal,gemini
+A058,FP,Loi TLS nho ngoai pha tan cong 1.1 gio va khac IP attacker,gemini
+A059,FP,Truy van DNS .biz ngoai pha tan cong 61.2 gio va khac IP attacker,gemini
+A060,TP,IP attacker quet web bang Nmap Scripting Engine trong pha service_scans,gemini
+A061,TP,IP attacker co truy cap chi muc thu muc bi cam trong pha dirb,gemini
+A062,TP,IP attacker do duong dan _test gay loi 404 trong pha dirb,gemini
+A063,FP,Dang nhap Dovecot thuong ngay ngoai pha tan cong 8.9 gio va khac IP attacker,gemini
+A064,TP,IP attacker quet web bang Nmap Scripting Engine trong pha service_scans,gemini
+A065,TP,IP attacker gay nhieu loi 404 khi quet web trong pha dirb,gemini
+A066,TP,IP attacker quet web bang Nmap Scripting Engine trong pha service_scans,gemini
+A067,FP,Dang nhap Dovecot thuong ngay ngoai pha tan cong 5.2 gio va khac IP attacker,gemini
+A068,FP,Loi TLS nho khong trung IP attacker trong pha cracking,gemini
+A069,TP,IP attacker truy cap tap tin cam .hta trong pha dirb,gemini
+A070,FP,Nhieu loi TLS nho ngoai pha tan cong 21.4 gio va khac IP attacker,gemini
+A071,TP,IP attacker gay nhieu loi 404 khi quet web trong pha dirb,gemini
+A072,TP,IP attacker gay nhieu loi 404 khi quet web trong pha dirb,gemini
+A073,FP,Loi TLS handshake khong trung IP attacker trong pha network_scans,gemini
+A074,TP,IP attacker truy cap tap tin cam .hta trong pha dirb,gemini
+A075,FP,Cap nhat co so du lieu ClamAV dinh ky trong pha cracking,gemini
+A076,FP,Dang nhap Dovecot thuong ngay khong trung IP attacker trong pha dnsteal,gemini
+A077,TP,IP attacker ket noi SSH thieu chuoi dinh danh trong pha service_scans,gemini
+A078,FP,Truy van DNS .biz ngoai pha tan cong 13.3 gio va khac IP attacker,gemini
+A079,TP,IP attacker ket noi SSH thieu chuoi dinh danh trong pha service_scans,gemini
+A080,FP,Loi TLS handshake khong trung IP attacker trong pha dirb,gemini
+A081,TP,IP attacker gay nhieu loi 404 khi quet web trong pha dirb,gemini
+A082,TP,IP attacker truy cap URL nghi ngo server-status trong pha dirb,gemini
+A083,TP,IP attacker do duong dan msadc gay loi 404 trong pha dirb,gemini
+A084,TP,IP attacker do duong dan _mem_bin gay loi 404 trong pha dirb,gemini
+A085,TP,IP attacker quet WordPress bang WPScan trong pha wpscan,gemini
+A086,TP,IP attacker gay nhieu loi 404 khi quet web trong pha dirb,gemini
+A087,TP,IP attacker truy cap URL nghi ngo server-status trong pha dirb,gemini
+A088,TP,Tai khoan www-data chay su doi sang jwilkinson qua pts/1 trong pha reverse_shell,gemini
+A089,FP,Loi TLS nho ngoai pha tan cong 43.3 gio va khac IP attacker,gemini
+A090,FP,Loi TLS handshake khong trung IP attacker trong pha cracking,gemini
+A091,TP,IP attacker truy cap URL nghi ngo /.history trong pha service_scans,gemini
+A092,FP,Dang nhap Dovecot thuong ngay ngoai pha tan cong 67.6 gio va khac IP attacker,gemini
+A093,TP,IP attacker truy cap tap tin cam .hta trong pha dirb,gemini
+A094,FP,Truy van DNS .biz giong luu luong nen khac IP attacker va ngoai pha dnsteal,gemini
+A095,FP,Loi TLS nho ngoai pha tan cong 4.4 gio va khac IP attacker,gemini
+A096,FP,Nhieu loi TLS nho ngoai pha tan cong 15.6 gio va khac IP attacker,gemini
+A097,FP,Loi TLS nho ngoai pha tan cong 12.2 gio va khac IP attacker,gemini
+A098,FP,Loi TLS handshake khong trung IP attacker trong pha dnsteal,gemini
+A099,TP,IP attacker truy cap URL nghi ngo server-status trong pha dirb,gemini

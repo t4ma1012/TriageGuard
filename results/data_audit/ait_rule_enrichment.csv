@@ -1,0 +1,240 @@
+scenario,rule_id,rule_desc,n_in,n_out,rate_ratio
+fox,31101,Web server 400 error code.,380054,8,2226104.2
+fox,31151,Multiple web server 400 error codes from same source ip.,29285,0,1543788.9
+fox,9701,Dovecot Authentication Success.,855,27087,1.7
+fox,30305,Apache: Attempt to access forbidden file or directory.,575,0,30311.7
+fox,31516,Suspicious URL access.,462,0,24354.8
+fox,20101,IDS event.,323,10436,1.6
+fox,31104,Common web attack.,182,0,9594.3
+fox,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,156,5136,1.6
+fox,86601,Suricata: Alert - SURICATA TLS invalid handshake message,154,5136,1.6
+fox,30306,Apache: Attempt to access forbidden directory index.,83,0,4375.4
+fox,86601,Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed,24,0,1265.2
+fox,52507,ClamAV database update,20,1160,0.9
+fox,31122,Web server 500 error code (Internal Error).,14,16,43.4
+fox,20100,First time this IDS alert is generated.,10,38,13.5
+fox,20152,Multiple IDS alerts for same id.,7,174,2.1
+fox,5706,sshd: insecure connection attempt (scan).,7,0,369.0
+fox,5501,PAM: Login session opened.,4,19,10.5
+fox,20151,Multiple IDS events from same source ip.,3,73,2.1
+fox,9705,Dovecot Invalid User Login Attempt.,3,189,0.8
+fox,5402,Successful sudo to ROOT executed.,3,1,79.1
+fox,86601,Suricata: Alert - SURICATA SMTP no server welcome message,2,0,105.4
+fox,86601,Suricata: Alert - SURICATA SMTP invalid reply,2,0,105.4
+fox,86601,Suricata: Alert - SURICATA TLS invalid SSLv2 header,2,0,105.4
+fox,86601,Suricata: Alert - SURICATA HTTP unable to match response to request,2,31,3.3
+fox,2501,syslog: User authentication failure.,2,40,2.6
+fox,5502,PAM: Login session closed.,2,15,6.6
+fox,86601,Suricata: Alert - ET INFO Observed DNS Query to .cloud TLD,1,31,1.6
+fox,31509,CMS (WordPress or Joomla) login attempt.,1,29,1.8
+fox,5503,PAM: User login failed.,1,177,0.3
+fox,5304,User successfully changed UID.,1,0,52.7
+harrison,31101,Web server 400 error code.,384485,4,2524356.0
+harrison,31151,Multiple web server 400 error codes from same source ip.,29619,0,972325.3
+harrison,20101,IDS event.,2178,61684,1.2
+harrison,9701,Dovecot Authentication Success.,2001,30237,2.2
+harrison,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,761,8973,2.8
+harrison,86601,Suricata: Alert - SURICATA TLS invalid handshake message,758,8973,2.8
+harrison,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,706,46477,0.5
+harrison,30305,Apache: Attempt to access forbidden file or directory.,569,0,18679.0
+harrison,31516,Suspicious URL access.,467,0,15330.6
+harrison,31104,Common web attack.,184,0,6040.3
+harrison,30306,Apache: Attempt to access forbidden directory index.,84,0,2757.5
+harrison,20152,Multiple IDS alerts for same id.,41,2588,0.5
+harrison,52507,ClamAV database update,26,942,0.9
+harrison,20100,First time this IDS alert is generated.,14,58,7.8
+harrison,86601,Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed,12,0,393.9
+harrison,31122,Web server 500 error code (Internal Error).,12,0,393.9
+harrison,20151,Multiple IDS events from same source ip.,10,208,1.6
+harrison,20162,Multiple IDS alerts for same id (ignoring now this id).,9,618,0.5
+harrison,31509,CMS (WordPress or Joomla) login attempt.,8,82,3.2
+harrison,86601,Suricata: Alert - ET INFO Observed DNS Query to .cloud TLD,8,93,2.8
+harrison,5501,PAM: Login session opened.,5,0,164.1
+harrison,5502,PAM: Login session closed.,3,0,98.5
+harrison,5402,Successful sudo to ROOT executed.,3,0,98.5
+harrison,9705,Dovecot Invalid User Login Attempt.,3,104,0.9
+harrison,5706,sshd: insecure connection attempt (scan).,2,0,65.7
+harrison,86601,Suricata: Alert - SURICATA SMTP no server welcome message,2,0,65.7
+harrison,86601,Suricata: Alert - SURICATA SMTP invalid reply,2,0,65.7
+harrison,86601,Suricata: Alert - SURICATA TLS invalid SSLv2 header,2,0,65.7
+harrison,2501,syslog: User authentication failure.,2,56,1.2
+harrison,86601,Suricata: Alert - SURICATA TLS invalid record type,1,0,32.8
+harrison,5304,User successfully changed UID.,1,0,32.8
+harrison,5403,First time user executed sudo.,1,0,32.8
+harrison,5503,PAM: User login failed.,1,51,0.6
+russellmitchell,31101,Web server 400 error code.,7105,0,252098.4
+russellmitchell,31151,Multiple web server 400 error codes from same source ip.,550,0,19515.0
+russellmitchell,9701,Dovecot Authentication Success.,375,14061,0.9
+russellmitchell,20101,IDS event.,204,8754,0.8
+russellmitchell,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,88,4314,0.7
+russellmitchell,86601,Suricata: Alert - SURICATA TLS invalid handshake message,82,4314,0.7
+russellmitchell,30305,Apache: Attempt to access forbidden file or directory.,31,0,1099.9
+russellmitchell,86601,Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed,27,0,958.0
+russellmitchell,52507,ClamAV database update,24,752,1.1
+russellmitchell,5706,sshd: insecure connection attempt (scan).,10,0,354.8
+russellmitchell,31516,Suspicious URL access.,6,0,212.9
+russellmitchell,20100,First time this IDS alert is generated.,5,42,4.1
+russellmitchell,86601,Suricata: Alert - SURICATA SMTP no server welcome message,4,0,141.9
+russellmitchell,86601,Suricata: Alert - SURICATA SMTP invalid reply,4,0,141.9
+russellmitchell,86601,Suricata: Alert - SURICATA TLS invalid SSLv2 header,4,0,141.9
+russellmitchell,20152,Multiple IDS alerts for same id.,3,120,0.9
+russellmitchell,31104,Common web attack.,2,0,71.0
+russellmitchell,86601,Suricata: Alert - SURICATA TLS invalid record type,2,0,71.0
+russellmitchell,5501,PAM: Login session opened.,2,12,5.5
+russellmitchell,5402,Successful sudo to ROOT executed.,2,0,71.0
+russellmitchell,86601,Suricata: Alert - SURICATA HTTP invalid response chunk len,1,0,35.5
+russellmitchell,30306,Apache: Attempt to access forbidden directory index.,1,0,35.5
+russellmitchell,31122,Web server 500 error code (Internal Error).,1,0,35.5
+russellmitchell,20151,Multiple IDS events from same source ip.,1,50,0.7
+russellmitchell,86601,Suricata: Alert - SURICATA HTTP unable to match response to request,1,15,2.2
+russellmitchell,5304,User successfully changed UID.,1,0,35.5
+russellmitchell,5502,PAM: Login session closed.,1,9,3.5
+santos,31101,Web server 400 error code.,7163,0,383896.3
+santos,9701,Dovecot Authentication Success.,957,28590,1.8
+santos,31151,Multiple web server 400 error codes from same source ip.,551,0,29530.5
+santos,20101,IDS event.,388,41619,0.5
+santos,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,190,8736,1.2
+santos,86601,Suricata: Alert - SURICATA TLS invalid handshake message,186,8736,1.1
+santos,52507,ClamAV database update,16,744,1.2
+santos,86601,Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed,15,0,803.9
+santos,31516,Suspicious URL access.,12,0,643.1
+santos,20152,Multiple IDS alerts for same id.,11,1459,0.4
+santos,20100,First time this IDS alert is generated.,11,83,7.0
+santos,86601,Suricata: Alert - ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management,10,305,1.8
+santos,30305,Apache: Attempt to access forbidden file or directory.,7,0,375.2
+santos,9705,Dovecot Invalid User Login Attempt.,6,90,3.5
+santos,5706,sshd: insecure connection attempt (scan).,5,0,268.0
+santos,20151,Multiple IDS events from same source ip.,4,190,1.1
+santos,2501,syslog: User authentication failure.,4,56,3.8
+santos,86601,Suricata: Alert - SURICATA HTTP unable to match response to request,4,50,4.2
+santos,5501,PAM: Login session opened.,4,5,35.7
+santos,5503,PAM: User login failed.,2,35,3.0
+santos,86601,Suricata: Alert - SURICATA SMTP no server welcome message,2,0,107.2
+santos,86601,Suricata: Alert - SURICATA SMTP invalid reply,2,0,107.2
+santos,86601,Suricata: Alert - SURICATA TLS invalid SSLv2 header,2,0,107.2
+santos,31104,Common web attack.,2,0,107.2
+santos,31122,Web server 500 error code (Internal Error).,2,2,35.7
+santos,86601,Suricata: Alert - SURICATA TLS invalid record type,2,0,107.2
+santos,86601,Suricata: Alert - ET INFO Observed DNS Query to .cloud TLD,2,21,4.9
+santos,5402,Successful sudo to ROOT executed.,2,0,107.2
+santos,5502,PAM: Login session closed.,2,5,17.9
+santos,31509,CMS (WordPress or Joomla) login attempt.,1,15,3.3
+santos,30306,Apache: Attempt to access forbidden directory index.,1,0,53.6
+santos,20162,Multiple IDS alerts for same id (ignoring now this id).,1,338,0.2
+santos,5304,User successfully changed UID.,1,0,53.6
+santos,5403,First time user executed sudo.,1,1,26.8
+shaw,31101,Web server 400 error code.,4798,62,6211.0
+shaw,31151,Multiple web server 400 error codes from same source ip.,368,0,30011.5
+shaw,9701,Dovecot Authentication Success.,345,27735,1.0
+shaw,20101,IDS event.,201,16068,1.0
+shaw,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,102,7924,1.0
+shaw,86601,Suricata: Alert - SURICATA TLS invalid handshake message,102,7924,1.0
+shaw,52507,ClamAV database update,12,1279,0.8
+shaw,31516,Suspicious URL access.,12,0,978.6
+shaw,30305,Apache: Attempt to access forbidden file or directory.,7,0,570.9
+shaw,5501,PAM: Login session opened.,4,4,65.2
+shaw,31122,Web server 500 error code (Internal Error).,2,0,163.1
+shaw,31104,Common web attack.,2,0,163.1
+shaw,20152,Multiple IDS alerts for same id.,2,267,0.6
+shaw,5402,Successful sudo to ROOT executed.,2,0,163.1
+shaw,5502,PAM: Login session closed.,2,4,32.6
+shaw,5706,sshd: insecure connection attempt (scan).,1,0,81.6
+shaw,30306,Apache: Attempt to access forbidden directory index.,1,0,81.6
+shaw,20151,Multiple IDS events from same source ip.,1,108,0.7
+shaw,5304,User successfully changed UID.,1,0,81.6
+shaw,5403,First time user executed sudo.,1,0,81.6
+wardbeck,31101,Web server 400 error code.,4817,134,2375.7
+wardbeck,9701,Dovecot Authentication Success.,402,32031,0.8
+wardbeck,31151,Multiple web server 400 error codes from same source ip.,370,0,24635.0
+wardbeck,20101,IDS event.,193,23700,0.5
+wardbeck,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,92,11893,0.5
+wardbeck,86601,Suricata: Alert - SURICATA TLS invalid handshake message,88,11893,0.5
+wardbeck,52507,ClamAV database update,18,1062,1.1
+wardbeck,31516,Suspicious URL access.,12,0,799.0
+wardbeck,86601,Suricata: Alert - ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management,10,399,1.7
+wardbeck,20100,First time this IDS alert is generated.,9,71,8.3
+wardbeck,86601,Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed,9,0,599.2
+wardbeck,31509,CMS (WordPress or Joomla) login attempt.,9,99,6.0
+wardbeck,30305,Apache: Attempt to access forbidden file or directory.,7,0,466.1
+wardbeck,5706,sshd: insecure connection attempt (scan).,4,0,266.3
+wardbeck,5501,PAM: Login session opened.,4,24,10.7
+wardbeck,20151,Multiple IDS events from same source ip.,3,147,1.3
+wardbeck,86601,Suricata: Alert - SURICATA SMTP no server welcome message,2,0,133.2
+wardbeck,86601,Suricata: Alert - SURICATA SMTP invalid reply,2,0,133.2
+wardbeck,86601,Suricata: Alert - SURICATA TLS invalid SSLv2 header,2,0,133.2
+wardbeck,31122,Web server 500 error code (Internal Error).,2,0,133.2
+wardbeck,31104,Common web attack.,2,0,133.2
+wardbeck,86601,Suricata: Alert - SURICATA TLS invalid record type,2,0,133.2
+wardbeck,5402,Successful sudo to ROOT executed.,2,1,66.6
+wardbeck,5502,PAM: Login session closed.,2,18,7.0
+wardbeck,30306,Apache: Attempt to access forbidden directory index.,1,0,66.6
+wardbeck,31510,CMS (WordPress or Joomla) brute force attempt.,1,0,66.6
+wardbeck,20152,Multiple IDS alerts for same id.,1,335,0.2
+wardbeck,20162,Multiple IDS alerts for same id (ignoring now this id).,1,50,1.3
+wardbeck,5304,User successfully changed UID.,1,0,66.6
+wardbeck,5403,First time user executed sudo.,1,1,33.3
+wheeler,31101,Web server 400 error code.,387546,4,6588686.3
+wheeler,31151,Multiple web server 400 error codes from same source ip.,30503,0,2592914.1
+wheeler,20101,IDS event.,669,65897,0.9
+wheeler,30305,Apache: Attempt to access forbidden file or directory.,580,0,49303.0
+wheeler,31516,Suspicious URL access.,444,0,37742.3
+wheeler,86601,Suricata: Alert - ET INFO Observed DNS Query to .biz TLD,311,18527,1.4
+wheeler,9701,Dovecot Authentication Success.,231,45480,0.4
+wheeler,31104,Common web attack.,172,0,14620.9
+wheeler,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,168,24408,0.6
+wheeler,86601,Suricata: Alert - SURICATA TLS invalid handshake message,166,24408,0.6
+wheeler,30306,Apache: Attempt to access forbidden directory index.,83,0,7055.4
+wheeler,86601,Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed,24,0,2040.1
+wheeler,20100,First time this IDS alert is generated.,12,101,10.0
+wheeler,52507,ClamAV database update,10,1190,0.7
+wheeler,86601,Suricata: Alert - ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management,10,419,2.0
+wheeler,31509,CMS (WordPress or Joomla) login attempt.,9,1,382.5
+wheeler,20152,Multiple IDS alerts for same id.,7,1009,0.6
+wheeler,5706,sshd: insecure connection attempt (scan).,6,0,510.0
+wheeler,20151,Multiple IDS events from same source ip.,5,705,0.6
+wheeler,31122,Web server 500 error code (Internal Error).,5,0,425.0
+wheeler,86601,Suricata: Alert - SURICATA HTTP unable to match response to request,4,7,42.5
+wheeler,5501,PAM: Login session opened.,3,2,85.0
+wheeler,86601,Suricata: Alert - SURICATA SMTP no server welcome message,2,0,170.0
+wheeler,86601,Suricata: Alert - SURICATA SMTP invalid reply,2,0,170.0
+wheeler,86601,Suricata: Alert - SURICATA TLS invalid SSLv2 header,2,0,170.0
+wheeler,5402,Successful sudo to ROOT executed.,2,0,170.0
+wheeler,5502,PAM: Login session closed.,2,0,170.0
+wheeler,31510,CMS (WordPress or Joomla) brute force attempt.,1,0,85.0
+wheeler,5304,User successfully changed UID.,1,0,85.0
+wheeler,5403,First time user executed sudo.,1,0,85.0
+wilson,31101,Web server 400 error code.,395089,44,666199.7
+wilson,31151,Multiple web server 400 error codes from same source ip.,30548,0,2317953.8
+wilson,9701,Dovecot Authentication Success.,1785,64683,2.1
+wilson,20101,IDS event.,1610,61108,2.0
+wilson,86601,Suricata: Alert - SURICATA TLS invalid record/traffic,826,31276,2.0
+wilson,86601,Suricata: Alert - SURICATA TLS invalid handshake message,820,31276,2.0
+wilson,30305,Apache: Attempt to access forbidden file or directory.,577,0,43782.2
+wilson,31516,Suspicious URL access.,461,0,34980.3
+wilson,31104,Common web attack.,184,0,13961.7
+wilson,30306,Apache: Attempt to access forbidden directory index.,84,0,6373.8
+wilson,20151,Multiple IDS events from same source ip.,29,825,2.7
+wilson,86601,Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed,27,0,2048.7
+wilson,20152,Multiple IDS alerts for same id.,26,986,2.0
+wilson,20100,First time this IDS alert is generated.,20,124,12.1
+wilson,52507,ClamAV database update,16,1136,1.1
+wilson,31509,CMS (WordPress or Joomla) login attempt.,11,140,5.9
+wilson,31122,Web server 500 error code (Internal Error).,11,0,834.7
+wilson,5706,sshd: insecure connection attempt (scan).,9,0,682.9
+wilson,86601,Suricata: Alert - ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management,7,482,1.1
+wilson,20162,Multiple IDS alerts for same id (ignoring now this id).,6,188,2.4
+wilson,20161,Multiple IDS events from same source ip (ignoring now this srcip and id).,4,112,2.7
+wilson,86601,Suricata: Alert - SURICATA SMTP no server welcome message,4,0,303.5
+wilson,86601,Suricata: Alert - SURICATA SMTP invalid reply,4,0,303.5
+wilson,86601,Suricata: Alert - SURICATA TLS invalid SSLv2 header,4,0,303.5
+wilson,5501,PAM: Login session opened.,4,35,8.4
+wilson,9705,Dovecot Invalid User Login Attempt.,3,157,1.4
+wilson,2501,syslog: User authentication failure.,2,56,2.7
+wilson,86601,Suricata: Alert - SURICATA TLS invalid record type,2,0,151.8
+wilson,5502,PAM: Login session closed.,2,31,4.7
+wilson,5402,Successful sudo to ROOT executed.,2,2,50.6
+wilson,5503,PAM: User login failed.,1,96,0.8
+wilson,86601,Suricata: Alert - SURICATA HTTP invalid response chunk len,1,4,15.2
+wilson,31510,CMS (WordPress or Joomla) brute force attempt.,1,0,75.9
+wilson,5304,User successfully changed UID.,1,0,75.9
+wilson,5403,First time user executed sudo.,1,3,19.0

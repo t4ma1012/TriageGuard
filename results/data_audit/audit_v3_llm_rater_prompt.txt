@@ -1,0 +1,11 @@
+Đọc DUY NHẤT file audit_input_v3.csv trong thư mục hiện tại (cột item_id, text; 100 alert SOC đã ẩn danh). KHÔNG đọc bất kỳ file hay thư mục nào khác. Chấm độc lập từng alert theo hướng dẫn dưới đây. Đọc hết cả 100 alert, tự phán đoán từng cái, không viết code phân loại theo từ khoá. In ra đúng 100 dòng dạng: item_id,TP|FP|?,lý do ngắn (không dùng dấu phẩy trong lý do). Không in gì khác.
+## Câu hỏi cho mỗi alert
+**"Alert này có phải do hoạt động của attacker gây ra không?"**
+- **TP**: alert phản ánh hoạt động tấn công. Ví dụ: quét (nmap, dirb, wpscan), truy cập URL lạ/bị cấm hàng loạt, lỗi 400/404 dồn dập từ IP attacker, đăng nhập/sudo/đổi UID bất thường trong lúc có pha leo thang đặc quyền, truy vấn DNS lạ trong pha tuồn dữ liệu (dnsteal).
+- **FP**: hoạt động bình thường. Ví dụ: cập nhật ClamAV/APT, người dùng đăng nhập mail (Dovecot) thường ngày, lỗi TLS lặt vặt không liên quan IP attacker, alert xảy ra cách xa mọi pha tấn công.
+- **?**: không đủ thông tin để quyết định (sẽ tính riêng, không tính vào precision).
+
+## Gợi ý
+- Dòng đầu cho biết thời điểm có nằm trong pha tấn công không, và token IP của attacker (dạng `ip-priv-xxxxxxxx`). So token này với `data.srcip`/`data.dest_ip` của alert.
+- Nằm trong pha tấn công **không** tự động là TP: người dùng bình thường vẫn hoạt động cùng lúc.
+- Đừng mất quá 1 phút cho một alert; phân vân thì chọn `?` và ghi chú.

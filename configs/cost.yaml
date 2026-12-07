@@ -1,0 +1,14 @@
+# Tham số mô phỏng ca trực (UC2) — giả định, có phân tích độ nhạy
+alerts_per_hour: 60
+analyst_minutes_per_alert: 5
+cost_review_usd: 5           # chi phí analyst xem 1 alert (≈ 5 phút); áp cho mọi alert không bị tự đóng
+cost_fn_usd: 500             # chi phí bỏ sót 1 TP (giá trị giả định, thử 100–5000 trong độ nhạy)
+cost_fn_high_critical_usd: 5000
+sensitivity:
+  cost_fn_usd: [100, 500, 1000, 5000]
+  cost_review_usd: [2, 5, 10]
+  analyst_minutes_per_alert: [2, 5, 10]
+# Bảng giá API công khai dùng để QUY ĐỔI USD giả định (không phải chi tiêu thật). Nguồn: tài liệu Claude API, bảng cache 2026-11-03.
+hypothetical_price_per_mtok:
+  claude-haiku-5-5: {input: 0.10, output: 0.50}
+  claude-sonnet-5-5: {input: 2.00, output: 10.00}

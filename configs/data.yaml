@@ -1,0 +1,47 @@
+# Đường dẫn và tham số dữ liệu. Seed chung cho mọi bước ngẫu nhiên.
+seed: 42
+rieger:
+  raw: data/raw/rieger178/2_alerts_preprocessed_merged_20250712_123030.jsonl
+  out: data/processed/rieger.parquet
+ait:
+  url: https://zenodo.org/records/8263181/files/ait_ads.zip?download=1
+  md5: 43db6b1f0996e0024befd617706c50e9
+  zip: data/raw/ait_ads/ait_ads.zip
+  labels: data/raw/ait_ads/labels.csv
+  out: data/processed/ait.parquet
+  dedup_window_s: 60
+anonymize:
+  # Salt đọc từ biến môi trường ANON_SALT; không có thì dùng giá trị mặc định (dữ liệu công khai, chỉ để minh hoạ pipeline)
+  salt_env: ANON_SALT
+  default_salt: t30-public-demo-salt
+prompt:
+  max_alert_tokens: 600       # ước lượng token ≈ số ký tự / 4
+# Ánh xạ Wazuh rule.level -> rule_priority (khớp nhãn của Rieger-178)
+level_to_priority:
+  low: [0, 6]
+  medium: [7, 11]
+  high: [12, 14]
+  critical: [15, 16]
+# AIT-ADS: rule.level cao nhất chỉ ở mức "medium" -> triage_priority của TP lấy theo pha tấn công (chiến thuật MITRE ATT&CK).
+# FP luôn "low". Quyết định 2026-11-28 (xem data/DATA_CARD.md, docs/CAU_HOI.md Q7).
+ait_phase_priority:
+  network_scans: medium        # Reconnaissance
+  service_scans: medium        # Reconnaissance / Discovery
+  dirb: medium                 # Reconnaissance (dò thư mục web)
+  wpscan: medium               # Reconnaissance (quét WordPress)
+  cracking: high               # Credential Access
+  service_stop: high           # Impact (dừng dịch vụ)
+  webshell: critical           # Initial Access / Persistence
+  reverse_shell: critical      # Execution / Command and Control
+  privilege_escalation: critical
+  dnsteal: critical            # Exfiltration
+splits:
+  ait:
+    # leave-scenario-out; chọn để test có đủ TP-HC (wilson 17 crit, wardbeck 6 crit + 24 high, santos 5 crit)
+    main:
+      train: [fox, harrison, shaw, russellmitchell]
+      val: [wheeler]
+      test: [wilson, wardbeck, santos]
+    ruleout_frac: 0.3
+  # số FP lấy ngẫu nhiên vào mẫu LLM (TP lấy hết); có thể giảm sau pilot T13
+  llm_sample_fp: {val: 350, test: 714}
