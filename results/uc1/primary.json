@@ -1,0 +1,21 @@
+{
+ "P1": {
+  "diff": -0.38374557878729365,
+  "lo": -0.4263930294595858,
+  "hi": -0.2820426802928843,
+  "margin": 0.05,
+  "noninferior": false
+ },
+ "P2": {
+  "llm_only": 0,
+  "base_only": 0,
+  "p": 1.0,
+  "n_hc": 12
+ },
+ "mcnemar_all": {
+  "llm_only": 2,
+  "base_only": 52,
+  "p": 1.6497914145929826e-13
+ },
+ "baseline": "linsvm"
+}
