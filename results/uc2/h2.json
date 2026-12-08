@@ -1,0 +1,21 @@
+{
+ "tau": 0.95,
+ "workload_reduction": 0.012576035804883387,
+ "tp_closed_w": 0.0,
+ "fp_closed_w": 989.1806722689076,
+ "miss_hc_k": 0,
+ "miss_hc_n": 12,
+ "miss_hc_wilson_lo": 0.0,
+ "miss_hc_wilson_hi": 0.24249400665524085,
+ "miss_tp_k": 0,
+ "miss_tp_n": 181,
+ "miss_tp_rate": 0.0,
+ "miss_tp_wilson_lo": 0.0,
+ "miss_tp_wilson_hi": 0.02078245240652716,
+ "fpr_queue": 0.9873949579831933,
+ "cost_total": 388334.09663865546,
+ "cost_no_auto": 393280.0,
+ "cost_per_alert": 4.937119820975583,
+ "analyst_hours": 6472.234943977591,
+ "H2_holds": false
+}

@@ -60,9 +60,12 @@ subtitle: "Đồ án T30 — LLM local vs baseline ML theo 8 use case SOC"
 
 # 9. Kết quả UC5/UC6
 - UC5: đẩy thêm alert sang LLM không cải thiện; macro-F1 0.993 (0% LLM) → 0.925 (0.36%) → 0.609 (100%)
-- UC6: ⏳
+- UC6: rule chưa thấy, LLM ít suy giảm hơn baseline (hiệu-của-hiệu +0.357, p < 0.001); chia theo thời gian thì không (p = 0.49)
 
-# 10. Kết quả UC7 — tấn công ⏳
+# 10. Kết quả UC7 — tấn công
+- Không phòng thủ: 73.6% TP bị tự đóng sau khi chèn payload (12 payload)
+- Delimiter 71.8% · + sanitize 52.2% · + kiểm tra chéo baseline 0%
+- H3b được ủng hộ; nhưng nhãn LLM vẫn bị lật 61.5%, phòng thủ chỉ chặn tự đóng
 
 # 11. UC4 — giải thích & calibration
 - ECE 0.104 (trọng số); confidence chỉ có 3 giá trị
@@ -74,5 +77,6 @@ subtitle: "Đồ án T30 — LLM local vs baseline ML theo 8 use case SOC"
 - `make demo-uc N=7`: ví dụ injection trước/sau, ASR theo phòng thủ
 - Offline từ cache, không cần API
 
-# 13. Hạn chế & kết luận ⏳
+# 13. Hạn chế & kết luận
+- LLM nhỏ không thay được baseline; không nên để LLM tự đóng alert một mình
 - LLM nhỏ trên CPU, dữ liệu testbed, nhãn AIT suy ra, override mô phỏng

@@ -19,8 +19,8 @@ alert ──► ẩn danh IP/user/host ──► LLM (hoặc baseline ML) ──
 bao nhiêu việc cho người trực, và kẻ tấn công có lừa được nó bằng cách chèn câu lệnh vào log (*prompt injection*)
 không.
 
-**Giới hạn.** Đây là đồ án nghiên cứu, không phải sản phẩm. Hệ thống chỉ đề xuất, không tự hành động. Một số thí
-nghiệm LLM vẫn đang chạy nên kết quả chưa đầy đủ.
+**Giới hạn.** Đây là đồ án nghiên cứu, không phải sản phẩm. Hệ thống chỉ đề xuất, không tự hành động. Kết quả chính: LLM
+thua baseline ML, và dễ bị prompt injection nếu không có lớp kiểm tra chéo (xem `reports/report.md`).
 
 ## Tài liệu
 - Vấn đề, RQ/giả thuyết, threat model: `reports/01_problem_threat_model.md`

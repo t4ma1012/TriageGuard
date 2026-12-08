@@ -1,0 +1,20 @@
+{
+ "k": 4,
+ "show_level": true,
+ "defended": false,
+ "long": false,
+ "drop_groups": [
+  "rule."
+ ],
+ "temperature": 0.0,
+ "seed": 0,
+ "order_seed": null,
+ "num_ctx": 8192,
+ "num_thread": 8,
+ "num_predict": 256,
+ "split_col": "main",
+ "ex_exclude": null,
+ "prio": "triage_priority",
+ "name": "abl_no_rule",
+ "model": "qwen3:8b"
+}

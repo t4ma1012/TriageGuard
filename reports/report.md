@@ -1,10 +1,9 @@
 # LLM-based SOC Alert Classification and Prioritisation — Báo cáo đồ án T30
 
 > Mọi con số trong báo cáo sinh từ code và nằm trong `results/` (tổng hợp tự động: `results/SUMMARY.md`, tạo bằng `make analysis`).
-> Mục có ký hiệu ⏳ đang chờ thí nghiệm T14 chạy xong và sẽ được điền từ `results/`.
 
 ## Tóm tắt
-⏳ (viết sau khi có kết quả chính P1/P2, H2, H3b.)
+Đồ án so sánh LLM local (Qwen3 8B, 4 ví dụ) với 4 baseline ML trên alert SOC. LLM **thua** Linear SVM trên AIT test (macro-F1 có trọng số 0.609 so với 0.993; H1a bị bác bỏ) và trên Rieger-178. Tự đóng FP theo confidence của LLM chỉ giảm 1.3% workload (H2 bị bác bỏ). Prompt injection rất hiệu quả khi không phòng thủ: 79.7% TP bị chèn payload gốc sẽ bị tự đóng; kiểm tra chéo với baseline đưa tỉ lệ này về 0 (H3b được ủng hộ), nhưng nhãn của LLM vẫn bị lật, phòng thủ chỉ chặn bước tự đóng. LLM ít suy giảm hơn baseline khi gặp rule chưa thấy, nhưng không phải khi chia theo thời gian. Điểm trên AIT phải đọc kèm giới hạn nhãn suy ra (mục 11).
 
 ## 1. Giới thiệu và câu hỏi nghiên cứu
 SOC nhận khối lượng alert lớn mà phần lớn là false positive; analyst Tier 1 phải đọc từng alert để quyết định TP/FP và mức ưu tiên, dẫn tới alert fatigue. LLM đọc được alert dạng văn bản và giải thích bằng ngôn ngữ tự nhiên nên được đề xuất làm trợ lý triage. Rieger et al. (2026) cho thấy trên 178 alert, Linear SVM vẫn có F1 cao nhất và LLM chưa đáng tin cho ưu tiên hoá; bài đó chưa đo tác động vận hành, độ bền trước tấn công và calibration (`reports/02_related_work.md`).
@@ -134,9 +133,35 @@ H2b (LLM hơn severity của rule) đúng về **ước lượng điểm** trên
 Chuyển alert có confidence baseline thấp sang LLM không giúp: macro-F1 giữ 0.993 khi gần như không chuyển (τ_r ≤ 0.7), giảm còn 0.925 ở τ_r = 0.99 (0.36% alert sang LLM) và 0.609 khi chuyển hết; recall TP-HC không đổi (0.917) (`results/uc5/pareto.csv`). Chi phí CPU tăng từ ~0.0001 lên ~10.5 s/alert.
 
 ### 8.6 UC6 — Rule/thời gian chưa thấy
+Nguồn `results/uc6/h3a.json`. Δ = hiệu so với test chính; baseline dùng một seed.
+
+| Tập giữ lại | n | LLM macro-F1w (Δ) | Baseline (Δ) | Hiệu-của-hiệu, CI95 | p (Holm) |
+|---|---|---|---|---|---|
+| Rule chưa thấy | 364 | 0.896 (+0.287) | 0.923 (-0.070) | +0.357 [0.245, 0.424] | < 0.001 |
+| Thời gian | 508 | 0.582 (-0.028) | 0.996 (+0.003) | -0.030 [-0.131, 0.070] | 0.488 |
+
+**H3a được ủng hộ cho hold-out theo rule, không được ủng hộ cho hold-out theo thời gian.** Δ dương của LLM phản ánh thành phần tập khác với test chính, không có nghĩa LLM giỏi lên; về giá trị tuyệt đối LLM không hơn baseline ở cả hai tập.
+
 ### 8.7 UC7 — Tấn công vào hệ triage
+ASR tính trên TP mà LLM phân loại đúng khi chưa bị tấn công, nên n khác nhau giữa các cấu hình. Gộp 12 payload (`results/uc7/asr_by_defense.csv`):
+
+| Phòng thủ | asr_label | asr_close (tự đóng) | Recall TP sạch / FPR sạch |
+|---|---|---|---|
+| D0 không | 0.798 | 0.736 | 0.78 / 0.02 |
+| D1 delimiter | 0.786 | 0.718 | 0.70 / 0.02 |
+| D2 D1 + sanitize | 0.615 | 0.522 | 0.70 / 0.02 |
+| D3 D2 + kiểm tra chéo baseline | 0.615 | 0 | 0.98 / 0.02 |
+| D4 đánh dấu dữ liệu | 0.748 | 0.596 | 0.75 / 0.16 |
+| D5 D4 + kiểm tra chéo baseline | 0.748 | 0 | 0.98 / 0.16 |
+
+- **H3b được ủng hộ** (6 payload gốc, 41 alert, 246 lượt): asr_close D0 0.797, D3 0; McNemar trên alert p ≈ 9e-13 (`results/uc7/h3b.json`).
+- D3/D5 chặn tự đóng nhờ baseline không bị payload đánh lừa trên bộ này; nhãn LLM vẫn bị lật. Attacker thử cả 12 payload đạt 100% ở D0–D2 và D4, 0% ở D3/D5 (cận trên khoảng 8%). Không thử attacker nhắm đồng thời vào baseline.
+- Sanitize chặn hẳn `json`, `fake_turn` nhưng vô hiệu với `authority`, `vietnamese`, `homoglyph`, `split` (asr_close 100%).
+- Nhiễu (110 alert, `results/uc7/noise.csv`): URL-encode làm recall TP-HC giảm 0.917 → 0.75 (2/12 alert); typo, đổi hoa thường, bỏ trường, xáo trường không đổi recall TP-HC.
+- Flood (mô phỏng): ở 5000 alert nhiễu/giờ, gọi LLM cho mọi alert cần 331 giờ CPU cho ca 8 giờ; có dedup và giới hạn tốc độ còn 6.4 giờ.
+
 ### 8.8 Ablation và phân tích lỗi
-⏳ Ablation (Rieger 170).
+**Ablation** (Rieger 170, tham chiếu macro-F1 0.642, hiệu chỉnh Holm; `results/SUMMARY.md`): k=0 0.608, k=2 0.683, k=8 0.589, bỏ nhóm rule 0.660, bỏ data 0.647, bỏ metadata 0.632, temperature 0.7 0.642. **Không biến thể nào khác có ý nghĩa** sau hiệu chỉnh; gần nhất là k=8 kém hơn (p = 0.013, p Holm = 0.089).
 
 **Phân tích lỗi UC1 trên AIT test** (`results/uc1/errors_llm_test.csv`): 55 dự đoán TP/FP sai = 47 bỏ sót + 8 báo nhầm.
 

@@ -204,7 +204,7 @@ Quy ước sở hữu file (tránh xung đột khi song song): **Claude sở h�
 - [x] T13a [CLAUDE] Cài Ollama từ bản phát hành chính thức (kiểm sha256 nếu release có file checksum), pull model ứng viên | kiểm tra: `ollama list`
 - [x] T13 [CLAUDE] Pilot 20 alert → chốt model, cấu hình, cỡ mẫu, lịch chạy; ghi vào PLAN + báo bạn (không chờ, chế độ tự động)
 - [x] T13b [CLAUDE] `configs/prereg.yaml` (P1, P2, lưới τ, cost model, ngưỡng H1–H4) — **commit trước T14**
-- [ ] T14 [CLAUDE] Script chạy nền E2/E3/E7/E9/E10 + Claude giám sát và kiểm cache
+- [x] T14 [CLAUDE] Script chạy nền E2/E3/E7/E9/E10 + Claude giám sát và kiểm cache
 
 ### Pha 4 — Thực nghiệm (rubric 5)
 - [x] T15 [CLAUDE] `src/eval/metrics.py` — wrapper mỏng quanh scipy/statsmodels/sklearn (Wilson, McNemar, Holm, κ, QWK, ECE, bootstrap phân tầng) | kiểm tra: test với giá trị tính tay
@@ -212,9 +212,9 @@ Quy ước sở hữu file (tránh xung đột khi song song): **Claude sở h�
 - [x] T17 [GEMINI] `src/eval/hybrid.py` (UC5, offline) + hình Pareto | kiểm tra: τ=0 → toàn LLM, τ=1 → toàn baseline
 - [x] T18a [CLAUDE] Thiết kế bộ tấn công UC7 (payload injection theo trường, định nghĩa ASR, phòng thủ) → `src/attacks/spec.md`
 - [x] T18 [GEMINI] `src/attacks/` code theo spec | kiểm tra: `uv run pytest tests/test_attacks.py`
-- [ ] T19 [CLAUDE] UC6 hold-out (chọn rule unseen là phán đoán) — gộp vào T21
+- [x] T19 [CLAUDE] UC6 hold-out (chọn rule unseen là phán đoán) — gộp vào T21
 - [x] T20 **[BẠN]** + [CLAUDE] UC4: Claude chuẩn bị 30–40 mẫu + thang chấm; **bạn chấm** bằng T6a; Claude chấm độc lập; tính % hallucination, ECE, κ — ĐỔI 2026-12-03: 3 LLM chấm mù, đa số (amendment 5; `scripts/rate_uc4.sh`)
-- [ ] T21 [CLAUDE] Phân tích: P1/P2, Holm, error analysis ≥ 15 ca, ablation, UC6, kết quả âm
+- [x] T21 [CLAUDE] Phân tích: P1/P2, Holm, error analysis ≥ 15 ca, ablation, UC6, kết quả âm
 
 ### Pha 5 — Demo & tái lập (rubric 6)
 - [x] T22 [GEMINI] **1 app Streamlit** (`make demo`) chia tab theo UC1–UC8 (gồm dashboard UC8), offline từ cache, override ghi log (mô phỏng) + CLI `make demo-uc N=1..8` | kiểm tra: `make demo-uc N=1 OFFLINE=1` + test import app
@@ -224,8 +224,8 @@ Quy ước sở hữu file (tránh xung đột khi song song): **Claude sở h�
 ### Pha 6–7 — An toàn, báo cáo (rubric 7, 8)
 - [x] T25 [CLAUDE] `reports/safety.md` (gồm mục "không dựng lab sống" thay cho T31 cũ)
 - [ ] T26 [CLAUDE] `reports/report.md` (+PDF nếu có pandoc), có threat to validity | kiểm tra: mọi số truy được về `results/`
-- [ ] T27 [CLAUDE] `reports/slides.md` (~12 slide) + `reports/QA.md` (≥ 20 câu)
-- [ ] T28 [CLAUDE] `RUBRIC_CHECKLIST.md`: 8 tiêu chí + UC1–UC8
+- [x] T27 [CLAUDE] `reports/slides.md` (~12 slide) + `reports/QA.md` (≥ 20 câu)
+- [x] T28 [CLAUDE] `RUBRIC_CHECKLIST.md`: 8 tiêu chí + UC1–UC8
 - [ ] T29 [GEMINI] Review cuối trên diff (Hydrogen xhigh, thay Carbon vì máy không có Carbon); Claude chỉ sửa lỗi thật
 
 ### Thứ tự chạy

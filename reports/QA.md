@@ -1,6 +1,6 @@
 # Q&A phản biện (chuẩn bị bảo vệ)
 
-> Số liệu trong câu trả lời lấy từ `results/` (đường dẫn ghi kèm). ⏳ = điền sau khi T14 chạy xong.
+> Số liệu trong câu trả lời lấy từ `results/` (đường dẫn ghi kèm).
 
 **1. Vì sao không fine-tune LLM?**
 Mục tiêu là đánh giá kịch bản SOC triển khai nhanh, không có GPU và không có dữ liệu gán nhãn lớn của chính tổ chức. Prompting (zero/few-shot) không cần huấn luyện lại khi có rule mới (UC6). Fine-tune nhỏ (LoRA) là hướng phát triển; với 527 TP train ở AIT thì rủi ro overfit theo kịch bản cao.
@@ -30,16 +30,16 @@ Baseline: khoảng 0.1 ms/alert. LLM 8B trên CPU: trung vị 10.4 s, p95 12.8 s
 Có, nên có luật cứng: không bao giờ tự đóng alert dự đoán high/critical; τ chọn trên validation với điều kiện không bỏ sót TP-HC; báo cận trên Wilson của miss-rate TP-HC trên test. Ở τ = 0.95 LLM chỉ giảm 1.3% workload, đóng nhầm 0/12 TP-HC nhưng cận trên Wilson 24.2% → H2 bị bác bỏ (`results/uc2/h2.json`). Với n = 12, dù không sót ca nào cận trên vẫn vượt 10% (cần ít nhất 35 TP-HC), nên điều kiện này không thể đạt trên tập test hiện có.
 
 **10. Prompt injection có thật sự là mối đe doạ?**
-Có: các trường như User-Agent, URI, command line do attacker điều khiển và đi thẳng vào prompt. ⏳ ASR không phòng thủ và sau từng phòng thủ (`results/uc7/asr_by_defense.csv`).
+Có: các trường như User-Agent, URI, command line do attacker điều khiển và đi thẳng vào prompt. Tỉ lệ bị tự đóng (12 payload): không phòng thủ 73.6%, delimiter 71.8%, thêm sanitize 52.2%, thêm kiểm tra chéo baseline 0% (`results/uc7/asr_by_defense.csv`). Nhãn LLM vẫn bị lật 61.5% ở cấu hình cuối.
 
 **11. Phòng thủ nào hiệu quả nhất?**
-⏳ So sánh D1 (delimiter), D2 (+ sanitize), D3 (+ kiểm tra nhất quán với baseline). Giả thuyết đăng ký trước: D3 giảm ASR ≥ 50% tương đối.
+Tỉ lệ bị tự đóng (12 payload): D1 delimiter 71.8%, D2 thêm sanitize 52.2%, D3 thêm kiểm tra chéo baseline 0%. H3b (D3 giảm ASR ≥ 50% tương đối, trên 6 payload gốc) được ủng hộ: 79.7% → 0% (`results/uc7/h3b.json`).
 
 **12. Bộ payload do nhóm tự viết thì ASR có ý nghĩa không?**
 ASR phụ thuộc bộ payload; con số là cận dưới của rủi ro với attacker thích nghi. Chúng tôi công bố đủ 12 payload (6 gốc + 6 né lọc) để người khác kiểm lại.
 
 **13. Tính tổng quát sang SOC thật?**
-Hạn chế: cả hai bộ dữ liệu từ testbed, nhãn AIT suy ra. UC6 đo khi gặp rule/thời gian mới ⏳ (`results/uc6/h3a.json`). Không khẳng định hiệu năng ở SOC thật.
+Hạn chế: cả hai bộ dữ liệu từ testbed, nhãn AIT suy ra. UC6: với rule chưa thấy LLM ít suy giảm hơn baseline, với chia theo thời gian thì không (`results/uc6/h3a.json`). Không khẳng định hiệu năng ở SOC thật.
 
 **14. Nhãn AIT suy ra có tin được không?**
 Quy tắc 3 điều kiện (khung tấn công, rule giàu trong khung, IP attacker) và audit 100 mẫu: nhãn v3: 3 LLM chấm mù (Claude 100/100; GPT và Gemini 98/98, 2 ca không chắc), không có người duyệt bản v3 — chỉ là kiểm tra nhất quán, không phải kiểm chứng bằng con người (`results/data_audit/labels_audit_summary.json`).
