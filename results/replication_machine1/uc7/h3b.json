@@ -1,0 +1,13 @@
+{
+ "n": 246,
+ "n_alerts_mcnemar": 41,
+ "asr_close_D0": 0.7967479674796748,
+ "asr_close_D3": 0.0,
+ "mcnemar": {
+  "b": 41,
+  "c": 0,
+  "p": 9.094947017729282e-13
+ },
+ "H3b_holds": true,
+ "tau": 0.95
+}

@@ -219,14 +219,14 @@ Quy ước sở hữu file (tránh xung đột khi song song): **Claude sở h�
 ### Pha 5 — Demo & tái lập (rubric 6)
 - [x] T22 [GEMINI] **1 app Streamlit** (`make demo`) chia tab theo UC1–UC8 (gồm dashboard UC8), offline từ cache, override ghi log (mô phỏng) + CLI `make demo-uc N=1..8` | kiểm tra: `make demo-uc N=1 OFFLINE=1` + test import app
 - [x] T23 [CLAUDE] README (bảng hình/bảng ↔ lệnh, UC ↔ lệnh demo) — đối chiếu lệnh với Makefile thật | kiểm tra: script kiểm mọi `make <target>` trong README có trong Makefile
-- [ ] T24 [GEMINI] Kiểm tra tái lập: clone sạch, `make all` từ cache, `pytest` | kiểm tra: exit 0
+- [x] T24 [GEMINI] Kiểm tra tái lập: clone sạch, `make all` từ cache, `pytest` | kiểm tra: exit 0
 
 ### Pha 6–7 — An toàn, báo cáo (rubric 7, 8)
 - [x] T25 [CLAUDE] `reports/safety.md` (gồm mục "không dựng lab sống" thay cho T31 cũ)
-- [ ] T26 [CLAUDE] `reports/report.md` (+PDF nếu có pandoc), có threat to validity | kiểm tra: mọi số truy được về `results/`
+- [x] T26 [CLAUDE] `reports/report.md` (+PDF nếu có pandoc), có threat to validity | kiểm tra: mọi số truy được về `results/`
 - [x] T27 [CLAUDE] `reports/slides.md` (~12 slide) + `reports/QA.md` (≥ 20 câu)
 - [x] T28 [CLAUDE] `RUBRIC_CHECKLIST.md`: 8 tiêu chí + UC1–UC8
-- [ ] T29 [GEMINI] Review cuối trên diff (Hydrogen xhigh, thay Carbon vì máy không có Carbon); Claude chỉ sửa lỗi thật
+- [x] T29 [GEMINI] Review cuối trên diff (Hydrogen xhigh, thay Carbon vì máy không có Carbon); Claude chỉ sửa lỗi thật
 
 ### Thứ tự chạy
 T2 → T1, T3 → T5a, T6 (Claude) song song T5, T6a (Gemini) → T7 → **T6b (bạn)** → T8 → T9, T10, T11a/b → T12, T13a → T13 → T13b → T14 (nền) song song T15, T16, T17, T18a/T18 → T20 (bạn) → T21 → Pha 5 → Pha 6–7.

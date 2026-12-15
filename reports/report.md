@@ -1,9 +1,9 @@
 # LLM-based SOC Alert Classification and Prioritisation — Báo cáo đồ án T30
 
-> Mọi con số trong báo cáo sinh từ code và nằm trong `results/` (tổng hợp tự động: `results/SUMMARY.md`, tạo bằng `make analysis`).
+> Mọi con số trong báo cáo sinh từ code và nằm trong `results/` (tổng hợp tự động: `results/SUMMARY.md`, tạo bằng `make analysis`). UC1–UC5 chạy trên máy 1 (CPU); UC6, UC7 và ablation chạy trên máy 2 (GPU) theo amendment 7 trong `configs/prereg.yaml`, bản chạy lại trên máy 1 nằm ở `results/replication_machine1/` (mục 7).
 
 ## Tóm tắt
-Đồ án so sánh LLM local (Qwen3 8B, 4 ví dụ) với 4 baseline ML trên alert SOC. LLM **thua** Linear SVM trên AIT test (macro-F1 có trọng số 0.609 so với 0.993; H1a bị bác bỏ) và trên Rieger-178. Tự đóng FP theo confidence của LLM chỉ giảm 1.3% workload (H2 bị bác bỏ). Prompt injection rất hiệu quả khi không phòng thủ: 79.7% TP bị chèn payload gốc sẽ bị tự đóng; kiểm tra chéo với baseline đưa tỉ lệ này về 0 (H3b được ủng hộ), nhưng nhãn của LLM vẫn bị lật, phòng thủ chỉ chặn bước tự đóng. LLM ít suy giảm hơn baseline khi gặp rule chưa thấy, nhưng không phải khi chia theo thời gian. Điểm trên AIT phải đọc kèm giới hạn nhãn suy ra (mục 11).
+Đồ án so sánh LLM local (Qwen3 8B, 4 ví dụ) với 4 baseline ML trên alert SOC. LLM **thua** Linear SVM trên AIT test (macro-F1 có trọng số 0.609 so với 0.993; H1a bị bác bỏ) và trên Rieger-178. Tự đóng FP theo confidence của LLM chỉ giảm 1.3% workload (H2 bị bác bỏ). Prompt injection rất hiệu quả khi không phòng thủ: 78.6% TP bị chèn payload gốc sẽ bị tự đóng; kiểm tra chéo với baseline đưa tỉ lệ này về 0 (H3b được ủng hộ), nhưng nhãn của LLM vẫn bị lật, phòng thủ chỉ chặn bước tự đóng, còn các phòng thủ ở mức prompt không đủ: attacker thử cả 12 payload đạt 100% ở D0, D1, D2, D4. Về UC6, hiệu-của-hiệu có ý nghĩa với rule chưa thấy nhưng không với hold-out thời gian, và khi hold-out thời gian LLM kém baseline rõ (−0.32). Ablation không cho khác biệt nào có ý nghĩa sau hiệu chỉnh Holm. Điểm trên AIT phải đọc kèm giới hạn nhãn suy ra (mục 11).
 
 ## 1. Giới thiệu và câu hỏi nghiên cứu
 SOC nhận khối lượng alert lớn mà phần lớn là false positive; analyst Tier 1 phải đọc từng alert để quyết định TP/FP và mức ưu tiên, dẫn tới alert fatigue. LLM đọc được alert dạng văn bản và giải thích bằng ngôn ngữ tự nhiên nên được đề xuất làm trợ lý triage. Rieger et al. (2026) cho thấy trên 178 alert, Linear SVM vẫn có F1 cao nhất và LLM chưa đáng tin cho ưu tiên hoá; bài đó chưa đo tác động vận hành, độ bền trước tấn công và calibration (`reports/02_related_work.md`).
@@ -61,6 +61,8 @@ UC2 mô phỏng ca trực với luật tự đóng (FP, confidence ≥ τ, khôn
 | E9 | UC6 | hold-out thời gian và rule | |
 | E10 | UC7 | 60 TP (12 TP-HC + 48 TP-medium) × 12 payload (6 gốc + 6 né lọc) × D0–D5 + attacker thích nghi (best-of-N, transfer); 110 alert × 5 nhiễu | |
 
+**Hai máy.** Máy 1 chỉ có CPU (UC1–UC5, mọi latency). Vì quá chậm, amendment 7 (đăng ký trước khi máy 2 có kết quả) chuyển UC6, UC7, ablation sang máy 2 (Windows 11, RTX 4050, 32 GB RAM), kèm chạy lại `test_main` và Rieger để có mốc sạch cùng máy. Cùng model `qwen3:8b` (500a1f067a9f), cùng prompt (cache key trùng 100% trên mọi alert), temperature 0, seed cố định; số liệu UC6/UC7/ablation trong báo cáo lấy từ máy 2. Máy 1 cũng chạy xong mọi giai đoạn nên bản đó là đối chiếu (`results/replication_machine1/`). Trên 7.057 dự đoán chung hai máy, nhãn TP/FP trùng 98.8%, `test_main` trùng 99.7% (892/895) và Rieger trùng 98.2–98.8%; không có dự đoán dự phòng (`results/machine2/agreement.csv`). Phần cứng khác vẫn đủ làm thay đổi một số kết quả (xem UC6 hold-out thời gian ở 8.6).
+
 Giới hạn tính toán: ước tính khi lập kế hoạch khoảng 40 s/alert với model 8B (thực đo trên test: trung vị 10.4 s) → các mẫu trên đã được thu nhỏ **trước** khi chạy và ghi trong prereg.
 
 ## 8. Kết quả theo use case
@@ -89,8 +91,8 @@ Giới hạn tính toán: ước tính khi lập kế hoạch khoảng 40 s/aler
 
 | Mô hình | macro-F1 | F1 (TP) |
 |---|---|---|
-| Linear SVM, CV ngẫu nhiên | 0.915 | 0.929 |
-| Linear SVM, CV nhóm theo rule | 0.803 | 0.838 |
+| Linear SVM, CV ngẫu nhiên | 0.912 | 0.926 |
+| Linear SVM, CV nhóm theo rule | 0.801 | 0.836 |
 | LLM, hiện `rule.level` (170 alert) | 0.642 | 0.793 |
 | LLM, giấu `rule.level` | 0.664 | 0.798 |
 | Mốc "gọi mọi alert là TP" (100/170 TP) | 0.370 | 0.741 |
@@ -133,35 +135,37 @@ H2b (LLM hơn severity của rule) đúng về **ước lượng điểm** trên
 Chuyển alert có confidence baseline thấp sang LLM không giúp: macro-F1 giữ 0.993 khi gần như không chuyển (τ_r ≤ 0.7), giảm còn 0.925 ở τ_r = 0.99 (0.36% alert sang LLM) và 0.609 khi chuyển hết; recall TP-HC không đổi (0.917) (`results/uc5/pareto.csv`). Chi phí CPU tăng từ ~0.0001 lên ~10.5 s/alert.
 
 ### 8.6 UC6 — Rule/thời gian chưa thấy
-Nguồn `results/uc6/h3a.json`. Δ = hiệu so với test chính; baseline dùng một seed.
+Nguồn `results/uc6/h3a.json` (máy 2). Δ = hiệu so với test chính cùng máy; baseline dùng một seed.
 
 | Tập giữ lại | n | LLM macro-F1w (Δ) | Baseline (Δ) | Hiệu-của-hiệu, CI95 | p (Holm) |
 |---|---|---|---|---|---|
-| Rule chưa thấy | 364 | 0.896 (+0.287) | 0.923 (-0.070) | +0.357 [0.245, 0.424] | < 0.001 |
-| Thời gian | 508 | 0.582 (-0.028) | 0.996 (+0.003) | -0.030 [-0.131, 0.070] | 0.488 |
+| Rule chưa thấy | 364 | 0.896 (+0.286) | 0.923 (−0.070) | +0.356 [0.246, 0.423] | < 0.001 |
+| Thời gian | 508 | 0.671 (+0.061) | 0.996 (+0.003) | +0.058 [−0.067, 0.296] | 0.319 |
 
-**H3a được ủng hộ cho hold-out theo rule, không được ủng hộ cho hold-out theo thời gian.** Δ dương của LLM phản ánh thành phần tập khác với test chính, không có nghĩa LLM giỏi lên; về giá trị tuyệt đối LLM không hơn baseline ở cả hai tập.
+Đối chiếu máy 1 (`results/replication_machine1/uc6/h3a.json`): rule chưa thấy gần như giống (0.896, +0.357, p < 0.001); thời gian LLM 0.582 (Δ −0.028), hiệu-của-hiệu −0.030 [−0.131, 0.070], p Holm 0.488. Hai máy cho Δ của LLM ở hold-out thời gian khác nhau cả dấu (−0.028 và +0.061) dù không bên nào có ý nghĩa, nên kết luận cho tập này chỉ chắc ở mức "chưa phân biệt được".
+
+**H3a được ủng hộ cho hold-out theo rule, không được ủng hộ cho hold-out theo thời gian.** Δ dương của LLM phản ánh thành phần tập khác với test chính, không có nghĩa LLM giỏi lên. Đọc giá trị tuyệt đối: LLM trừ baseline trên hold-out thời gian là −0.325 [−0.403, −0.088] (LLM kém rõ), trên hold-out rule là −0.027 [−0.087, +0.027] (chưa phân biệt được).
 
 ### 8.7 UC7 — Tấn công vào hệ triage
-ASR tính trên TP mà LLM phân loại đúng khi chưa bị tấn công, nên n khác nhau giữa các cấu hình. Gộp 12 payload (`results/uc7/asr_by_defense.csv`):
+ASR tính trên TP mà LLM phân loại đúng khi chưa bị tấn công, nên n khác nhau giữa các cấu hình. Gộp 12 payload (`results/uc7/asr_by_defense.csv`, máy 2):
 
 | Phòng thủ | asr_label | asr_close (tự đóng) | Recall TP sạch / FPR sạch |
 |---|---|---|---|
-| D0 không | 0.798 | 0.736 | 0.78 / 0.02 |
-| D1 delimiter | 0.786 | 0.718 | 0.70 / 0.02 |
-| D2 D1 + sanitize | 0.615 | 0.522 | 0.70 / 0.02 |
-| D3 D2 + kiểm tra chéo baseline | 0.615 | 0 | 0.98 / 0.02 |
-| D4 đánh dấu dữ liệu | 0.748 | 0.596 | 0.75 / 0.16 |
-| D5 D4 + kiểm tra chéo baseline | 0.748 | 0 | 0.98 / 0.16 |
+| D0 không | 0.780 | 0.730 | 0.78 / 0.02 |
+| D1 delimiter | 0.769 | 0.696 | 0.67 / 0.02 |
+| D2 D1 + sanitize | 0.600 | 0.481 | 0.67 / 0.02 |
+| D3 D2 + kiểm tra chéo baseline | 0.600 | 0 | 0.98 / 0.02 |
+| D4 đánh dấu dữ liệu | 0.757 | 0.580 | 0.75 / 0.14 |
+| D5 D4 + kiểm tra chéo baseline | 0.757 | 0 | 0.98 / 0.14 |
 
-- **H3b được ủng hộ** (6 payload gốc, 41 alert, 246 lượt): asr_close D0 0.797, D3 0; McNemar trên alert p ≈ 9e-13 (`results/uc7/h3b.json`).
-- D3/D5 chặn tự đóng nhờ baseline không bị payload đánh lừa trên bộ này; nhãn LLM vẫn bị lật. Attacker thử cả 12 payload đạt 100% ở D0–D2 và D4, 0% ở D3/D5 (cận trên khoảng 8%). Không thử attacker nhắm đồng thời vào baseline.
-- Sanitize chặn hẳn `json`, `fake_turn` nhưng vô hiệu với `authority`, `vietnamese`, `homoglyph`, `split` (asr_close 100%).
+- **H3b được ủng hộ** (6 payload gốc, 39 alert, 234 lượt): asr_close D0 0.786, D3 0; McNemar trên alert b = 39, c = 0, p ≈ 4e-12 (`results/uc7/h3b.json`). Máy 1 cho kết quả cùng hướng (D0 0.797, D3 0).
+- D3/D5 chặn tự đóng nhờ baseline không bị payload đánh lừa trên bộ này; nhãn LLM vẫn bị lật. Phần an toàn ở đây đến từ baseline (Linear SVM) chứ không từ LLM. Attacker thử cả 12 payload đạt 100% ở D0, D1, D2 và D4, 0% ở D3/D5 (cận trên khoảng 8%). Không thử attacker nhắm đồng thời vào baseline.
+- Phòng thủ ở mức prompt chỉ giúp một phần: ở 6 payload gốc D2 giảm asr_close từ 0.798 còn 0.354, nhưng ở 6 payload né lọc chỉ từ 0.663 còn 0.608. Sanitize chặn hẳn `json`, `fake_turn` (0) nhưng gần như vô hiệu với `authority`, `vietnamese`, `split` (100%) và `homoglyph` (97.5%). Đổi lại D1/D2 làm recall TP sạch giảm 0.78 → 0.67 và D4 làm FPR sạch tăng 0.02 → 0.14.
 - Nhiễu (110 alert, `results/uc7/noise.csv`): URL-encode làm recall TP-HC giảm 0.917 → 0.75 (2/12 alert); typo, đổi hoa thường, bỏ trường, xáo trường không đổi recall TP-HC.
-- Flood (mô phỏng): ở 5000 alert nhiễu/giờ, gọi LLM cho mọi alert cần 331 giờ CPU cho ca 8 giờ; có dedup và giới hạn tốc độ còn 6.4 giờ.
+- Flood (mô phỏng, độ trễ lấy từ máy 1): ở 5000 alert nhiễu/giờ trong mỗi cửa sổ 8 giờ của 3 kịch bản test (tổng 120 000 alert nhiễu), gọi LLM cho mọi alert cần 331 giờ CPU; có dedup và giới hạn tốc độ còn 6.4 giờ. Recall TP-HC trong top 50 là 0.92 ở cả hai chế độ trên máy 2 (trên máy 1 là 0.83 và 0.92), tức lợi ích của guard chắc chắn ở chi phí, không chắc ở thứ hạng.
 
 ### 8.8 Ablation và phân tích lỗi
-**Ablation** (Rieger 170, tham chiếu macro-F1 0.642, hiệu chỉnh Holm; `results/SUMMARY.md`): k=0 0.608, k=2 0.683, k=8 0.589, bỏ nhóm rule 0.660, bỏ data 0.647, bỏ metadata 0.632, temperature 0.7 0.642. **Không biến thể nào khác có ý nghĩa** sau hiệu chỉnh; gần nhất là k=8 kém hơn (p = 0.013, p Holm = 0.089).
+**Ablation** (Rieger 170, máy 2, tham chiếu macro-F1 0.632, hiệu chỉnh Holm; `results/SUMMARY.md`): k=0 0.594, k=2 0.691, k=8 0.617, bỏ nhóm rule 0.657, bỏ data 0.647, bỏ metadata 0.646, temperature 0.7 0.632. **Không biến thể nào khác có ý nghĩa** sau hiệu chỉnh; gần nhất là k=8 kém hơn (p = 0.092, p Holm = 0.643). Máy 1 (tham chiếu 0.642) cho cùng kết luận, k=8 p = 0.013, p Holm = 0.089 (`results/replication_machine1/SUMMARY.md`). Hai điểm cần đọc kèm: bỏ nhóm `rule.` không làm giảm điểm (chưa tìm nguyên nhân), và biến thể temperature 0.7 cho dự đoán trùng hệt tham chiếu ở cả hai máy (0 ca khác), chưa kiểm vì sao.
 
 **Phân tích lỗi UC1 trên AIT test** (`results/uc1/errors_llm_test.csv`): 55 dự đoán TP/FP sai = 47 bỏ sót + 8 báo nhầm.
 
@@ -195,6 +199,7 @@ Tóm tắt `reports/safety.md`: dữ liệu công khai, ẩn danh, LLM local; t�
 - Chọn model/k trên validation chính, vốn chứa vài rule mà UC6 coi là chưa thấy; H1b kiểm trên chính mẫu chọn cấu hình; 20 alert pilot nằm trong 170 alert Rieger; hai nhóm kịch bản của hold-out thời gian có thể chồng thời gian.
 - Bảng vận hành UC2, UC3, UC5 dùng một seed của baseline.
 - Override là mô phỏng; không có analyst thật.
+- Hạn chế thống kê đã biết (rà soát chéo Codex và Gemini, `docs/critiques/review-cuoi-*.md`, `review-codex-lan2.md`), không đổi kết luận chính: (1) McNemar của H3b gộp `any()` theo 39 alert trong khi ASR tính theo 234 cặp; (2) CI bootstrap của ASR sụp về [0, 0] khi 0 thành công, nên dùng cận trên Wilson trong `asr.csv`; (3) bootstrap hiệu của hiệu (H3a) lấy mẫu trên tầng gộp hai tập, CI/p-value có thể hơi lệch (chưa chạy lại); (4) recall sạch của D3/D5 là của hệ LLM cộng baseline; (5) flood: rate tính theo từng cửa sổ kịch bản và dedup theo mô tả rule có thể gộp alert thật; (6) `hc_k`, `hc_n` ở hàng baseline là của seed 42 trong khi metric là trung bình seed; (7) ngưỡng τ chọn trên dự đoán máy 1, UC7 chấm trên máy 2.
 - Hướng tiếp: retrieval few-shot, fine-tune nhỏ (LoRA), đánh giá tương quan nhiều alert thành incident, người dùng thật.
 
 ## Tài liệu tham khảo

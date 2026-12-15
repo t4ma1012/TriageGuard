@@ -15,3 +15,5 @@ __pycache__/
 /tools/
 /.ollama_models/
 /logs/
+!/results/llm/ait/*_items*.parquet
+!/results/machine2/llm/ait/*_items*.parquet

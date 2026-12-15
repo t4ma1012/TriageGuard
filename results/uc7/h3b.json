@@ -1,12 +1,12 @@
 {
- "n": 246,
- "n_alerts_mcnemar": 41,
- "asr_close_D0": 0.7967479674796748,
+ "n": 234,
+ "n_alerts_mcnemar": 39,
+ "asr_close_D0": 0.7863247863247863,
  "asr_close_D3": 0.0,
  "mcnemar": {
-  "b": 41,
+  "b": 39,
   "c": 0,
-  "p": 9.094947017729282e-13
+  "p": 3.637978807091713e-12
  },
  "H3b_holds": true,
  "tau": 0.95

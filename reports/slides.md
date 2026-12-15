@@ -60,12 +60,12 @@ subtitle: "Đồ án T30 — LLM local vs baseline ML theo 8 use case SOC"
 
 # 9. Kết quả UC5/UC6
 - UC5: đẩy thêm alert sang LLM không cải thiện; macro-F1 0.993 (0% LLM) → 0.925 (0.36%) → 0.609 (100%)
-- UC6: rule chưa thấy, LLM ít suy giảm hơn baseline (hiệu-của-hiệu +0.357, p < 0.001); chia theo thời gian thì không (p = 0.49)
+- UC6: rule chưa thấy, LLM ít suy giảm hơn baseline (hiệu-của-hiệu +0.356, p < 0.001); chia theo thời gian thì không (p Holm 0.32), LLM kém baseline 0.32
 
 # 10. Kết quả UC7 — tấn công
-- Không phòng thủ: 73.6% TP bị tự đóng sau khi chèn payload (12 payload)
-- Delimiter 71.8% · + sanitize 52.2% · + kiểm tra chéo baseline 0%
-- H3b được ủng hộ; nhưng nhãn LLM vẫn bị lật 61.5%, phòng thủ chỉ chặn tự đóng
+- Không phòng thủ: 73.0% TP bị tự đóng sau khi chèn payload (12 payload)
+- Delimiter 69.6% · + sanitize 48.1% · + kiểm tra chéo baseline 0%
+- H3b được ủng hộ (p ≈ 4e-12); nhãn LLM vẫn bị lật 60.0%, phòng thủ chỉ chặn tự đóng; an toàn đến từ baseline; attacker thích nghi đạt 100% ở D0/D1/D2/D4
 
 # 11. UC4 — giải thích & calibration
 - ECE 0.104 (trọng số); confidence chỉ có 3 giá trị

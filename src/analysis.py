@@ -3,6 +3,7 @@ nên chạy được khi T14 mới xong một phần. Đầu ra: results/<uc>/..
 
   uv run python -m src.analysis
 """
+import glob
 import json
 import os
 
@@ -57,6 +58,34 @@ def read_llm(dataset, name):
         note(f"- Bỏ qua {p}: JSONL chưa hoàn chỉnh")
         return None
     return None if df.empty or "alert_id" not in df else df
+
+
+def read_llm_from(root, dataset, name):
+    global LLM_DIR
+    old, LLM_DIR = LLM_DIR, root
+    try:
+        return read_llm(dataset, name)
+    finally:
+        LLM_DIR = old
+
+
+def agreement():
+    """Độ trùng dự đoán giữa máy 1 và máy 2 trên mọi file có ở cả hai (cùng alert_id); ghi results/machine2/agreement.csv."""
+    rows = []
+    for f in sorted(glob.glob("results/machine2/llm/*/*.jsonl")):
+        ds, name = f.split("/")[-2], os.path.basename(f)[:-6]
+        a, b = read_llm_from("results/llm", ds, name), read_llm_from("results/machine2/llm", ds, name)
+        if a is None or b is None:
+            continue
+        m = a.merge(b, on="alert_id", suffixes=("_1", "_2"))
+        rows.append({"file": f"{ds}/{name}", "n": len(m), "same_prompt": float((m.cache_key_1 == m.cache_key_2).mean()),
+                     "same_tp": float((m.is_true_positive_1 == m.is_true_positive_2).mean()),
+                     "same_tp_prio": float(((m.is_true_positive_1 == m.is_true_positive_2) & (m.priority_1 == m.priority_2)).mean())})
+    t = pd.DataFrame(rows)
+    t.to_csv("results/machine2/agreement.csv", index=False)
+    n = t.n.sum()
+    note(f"- Độ trùng máy 1 và máy 2 ({len(t)} file, {n} dự đoán): cùng prompt {np.average(t.same_prompt, weights=t.n):.3f}, "
+         f"cùng nhãn TP/FP {np.average(t.same_tp, weights=t.n):.3f}, cùng nhãn TP/FP và priority {np.average(t.same_tp_prio, weights=t.n):.3f} (`results/machine2/agreement.csv`)")
 
 
 def llm_frame(pred, items):
@@ -511,7 +540,7 @@ def uc6(ctx):
                       "diff_holdout_llm_minus_base": paired_boot(lh, bh, mf1),
                       **difference_in_differences(ctx["lf"], ctx["bf"], lh, bh, seed_pairs=seed_pairs)}
         note(f"- {split}: macro-F1w LLM {mf1(lh):.3f} (Δ {dl:+.3f} so với main test), baseline trung bình seed {base_mean:.3f} (Δ {base_delta_mean:+.3f}); "
-             f"H3a (baseline giảm nhiều hơn): {'có' if base_delta_mean < dl else 'không'}")
+             f"chiều Δ baseline < Δ LLM: {'đúng' if base_delta_mean < dl else 'sai'} (chỉ là chiều; kết luận H3a theo p_holm trong h3a.json)")
     if len(res) == 2:
         for name, adj in zip(res, M.holm([res[name]["p"] for name in res])):
             res[name]["p_holm"] = float(adj)
@@ -850,8 +879,21 @@ def main():
     rieger()
     tau = uc2_uc3_uc5(ctx)
     uc4(ctx)
-    uc6(ctx)
     hc_pooled(tau)
+    global LLM_DIR
+    if os.environ.get("UC67_MACHINE", "2") == "2" and os.path.isdir("results/machine2/llm"):
+        # amendment 7: UC6, UC7, ablation lấy trọn từ máy 2, mốc sạch là test_main/rieger_main của máy 2; latency vẫn của máy 1
+        agreement()
+        m2 = read_llm_from("results/machine2/llm", "ait", "test_main")
+        if ctx and ctx["lf"] is not None and m2 is not None and len(set(m2.alert_id) & set(ctx["test"].alert_id)) == len(ctx["test"]):
+            LLM_DIR = "results/machine2/llm"
+            l2 = llm_frame(m2, ctx["test"])
+            l2["cpu_s"] = l2.alert_id.map(ctx["lf"].set_index("alert_id").cpu_s)
+            ctx = {**ctx, "lf": l2}
+            note("## UC6, UC7, ablation: kết quả máy 2 (amendment 7)")
+        else:
+            note("## UC6, UC7, ablation: máy 2 thiếu test_main đủ 895, dùng máy 1 (điều kiện dự phòng của amendment 7)")
+    uc6(ctx)
     uc7(ctx, tau)
     ablation()
     with open("results/SUMMARY.md", "w") as f:

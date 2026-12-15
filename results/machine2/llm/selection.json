@@ -1,0 +1,30 @@
+{
+ "winner": {
+  "model": "qwen3:8b",
+  "k": 4,
+  "macro_f1_w": 0.8977313708820249
+ },
+ "all": {
+  "select_qwen3_4b_k0": {
+   "model": "qwen3:4b",
+   "k": 0,
+   "macro_f1_w": 0.4624795128082743
+  },
+  "select_qwen3_4b_k4": {
+   "model": "qwen3:4b",
+   "k": 4,
+   "macro_f1_w": 0.4639874259750598
+  },
+  "select_qwen3_8b_k0": {
+   "model": "qwen3:8b",
+   "k": 0,
+   "macro_f1_w": 0.6681406207041345
+  },
+  "select_qwen3_8b_k4": {
+   "model": "qwen3:8b",
+   "k": 4,
+   "macro_f1_w": 0.8977313708820249
+  }
+ },
+ "n_items": 195
+}
