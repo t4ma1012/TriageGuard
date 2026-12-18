@@ -82,7 +82,10 @@ def select_examples(pool: pd.DataFrame, k: int, seed: int) -> pd.DataFrame:
 
 
 def build_messages(item, examples=(), show_level=True, defended=False, long=False, drop_groups=(), order_seed=None,
-                   prio="triage_priority"):
+                   prio="triage_priority", text_fn=None):
+    def render_item(row):
+        return text_fn(row) if text_fn else alert_text(row, show_level, drop_groups)
+
     hide_rule = "rule." in drop_groups  # ablation bỏ rule: bỏ cả rule.level và mô tả rule trong rationale mẫu
     show_level = show_level and not hide_rule
     system = system_prompt(prio) + ("\n" + DEFENSE if defended else "") + ("\n" + MARK_NOTE if defended == "mark" else "") \
@@ -92,7 +95,7 @@ def build_messages(item, examples=(), show_level=True, defended=False, long=Fals
     if order_seed is not None:
         random.Random(order_seed).shuffle(exs)
     for ex in exs:
-        msgs.append({"role": "user", "content": wrap(alert_text(ex, show_level, drop_groups), defended)})
+        msgs.append({"role": "user", "content": wrap(render_item(ex), defended)})
         msgs.append({"role": "assistant", "content": example_answer(ex, hide_rule, prio)})
-    msgs.append({"role": "user", "content": wrap(alert_text(item, show_level, drop_groups), defended)})
+    msgs.append({"role": "user", "content": wrap(render_item(item), defended)})
     return msgs
