@@ -1,0 +1,20 @@
+{
+  "orgs_total": 5340,
+  "orgs_used_by_earlier_samples": 3615,
+  "fresh_orgs": 1725,
+  "holdout_orgs": 804,
+  "holdout_per_grade": 468,
+  "holdout_population": {
+    "FalsePositive": 2683,
+    "BenignPositive": 823,
+    "TruePositive": 468
+  },
+  "holdout_weights": {
+    "BenignPositive": 1.7585470085470085,
+    "FalsePositive": 5.732905982905983,
+    "TruePositive": 1.0
+  },
+  "overlap_with_earlier_orgs": 0,
+  "history_alerts": 1265644,
+  "data_first_alert": "2023-11-20 16:32:22+00:00"
+}

@@ -1,0 +1,36 @@
+{
+  "window": "30d",
+  "early_cutoff": "6h",
+  "by_window": {
+    "7d": {
+      "threshold": {
+        "early": 0.15999999999999998,
+        "history": 0.13999999999999999
+      },
+      "val_weighted_macro_f1": {
+        "early": 0.612092219665617,
+        "history": 0.5643573995583513
+      },
+      "share_left_censored_dev_and_hold": 0.0,
+      "median_avail_days": 7.0
+    },
+    "30d": {
+      "threshold": {
+        "early": 0.15999999999999998,
+        "history": 0.20999999999999996
+      },
+      "val_weighted_macro_f1": {
+        "early": 0.612092219665617,
+        "history": 0.5711317134572735
+      },
+      "share_left_censored_dev_and_hold": 1.7122114923635366e-05,
+      "median_avail_days": 30.0
+    }
+  },
+  "config": {
+    "max_depth": 6,
+    "n_estimators": 300,
+    "learning_rate": 0.08
+  },
+  "rule": "window chosen by history-model validation macro-F1 on dev validation orgs; thresholds on same; fit on dev fit orgs only"
+}

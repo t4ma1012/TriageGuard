@@ -1,0 +1,60 @@
+{
+  "status": "exploratory supervised diagnostic on fresh organisations, NOT an LLM, not G1/T30",
+  "window": "30d",
+  "early_cutoff": "6h",
+  "n": 1404,
+  "orgs": 804,
+  "per_grade": {
+    "FalsePositive": 468,
+    "TruePositive": 468,
+    "BenignPositive": 468
+  },
+  "weights": {
+    "BenignPositive": 1.7585470085470085,
+    "FalsePositive": 5.732905982905983,
+    "TruePositive": 1.0
+  },
+  "weighted_macro_f1": {
+    "early": 0.6438517315805554,
+    "history": 0.6365303134840521
+  },
+  "org_cluster_bootstrap": {
+    "groups": 804,
+    "largest_n": 21,
+    "largest_share": 0.014957264957264958,
+    "largest_weighted_share": 0.008655620507658756,
+    "mixed_label_groups": 64,
+    "incidents_in_mixed_label_groups": 236,
+    "skipped_missing_grade": 0,
+    "estimate": {
+      "early": 0.6438517315805535,
+      "history": 0.6365303134840502,
+      "history_minus_early": -0.007321418096503329
+    },
+    "percentile95": {
+      "early": [
+        0.615469815692937,
+        0.6713691257050435
+      ],
+      "history": [
+        0.6095704331121881,
+        0.6637822083582062
+      ],
+      "history_minus_early": [
+        -0.02232309956637728,
+        0.007317503914150468
+      ]
+    },
+    "draws": 2000,
+    "share_positive": {
+      "early": 1.0,
+      "history": 1.0,
+      "history_minus_early": 0.1635
+    }
+  },
+  "holdout_history": {
+    "median_avail_days": 30.0,
+    "share_left_censored": 0.0
+  },
+  "target_080_reached": false
+}
