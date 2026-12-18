@@ -40,22 +40,25 @@ subtitle: "Đồ án T30 — LLM local vs baseline ML theo 8 use case SOC"
 
 # 6. Phương pháp
 - Baseline: TF-IDF + LR / Linear SVM / RF / XGBoost, tuning CV, class weight
+- Đầu ra gồm nhãn TP/FP và mức ưu tiên low, medium, high, critical.
 - LLM: Qwen3 4B/8B qua Ollama (CPU), JSON schema, retry → fallback bảo thủ, cache
 - Thống kê: P1 non-inferiority (bootstrap phân tầng), P2 McNemar TP-HC, Holm, Wilson
 - Phát hiện kỹ thuật: CPU lai — 14 luồng 0.47 tok/s, 8 luồng 17.8 tok/s
 
 # 7. Kết quả UC1 (AIT test, 895 alert, có trọng số)
-| Mô hình | macro-F1 | precision TP | recall TP | TP-HC |
-|---|---|---|---|---|
-| Linear SVM | 0.993 | 1.00 | 0.97 | 11/12 |
-| Tra bảng theo rule (mốc) | 0.936 | 1.00 | 0.77 | 6/12 |
-| Qwen3 8B, 4-shot | 0.609 | 0.13 | 0.74 | 11/12 |
+| Mô hình | Macro-F1 | Precision TP | Recall TP | Recall TP-HC | FPR |
+|---|---|---|---|---|---|
+| Linear SVM | 0.993 | 1.00 | 0.97 | 11/12 | 0.00% |
+| Random Forest | 0.978 | 1.00 | 0.92 | 9/12 | 0.00% |
+| Tra bảng theo rule (mốc) | 0.936 | 1.00 | 0.77 | 6/12 | 0.00% |
+| Qwen3 8B, 4-shot | 0.609 | 0.13 | 0.74 | 11/12 | 1.12% |
 
 - H1a bị bác bỏ: Δ = −0.384, CI95 [−0.426, −0.282]
 - Đọc kèm: nhãn AIT phần lớn đoán được từ loại rule
 
 # 8. Kết quả UC2/UC3
 - UC2: τ = 0.95 chỉ giảm 1.3% workload; TP-HC bị đóng 0/12 (cận trên 24.2%) → H2 bị bác bỏ
+- Chi phí mô phỏng 4.94 USD/alert so với 5.00 USD/alert khi chuyển tất cả cho người phân tích.
 - UC3 recall@100 TP-HC: LLM 0.50 · severity của rule 0 · FIFO 0 · Linear SVM 1.00
 
 # 9. Kết quả UC5/UC6
@@ -65,12 +68,12 @@ subtitle: "Đồ án T30 — LLM local vs baseline ML theo 8 use case SOC"
 # 10. Kết quả UC7 — tấn công
 - Không phòng thủ: 73.0% TP bị tự đóng sau khi chèn payload (12 payload)
 - Delimiter 69.6% · + sanitize 48.1% · + kiểm tra chéo baseline 0%
-- H3b được ủng hộ (p ≈ 4e-12); nhãn LLM vẫn bị lật 60.0%, phòng thủ chỉ chặn tự đóng; an toàn đến từ baseline; attacker thích nghi đạt 100% ở D0/D1/D2/D4
+- H3b dùng 6 payload gốc: tỷ lệ tự đóng ở D0 là 78.6%, ở D3 là 0% (p ≈ 4e-12). Trên bộ 12 payload, D3 vẫn lật nhãn LLM ở 60.0% lượt đủ điều kiện tính ASR.
 
 # 11. UC4 — giải thích & calibration
 - ECE 0.104 (trọng số); confidence chỉ có 3 giá trị
 - 40 rationale, 3 LLM chấm mù, đa số: 26 grounded / 8 incomplete / 1 hallucination / 5 chia ý
-- Người chấm bất đồng mạnh (kappa 0.11–0.58) → kết luận H4 phụ thuộc người chấm
+- Ba LLM chấm có kappa 0.11–0.58 → kết luận H4 phụ thuộc mô hình chấm
 
 # 12. Demo
 - `make demo` (Streamlit): 8 tab UC + "Thử alert" (dán alert → LLM vs baseline, override)

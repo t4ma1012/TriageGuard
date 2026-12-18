@@ -7,10 +7,12 @@ Bạn kiểm tay 100 alert để đo xem nhãn đó đúng bao nhiêu phần tr�
 ## Cách chạy
 ```bash
 cd ~/projects/PPHM
-uv run python -m src.tools.annotate --input results/data_audit/audit_input.csv \
-  --output results/data_audit/labels_audit.csv --choices "TP,FP,?" --guide docs/HUONG_DAN_AUDIT.md
+uv run python -m src.tools.annotate --input results/data_audit/audit_input_v3.csv \
+  --output results/data_audit/labels_audit_human_v3.csv --choices "TP,FP,?" --guide docs/HUONG_DAN_AUDIT.md
 ```
 Gõ `TP`, `FP` hoặc `?` rồi Enter. Muốn ghi chú: `FP # TLS lỗi bình thường`. Gõ `q` để nghỉ, chạy lại lệnh sẽ làm tiếp đúng chỗ.
+
+Trong lúc chấm, chỉ mở mẫu đầu vào và hướng dẫn. Sau khi hoàn thành, chuyển file nhãn người chấm cho người tổng hợp để đối chiếu theo ID. Báo số mẫu chưa chấm, số nhãn `?` và độ đồng thuận trên các mẫu có kết luận theo từng tầng lấy mẫu. Đây là kiểm tra bổ sung cho nhãn v3 đã được ba LLM chấm.
 
 ## Câu hỏi cho mỗi alert
 **"Alert này có phải do hoạt động của attacker gây ra không?"**

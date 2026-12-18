@@ -71,14 +71,14 @@ Giới hạn tính toán: ước tính khi lập kế hoạch khoảng 40 s/aler
 
 **AIT test (895 alert, có trọng số)** — nguồn `results/uc1/ait_test_metrics.csv`, `results/SUMMARY.md`:
 
-| Mô hình | macro-F1 | Precision TP | Recall TP | Recall TP-HC (n=12) | QWK ưu tiên |
-|---|---|---|---|---|---|
-| Linear SVM (baseline tốt nhất trên val) | 0.993 | 1.000 | 0.972 | 0.917 | 0.996 |
-| XGBoost | 0.990 | 1.000 | 0.961 | 0.867 | 0.974 |
-| Random Forest | 0.978 | 1.000 | 0.916 | 0.750 | 0.926 |
-| Logistic Regression | 0.883 | 0.622 | 1.000 | 1.000 | 0.557 |
-| Tra rule (không học máy, exploratory) | 0.936 | 1.000 | 0.773 | 0.500 | 0.808 |
-| LLM Qwen3 8B, k=4 | 0.609 | 0.132 | 0.740 | 0.917 | 0.128 |
+| Mô hình | macro-F1 | Precision TP | Recall TP | Recall TP-HC (n=12) | FPR | QWK ưu tiên |
+|---|---|---|---|---|---|---|
+| Linear SVM (baseline tốt nhất trên val) | 0.993 | 1.000 | 0.972 | 0.917 | 0.00% | 0.996 |
+| XGBoost | 0.990 | 1.000 | 0.961 | 0.867 | 0.00% | 0.974 |
+| Random Forest | 0.978 | 1.000 | 0.916 | 0.750 | 0.00% | 0.926 |
+| Logistic Regression | 0.883 | 0.622 | 1.000 | 1.000 | 0.14% | 0.557 |
+| Tra rule (không học máy, exploratory) | 0.936 | 1.000 | 0.773 | 0.500 | 0.00% | 0.808 |
+| LLM Qwen3 8B, k=4 | 0.609 | 0.132 | 0.740 | 0.917 | 1.12% | 0.128 |
 
 - **P1 (H1a) bị bác bỏ**: Δ macro-F1 (LLM − Linear SVM) = -0.384, CI95 [-0.426, -0.282], thấp hơn biên -0.05 (`results/uc1/primary.json`).
 - **P2**: trên 12 TP-HC không có cặp bất đồng (McNemar p = 1); mẫu quá nhỏ để kết luận. Trên toàn mẫu: chỉ LLM đúng 2, chỉ baseline đúng 52 (McNemar p ≈ 1.6e-13, exploratory, không trọng số).
