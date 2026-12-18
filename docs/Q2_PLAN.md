@@ -7,7 +7,7 @@ Phạm vi: chỉ ghi kết quả đã có trong `results/`. Phần nào chưa c�
 - **ĐK** (đăng ký trước): giả thuyết/chỉ số nằm trong `configs/prereg.yaml` bản đầu (2026-11-28), trước khi chạy test.
 - **ĐK-phụ**: có trong prereg nhưng thuộc họ phụ hiệu chỉnh Holm hoặc có ngưỡng, không phải P1/P2.
 - **TD** (thăm dò): thêm sau khi đã thấy một phần kết quả, hoặc ghi là exploratory trong amendment. Chỉ dùng để diễn giải, không dùng làm kết luận chính.
-- **ĐK-ngoài**: giao thức viết trước khi mở dữ liệu GUIDE (amendment 8, 2026-12-16, commit `2494f8c`), chưa có kết quả LLM.
+- **ĐK-ngoài**: giao thức viết trước khi mở dữ liệu GUIDE (amendment 8, 2026-12-16, commit `2494f8c`), kết quả LLM đã có (18/12): G1 không đạt (C14).
 - Prereg ở đây là file trong repo (có lịch sử git), không phải đăng ký ngoài (OSF, AsPredicted). Reviewer có thể không coi là "preregistration" đúng nghĩa; cần nói rõ trong bài (đã nói ở mục 4 của bản thảo).
 
 ## 2. Bảng claim → nguồn → hạn chế → tiêu chí sẵn sàng nộp
@@ -27,7 +27,9 @@ Phạm vi: chỉ ghi kết quả đã có trong `results/`. Phần nào chưa c�
 | C11 | Nhãn AIT v3 nhất quán với 3 LLM chấm mù (100/100, 98/98, 98/98), không có người kiểm | `results/data_audit/labels_audit_summary.json` | TD | Người chấm thấy cùng loại bằng chứng mà luật gán nhãn dùng → không độc lập | **Cần người thật** kiểm ít nhất 100 nhãn (kể cả không phải chuyên gia SOC, nhưng ghi rõ), tính kappa |
 | C12 | Rationale: 0/40 trích trường không tồn tại; theo đa số 26 grounded / 8 incomplete / 1 hallucination / 5 chưa quyết; kappa 0.58, 0.11, 0.11 | `results/uc4/h4.json`, `results/uc4/labels_rating_summary.json` | ĐK-phụ (H4), người chấm là LLM (amendment 2026-12-03) | Bất đồng lớn giữa người chấm; không có người | Người thật chấm lại, hoặc hạ phát biểu xuống "khả thi nhưng chưa kiểm" |
 | C13 | Hai máy trùng nhãn TP/FP 98.8%, `test_main` 892/895 | `results/machine2/agreement.csv` | ĐK (amendment 7, trước khi máy 2 có kết quả) | Cùng prompt, phần cứng khác; chưa chạy lại toàn bộ bằng một máy | Nếu có thể, chạy UC1 test_main trên máy 2 đã có; chưa chạy UC1–UC5 trên máy 2 (ghi rõ) |
-| C14 | Kiểm ngoài GUIDE: SVM 0.684 [0.658, 0.711]; 0.760 khi bỏ BP; chỉ 561 văn bản khác nhau trong 1.200 incident; cụm theo tổ chức [0.643, 0.725] | `results/guide/baseline.json`, `results/guide/clusters.json` | ĐK-ngoài (giao thức), cụm và overlap là TD | **Chưa có dự đoán LLM**; ID số ẩn danh; prompt Wazuh; không có priority | Có `results/guide/comparison.json` (từ `src.guide_eval analyze`); báo G1 đúng như tính ra |
+| C14 | Kiểm ngoài GUIDE: SVM 0.684 [0.658, 0.711]; 0.760 khi bỏ BP; chỉ 561 văn bản khác nhau trong 1.200 incident; cụm theo tổ chức [0.643, 0.725] | `results/guide/baseline.json`, `results/guide/clusters.json` | ĐK-ngoài (giao thức), cụm và overlap là TD | ID số ẩn danh; prompt Wazuh; không có priority; chạy trên máy 2, không ghi tỉ lệ GPU/CPU nên không báo độ trễ | Đã báo G1 đúng như tính ra (C16) |
+| C16 | GUIDE, Qwen3-8B (1.200/1.200 hợp lệ, 0 fallback): macro-F1 0.469 so SVM 0.684, Δ −0.215 [−0.248, −0.182]; **G1 không đạt**. Bỏ BP: Δ −0.334. Cụm tổ chức Δ [−0.264, −0.161], cụm văn bản [−0.285, −0.110]. Ngưỡng 0.95: đóng 0 incident (độ tin cậy tối đa của dự đoán không-TP là 0.90), 0/400 TP đóng nhầm, Wilson trên 0,95%. Quét ngưỡng 0.90 (TD): đóng 62,8% nhưng 264/400 TP | `results/guide/comparison.json`, `results/guide/clusters.json` | **G1 là ĐK-ngoài (viết trước dữ liệu)**; cụm, tập con văn bản, quét ngưỡng là TD | Một model, một prompt Wazuh, mẫu 1.200 với 561 văn bản khác nhau; không khẳng định LLM nói chung | Model mạnh hơn (T1) hoặc prompt viết cho GUIDE chỉ như thăm dò mới, ghi amendment trước |
+| C17 | GUIDE, Gemma3-4B (TD, chọn trước khi có dự đoán): macro-F1 0.267; so SVM −0.417 [−0.448, −0.386]; so Qwen3 −0.202 [−0.230, −0.173]; đồng thuận 47,2%; gán TP cho 90,7% incident; đóng 0 ở 0.95 | `results/guide_gemma/comparison.json` | TD, không thuộc G1 hay T30; bỏ `think` | Hai model khác họ, không phải hai cỡ; chưa tính cụm tổ chức; độ trễ không so sánh được | Không dùng để chọn lại cấu hình |
 | C15 | Pipeline tái lập: 85 test pass, bản clone sạch `make all` thoát 0 | `docs/GIAI_THICH/2026-12-16-tai-lap-va-review-cuoi.md` | — | Bản chạy sau khi sửa số Rieger; GUIDE chưa vào `make all` | Thêm GUIDE vào quy trình tái lập sau khi hoàn thành; chạy lại clone sạch |
 
 ## 2b. Amendment (trạng thái so với dữ liệu), nguồn `configs/prereg.yaml`
@@ -83,7 +85,7 @@ Không có phép thử đổi kết luận; cần bảng một trang liệt kê 
 Trả lời: đã ghi; báo thêm số không trọng số (QWK 0.774 so với 0.128 có trọng số).
 *T7 — tăng mẫu FP test từ 714 lên toàn bộ hoặc ≥3000.* Có thể đổi precision có trọng số (hiện 0.132), khó đổi macro-F1 vì khoảng cách lớn. Tốn nhiều giờ LLM; ưu tiên thấp.
 
-Xếp theo khả năng **đổi kết luận** (cao → thấp): T3b (attacker nhắm vào baseline), T1 (model mạnh), T5 (≥35 TP-HC), T6 (GUIDE G1), T4 (bootstrap DiD), T2 (nhãn người thật), T7.
+Xếp theo khả năng **đổi kết luận** (cao → thấp): T3b (attacker nhắm vào baseline), T1 (model mạnh), T5 (≥35 TP-HC), T6 (GUIDE G1, đã chạy: không đạt), T4 (bootstrap DiD), T2 (nhãn người thật), T7.
 
 ## 5. Quy tắc cố định cho GUIDE (không đổi sau khi xem dữ liệu)
 - Tiêu chí G1: macro-F1 có trọng số TP/không-TP (FP và BP gộp), không thua kém biên 0.05, cận dưới CI95% bootstrap ghép cặp phân tầng theo grade; ghi trong amendment 8 trước khi tải dữ liệu.
@@ -93,7 +95,7 @@ Xếp theo khả năng **đổi kết luận** (cao → thấp): T3b (attacker n
 - Phần mô tả "ID số, LLM chỉ thấy tên chiến thuật, mã kỹ thuật, loại thực thể" và "giữ system prompt Wazuh" là độ lệch đã khai; không sửa prompt để cải thiện G1.
 
 ## 6. Việc còn thiếu (ghi rõ để người nộp quyết định)
-Thiếu, theo thứ tự cần: (1) dự đoán Qwen3 trên GUIDE và `comparison.json`; (2) một LLM mạnh hơn (T1); (3) người thật kiểm nhãn AIT và rationale (T2); (4) sửa McNemar, CI [0,0], bootstrap DiD, `hc_k`; (5) attacker nhắm vào baseline (T3b); (6) tìm tài liệu 2025–2026 về LLM triage cảnh báo để viết related work (bản thảo mới có 11 nguồn đã kiểm, chưa có khảo sát có hệ thống); (7) chọn tạp chí và kiểm hình thức (độ dài, mẫu, yêu cầu dữ liệu), chưa làm; (8) hình/biểu đồ cho bản thảo (chưa có hình nào trong bản thảo); (9) bảng amendment một trang; (10) kiểm tra đạo đức: công bố payload (bản thảo cố ý không mô tả payload; cần quyết định có công bố mã tấn công hay không).
+Thiếu, theo thứ tự cần: (1) ~~dự đoán Qwen3 trên GUIDE~~ đã có 18/12 (G1 không đạt); (2) một LLM mạnh hơn (T1); (3) người thật kiểm nhãn AIT và rationale (T2); (4) sửa McNemar, CI [0,0], bootstrap DiD, `hc_k`; (5) attacker nhắm vào baseline (T3b); (6) tìm tài liệu 2025–2026 về LLM triage cảnh báo để viết related work (bản thảo mới có 11 nguồn đã kiểm, chưa có khảo sát có hệ thống); (7) chọn tạp chí và kiểm hình thức (độ dài, mẫu, yêu cầu dữ liệu), chưa làm; (8) hình/biểu đồ cho bản thảo (chưa có hình nào trong bản thảo); (9) bảng amendment một trang; (10) kiểm tra đạo đức: công bố payload (bản thảo cố ý không mô tả payload; cần quyết định có công bố mã tấn công hay không).
 
 Tiêu chí tổng thể "sẵn sàng nộp": hoàn thành (1), (4), và ít nhất hai trong {(2), (3), (5)}; mọi số trong bản thảo qua script đối chiếu; bản thảo không còn `[PENDING]`; clone sạch `make all` qua.
 
@@ -107,7 +109,7 @@ Dựa trên số trong `results/` và báo cáo hiện có; không chạy thí n
 | Ưu tiên | Việc cần khép | Bằng chứng cần có |
 |---|---|---|
 | P0 | Kiểm tra độ nhạy thống kê trên kết quả đã lưu | Đã chạy UC6 với bootstrap theo tầng nhãn và tập xuất hiện, giữ liên kết cho alert chung. Kết luận về rule chưa thấy và thời gian giữ nguyên. Với tỷ lệ đóng nhầm bằng 0, nêu mẫu số và cận trên theo đơn vị phân tích. |
-| P0 | Đối chứng GUIDE và G1 | Đã chạy đối chứng văn bản trùng, tra nhãn từ train, phân nhóm tổ chức và xuất hình CI. Sau khi đủ 1.200 dự đoán thật, xác minh ID và hash, chạy `src.guide_eval analyze` và so sánh độ nhạy ghép cặp theo cụm. |
+| P0 | Đối chứng GUIDE và G1 | Đã chạy đối chứng văn bản trùng, tra nhãn từ train, phân nhóm tổ chức và xuất hình CI. **Đã xong 18/12:** 1.200 dự đoán thật, ID và hash khớp, `src.guide_eval analyze` và `src.guide_clusters --predictions` đã chạy; G1 không đạt (C16). |
 | P1 | Tách ảnh hưởng của mô hình khỏi ảnh hưởng của nhãn | Nếu có tài nguyên, chọn trước model thứ hai, cả phiên bản và cấu hình, rồi chạy trên cùng mẫu, prompt và tiêu chí. Báo cả fallback, latency và khác biệt phần cứng. Nếu giữ thiết kế một model, thu hẹp tiêu đề, abstract và kết luận tương ứng. |
 | P1 | Kiểm chứng độc lập bằng người chấm | Ưu tiên một vòng với hai người chấm mù có chuyên môn. Dùng mẫu AIT v3 và mẫu rationale UC4, ghi riêng ca không đủ bằng chứng, đồng thuận trước phân xử và giả định khi chấm priority. Kết quả hiện tại của ba LLM chỉ phản ánh mức nhất quán dưới quy trình đó. |
 | P1 | Ghi đúng ranh giới của bằng chứng phòng thủ | Ưu tiên phân tích hồi cứu trên dự đoán sạch đã lưu và báo độ nhạy của chính sách tự đóng theo ngưỡng và cỡ mẫu. Kết quả UC7 hiện chỉ hỗ trợ kết luận về các cấu hình đã đo. |
@@ -116,3 +118,5 @@ Dựa trên số trong `results/` và báo cáo hiện có; không chạy thí n
 Tái tạo đối chứng bằng `.venv/bin/python -m src.guide_text_diagnostics` sau khi tạo baseline và kết quả phân cụm GUIDE. Tái tạo độ nhạy UC6 bằng `.venv/bin/python -m scripts.q2_uc6_sensitivity`. Mọi phân tích bổ sung sau khi đã xem test được trình bày là thăm dò. Quy trình T30 đã chốt dùng bộ tài liệu riêng.
 
 **Model thứ hai (P1), trạng thái thăm dò.** Đã chọn trước `gemma3:4b` (Ollama, 3,4 GB, vừa RTX 4050, họ khác Qwen3) trước khi có dự đoán của nó. Cùng mẫu, prompt, schema và ngưỡng, chỉ bỏ `think` vì Gemma3 không hỗ trợ; hash yêu cầu và cache tách riêng. Gói `guide_gemma_machine2.zip`, mã `src/guide_gemma_eval.py`, hướng dẫn ở `docs/GUIDE.md`. Đây là phân tích thăm dò, **không** thay G1 hay quy trình T30, và không dùng để chọn lại cấu hình. Chưa chạy suy luận thật. Báo kèm fallback và độ trễ, ghi rõ khác biệt phần cứng (RTX 4050 so với máy 2).
+
+**Cập nhật 18/12: kết quả GUIDE.** Qwen3-8B không đạt G1 (Δ −0,215, CI [−0,248, −0,182]); ba phân tích độ nhạy cùng chiều. Phát biểu trong bài giới hạn ở cấu hình này (một model, prompt Wazuh, 561 văn bản khác nhau); chỉ G1 là tiên nghiệm, mọi thứ còn lại (cụm, quét ngưỡng, Gemma) là thăm dò. Gói T30 không đổi. Chưa có trong bài: model mạnh hơn, prompt dành riêng cho GUIDE, cụm tổ chức cho Gemma.

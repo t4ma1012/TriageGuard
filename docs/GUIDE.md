@@ -37,7 +37,7 @@ Linear SVM trên TF-IDF của 5.000 incident train đạt **macro-F1 có trọng
 
 Chỉ có 561 văn bản khác nhau trong 1.200 incident test sau khi gộp trường. Phân tích thăm dò sau khi xem baseline cho thấy macro-F1 là 0,6762 trên 846 incident có văn bản trùng train và 0,6926 trên 354 incident còn lại. Văn bản mới vẫn có thể dùng detector đã gặp. CI trên lấy mẫu lại từng incident và chưa tính phụ thuộc theo tổ chức hay mẫu văn bản. Vì vậy chưa thể suy rộng sang tổ chức mới.
 
-Chưa có dự đoán Qwen3 trên GUIDE để kết luận G1 hoặc đánh giá tự đóng ở ngưỡng 0,95. Xem [thống kê mẫu](../results/guide/sample_summary.json) và [baseline](../results/guide/baseline.json).
+Kết quả LLM (18/12): Qwen3-8B không đạt G1 (macro-F1 0,469 so SVM 0,684; Δ −0,215, CI [−0,248, −0,182]); xem `results/guide/comparison.json` và `results/guide/clusters.json`. Gemma3-4B (thăm dò): 0,267, `results/guide_gemma/comparison.json`. Xem [thống kê mẫu](../results/guide/sample_summary.json) và [baseline](../results/guide/baseline.json).
 
 ## Model thứ hai (thăm dò): gemma3:4b
 
