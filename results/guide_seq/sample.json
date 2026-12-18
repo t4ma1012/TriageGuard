@@ -1,0 +1,48 @@
+{
+  "fit": {
+    "orgs": 3204,
+    "population": {
+      "BenignPositive": 239314,
+      "FalsePositive": 123245,
+      "TruePositive": 71924
+    },
+    "weights": {
+      "BenignPositive": 15.954266666666667,
+      "FalsePositive": 8.216333333333333,
+      "TruePositive": 4.794933333333334
+    }
+  },
+  "val": {
+    "orgs": 801,
+    "population": {
+      "BenignPositive": 45030,
+      "TruePositive": 22247,
+      "FalsePositive": 21292
+    },
+    "weights": {
+      "BenignPositive": 11.2575,
+      "FalsePositive": 5.323,
+      "TruePositive": 5.56175
+    }
+  },
+  "test": {
+    "orgs": 1335,
+    "population": {
+      "FalsePositive": 70387,
+      "BenignPositive": 62254,
+      "TruePositive": 51415
+    },
+    "weights": {
+      "BenignPositive": 15.5635,
+      "FalsePositive": 17.59675,
+      "TruePositive": 12.85375
+    }
+  },
+  "overlap": {
+    "test_orgs": 646,
+    "also_in_published_eval_orgs": 100,
+    "also_in_f1_holdout_orgs": 273,
+    "incident_overlap_with_scored_test_files": 0,
+    "note": "scored incidents come from GUIDE_Test.csv; this track uses GUIDE_Train.csv only"
+  }
+}

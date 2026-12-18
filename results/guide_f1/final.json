@@ -1,0 +1,63 @@
+{
+  "status": "exploratory supervised track, NOT an LLM, not G1/T30; frozen on train grouped CV, holdout scored once",
+  "holdout": {
+    "n": 6000,
+    "per_grade": {
+      "TruePositive": 2000,
+      "BenignPositive": 2000,
+      "FalsePositive": 2000
+    },
+    "weights": {
+      "BenignPositive": 73.9075,
+      "FalsePositive": 46.0325,
+      "TruePositive": 31.07
+    },
+    "source": "GUIDE_Test.csv incidents excluding the published 1,200",
+    "metric": "weighted macro-F1, TP vs FP+BP"
+  },
+  "boosted": {
+    "config": {
+      "max_depth": 8,
+      "n_estimators": 300,
+      "learning_rate": 0.08
+    },
+    "threshold": 0.22999999999999998,
+    "weighted_macro_f1_ci95": [
+      0.7060899053842573,
+      0.6941373435503448,
+      0.7182105152638573
+    ],
+    "unweighted_macro_f1": 0.754870972357938,
+    "recall_by_grade": {
+      "TruePositive": 0.77,
+      "FalsePositive": 0.1945,
+      "BenignPositive": 0.262
+    },
+    "frozen_cv": 0.6002128648939589
+  },
+  "tfidf_svm": {
+    "C": 1.0,
+    "weighted_macro_f1_ci95": [
+      0.7138852768395557,
+      0.7028923703674906,
+      0.7250327294203827
+    ],
+    "recall_by_grade": {
+      "TruePositive": 0.8275,
+      "FalsePositive": 0.195,
+      "BenignPositive": 0.285
+    },
+    "frozen_cv": 0.5717608801461295
+  },
+  "delta_boosted_minus_svm_ci95": [
+    -0.0077953714552984055,
+    -0.01543350853682562,
+    -0.0003715102359656038
+  ],
+  "caveats": {
+    "holdout_orgs_also_in_train_sample": 0.985,
+    "holdout_text_seen_in_train_sample": 0.821,
+    "target_080_reached": false,
+    "target_090_reached": false
+  }
+}

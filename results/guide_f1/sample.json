@@ -1,0 +1,28 @@
+{
+  "train": {
+    "n": 60000,
+    "weights": {
+      "BenignPositive": 17.3299,
+      "FalsePositive": 10.7462,
+      "TruePositive": 7.2793
+    },
+    "population": {
+      "BenignPositive": 346598,
+      "FalsePositive": 214924,
+      "TruePositive": 145586
+    }
+  },
+  "hold": {
+    "n": 6000,
+    "weights": {
+      "BenignPositive": 73.9075,
+      "FalsePositive": 46.0325,
+      "TruePositive": 31.07
+    },
+    "population": {
+      "BenignPositive": 147815,
+      "FalsePositive": 92065,
+      "TruePositive": 62140
+    }
+  }
+}

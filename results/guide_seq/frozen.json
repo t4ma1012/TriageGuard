@@ -1,0 +1,39 @@
+{
+  "cutoff": "6h",
+  "by_cutoff": {
+    "1h": {
+      "threshold": {
+        "seq": 0.15999999999999998,
+        "nonseq": 0.14999999999999997,
+        "svm": 0.0
+      },
+      "val_weighted_macro_f1": {
+        "seq": 0.607936562317303,
+        "nonseq": 0.6079616938325073,
+        "svm": 0.6299591567734354
+      },
+      "n_incidents": 69000
+    },
+    "6h": {
+      "threshold": {
+        "seq": 0.15999999999999998,
+        "nonseq": 0.19,
+        "svm": 0.0
+      },
+      "val_weighted_macro_f1": {
+        "seq": 0.612092219665617,
+        "nonseq": 0.6109964013504927,
+        "svm": 0.6147466389114027
+      },
+      "n_incidents": 69000
+    }
+  },
+  "config": {
+    "max_depth": 6,
+    "n_estimators": 300,
+    "learning_rate": 0.08
+  },
+  "svm_C": 1.0,
+  "fit_orgs": "fit partition",
+  "rule": "cutoff chosen by sequence-model validation macro-F1; thresholds tuned on validation orgs; models fitted on fit orgs only; test orgs untouched until `test`"
+}

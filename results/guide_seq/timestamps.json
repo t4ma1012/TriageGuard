@@ -1,0 +1,30 @@
+{
+  "rows": 995107,
+  "alerts": 185178,
+  "incidents": 69000,
+  "missing_timestamp_alerts": 0,
+  "span_seconds": {
+    "0.1": 0.0,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "0.75": 0.0,
+    "0.9": 8137.799999999988
+  },
+  "alerts_per_incident": {
+    "0.1": 1.0,
+    "0.25": 1.0,
+    "0.5": 1.0,
+    "0.75": 1.0,
+    "0.9": 2.0
+  },
+  "share_single_alert": 0.8706086956521739,
+  "first_alert_range": [
+    "2023-12-18 16:40:48+00:00",
+    "2024-06-17 14:45:38+00:00"
+  ],
+  "share_span_within": {
+    "1h": 0.8834347826086957,
+    "6h": 0.9480724637681159
+  },
+  "provenance": "Timestamp is the per-alert time in GUIDE; there is no incident creation or analyst decision time, so the cutoff is an early-window PROXY and does not establish observed analyst-time availability."
+}

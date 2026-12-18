@@ -1,0 +1,92 @@
+{
+  "status": "exploratory early-window PROXY, supervised, NOT an LLM, not G1/T30; test orgs disjoint from fit/val",
+  "cutoff": "6h",
+  "cutoff_seconds": 21600,
+  "n": 12000,
+  "orgs": 646,
+  "per_grade": {
+    "TruePositive": 4000,
+    "BenignPositive": 4000,
+    "FalsePositive": 4000
+  },
+  "weights": {
+    "BenignPositive": 15.5635,
+    "FalsePositive": 17.59675,
+    "TruePositive": 12.85375
+  },
+  "weighted_macro_f1": {
+    "seq": 0.6115456177926495,
+    "nonseq": 0.6205750688246681,
+    "svm": 0.5387353688967867
+  },
+  "org_cluster_bootstrap": {
+    "groups": 646,
+    "largest_n": 1597,
+    "largest_share": 0.13308333333333333,
+    "largest_weighted_share": 0.15177991888338666,
+    "mixed_label_groups": 193,
+    "incidents_in_mixed_label_groups": 8680,
+    "skipped_missing_grade": 0,
+    "estimate": {
+      "seq": 0.6115456177926495,
+      "nonseq": 0.6205750688246681,
+      "svm": 0.5387353688967867,
+      "seq_minus_nonseq": -0.009029451032018576,
+      "seq_minus_svm": 0.07281024889586274,
+      "nonseq_minus_svm": 0.08183969992788132
+    },
+    "percentile95": {
+      "seq": [
+        0.5180289817840273,
+        0.688795792425162
+      ],
+      "nonseq": [
+        0.5238661298951688,
+        0.7025940065320603
+      ],
+      "svm": [
+        0.45844719664729255,
+        0.628811648408018
+      ],
+      "seq_minus_nonseq": [
+        -0.028751672975601515,
+        0.008925541375412255
+      ],
+      "seq_minus_svm": [
+        -0.042517217199634416,
+        0.18084216669150194
+      ],
+      "nonseq_minus_svm": [
+        -0.04405730025259761,
+        0.2007903842590122
+      ]
+    },
+    "draws": 2000,
+    "share_positive": {
+      "seq": 1.0,
+      "nonseq": 1.0,
+      "svm": 1.0,
+      "seq_minus_nonseq": 0.134,
+      "seq_minus_svm": 0.8805,
+      "nonseq_minus_svm": 0.8905
+    }
+  },
+  "recall_by_grade": {
+    "seq": {
+      "TruePositive": 0.69775,
+      "BenignPositive": 0.54525,
+      "FalsePositive": 0.25175
+    },
+    "nonseq": {
+      "TruePositive": 0.6485,
+      "BenignPositive": 0.47525,
+      "FalsePositive": 0.2315
+    },
+    "svm": {
+      "TruePositive": 0.35775,
+      "BenignPositive": 0.34075,
+      "FalsePositive": 0.2225
+    }
+  },
+  "target_080_reached": false
+}
