@@ -1,0 +1,122 @@
+{
+  "status": "exploratory, not part of G1 or T30; confounds in docs/GUIDE.md",
+  "qwen": {
+    "model": "qwen3:8b",
+    "ollama_version": "0.40.17",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "gpu_fraction": 0.6349450211808758,
+    "digest_matches_original_run": true,
+    "fallback": {
+      "old": 0,
+      "new": 0
+    },
+    "old_vs_svm": {
+      "n": 1200,
+      "svm": 0.6840034056073623,
+      "llm": 0.4691832646828091,
+      "delta_ci95": [
+        -0.2148201409245532,
+        -0.24849247552356568,
+        -0.18206469091264707
+      ],
+      "workload_reduction": 0.0,
+      "missed_tp": 0,
+      "tp": 400,
+      "miss_wilson95": [
+        0.0,
+        0.0,
+        0.009512294334296508
+      ]
+    },
+    "new_vs_svm": {
+      "n": 1200,
+      "svm": 0.6840034056073623,
+      "llm": 0.5420008236581718,
+      "delta_ci95": [
+        -0.14200258194919047,
+        -0.17420717682826145,
+        -0.11038020917421672
+      ],
+      "workload_reduction": 0.0,
+      "missed_tp": 0,
+      "tp": 400,
+      "miss_wilson95": [
+        0.0,
+        0.0,
+        0.009512294334296508
+      ]
+    },
+    "prompt_delta_new_minus_old": [
+      0.07281755897536274,
+      0.05532392888958495,
+      0.09038101892135854
+    ],
+    "predicted_tp_rate": {
+      "old": 0.37833333333333335,
+      "new": 0.2075
+    },
+    "agreement_old_new": 0.8275
+  },
+  "gemma": {
+    "model": "gemma3:4b",
+    "ollama_version": "0.40.17",
+    "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+    "gpu_fraction": 1.0,
+    "digest_matches_original_run": true,
+    "fallback": {
+      "old": 0,
+      "new": 0
+    },
+    "old_vs_svm": {
+      "n": 1200,
+      "svm": 0.6840034056073623,
+      "llm": 0.26740378114320523,
+      "delta_ci95": [
+        -0.41659962446415705,
+        -0.4477117770536633,
+        -0.38643344825988213
+      ],
+      "workload_reduction": 0.0,
+      "missed_tp": 0,
+      "tp": 400,
+      "miss_wilson95": [
+        0.0,
+        0.0,
+        0.009512294334296508
+      ]
+    },
+    "new_vs_svm": {
+      "n": 1200,
+      "svm": 0.6840034056073623,
+      "llm": 0.29713346710318034,
+      "delta_ci95": [
+        -0.38686993850418194,
+        -0.42158318504860026,
+        -0.3561576126913047
+      ],
+      "workload_reduction": 0.0,
+      "missed_tp": 0,
+      "tp": 400,
+      "miss_wilson95": [
+        0.0,
+        0.0,
+        0.009512294334296508
+      ]
+    },
+    "prompt_delta_new_minus_old": [
+      0.029729685959975105,
+      0.010939732565380417,
+      0.04865689874904512
+    ],
+    "predicted_tp_rate": {
+      "old": 0.9066666666666666,
+      "new": 0.8083333333333333
+    },
+    "agreement_old_new": 0.8966666666666666
+  },
+  "interaction_qwen_minus_gemma_prompt_delta": [
+    0.043087873015387634,
+    0.016250649814078186,
+    0.06904029597584126
+  ]
+}

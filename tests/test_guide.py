@@ -157,3 +157,101 @@ def test_gemma_bundle_resume_and_analysis(tmp_path):
 
 
 MODEL_LINE = "ollama pull gemma3:4b"
+
+
+def test_prompt_sensitivity_bundle_smoke_resume_and_eval(tmp_path):
+    import json
+    from zipfile import ZipFile
+
+    from src import guide_prompt as gp
+    from src.llm import guide, guide_gemma
+    from src.llm import guide_prompt as worker
+
+    shots = [dict(role="user", content="Alert:\nx"), dict(role="assistant", content="{}")]
+    old = [dict(alert_id=a, messages=[dict(role="system", content="WAZUH"), *shots,
+                                       dict(role="user", content=f"Alert:\n{a}")]) for a in "abcdef"]
+    base = tmp_path / "base.zip"
+    with ZipFile(base, "w") as z:
+        for name in ("src/__init__.py", "src/llm/guide.py", "src/llm/runner.py"):
+            z.writestr(name, "")
+        z.writestr("README.txt", "qwen")
+        z.writestr("requests.json", json.dumps(old))
+    before = base.read_bytes()
+    out = tmp_path / "o" / "bundle.zip"
+    gp.build(out, base)
+    assert base.read_bytes() == before
+    with ZipFile(out) as z:
+        new = json.loads(z.read("requests.json"))
+        assert {"src/llm/guide_prompt.py", "src/llm/guide_gemma.py", "README.txt"} <= set(z.namelist())
+        assert "ollama pull gemma3:4b" in z.read("README.txt").decode() and "src/llm/guide.py" in z.namelist()
+    assert gp.swap(old) == new and [r["messages"][1:] for r in new] == [r["messages"][1:] for r in old]
+    with pytest.raises(ValueError, match="Not equivalent"):
+        gp.swap(old, prompt="WAZUH")
+    assert guide.request_key(new[0]) != guide.request_key(old[0])
+    assert guide_gemma.request_key(new[0]) not in (guide.request_key(new[0]), guide_gemma.request_key(old[0]))
+
+    ok = json.dumps(dict(is_true_positive=True, priority="low", confidence=.9, rationale="x"))
+
+    class Client:
+        base_url = "http://x"
+        n = 0
+
+        def chat(self, *a, **k):
+            self.n += 1
+            return {"content": ok}
+
+        class session:  # noqa: N801
+            @staticmethod
+            def get(url, timeout=0):
+                data = {"/api/ps": dict(models=[dict(name="qwen3:8b", size=10, size_vram=10),
+                                                dict(name="gemma3:4b", size=10, size_vram=6)]),
+                        "/api/version": dict(version="0.40.17"),
+                        "/api/tags": dict(models=[dict(name="qwen3:8b", digest="500a1f067a9f" + "0" * 52),
+                                                  dict(name="gemma3:4b", digest="68ceab7e468a" + "0" * 52)])}
+                return type("R", (), {"json": staticmethod(lambda: data[url[len("http://x"):]])})
+
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    client = Client()
+    for arm in ("qwen", "gemma"):
+        assert len(worker.run(new[:3], client, run_dir, arm)) == 3  # smoke
+    assert client.n == 6
+    for arm in ("qwen", "gemma"):
+        assert len(worker.run(new, client, run_dir, arm)) == 6  # resume
+        worker.snapshot(client, arm, run_dir)
+    assert client.n == 12 and (run_dir / "guide_prompt_qwen_cache.jsonl").exists()
+    assert not (run_dir / "guide_cache.jsonl").exists()
+    assert json.loads((run_dir / "environment_gemma.json").read_text())["gpu_fraction"] == .6
+
+    # originals: Wazuh-prompt runs for both models, with different answers so deltas are non-trivial
+    def write(path, reqs, mod, answers, model=None):
+        rows = [dict(alert_id=r["alert_id"], cache_key=mod.request_key(r), model=model or mod.MODEL,
+                     is_true_positive=bool(a), priority="low", confidence=.95, source="llm")
+                for r, a in zip(reqs, answers, strict=True)]
+        path.write_text("\n".join(map(json.dumps, rows)))
+
+    write(tmp_path / "oq.jsonl", old, guide, [1, 0, 1, 0, 1, 1])
+    write(tmp_path / "og.jsonl", old, guide_gemma, [1, 1, 1, 1, 1, 1])
+    for arm, mod, ans in (("qwen", guide, [1, 0, 1, 0, 0, 0]), ("gemma", guide_gemma, [1, 0, 0, 0, 1, 1])):
+        write(run_dir / f"guide_prompt_{arm}_predictions.jsonl", new, mod, ans)
+    (run_dir / "models.txt").write_text("NAME ID\ngemma3:4b 68ceab7e468a\nqwen3:8b 500a1f067a9f\n", encoding="utf-16")
+    for name in ("results_q", "results_g"):
+        (tmp_path / name).write_text("NAME ID\nqwen3:8b 500a1f067a9f\ngemma3:4b 68ceab7e468a\n")
+    test = pd.DataFrame(dict(alert_id=list("abcdef"), label_tp=[True, False] * 3, weight=[1.] * 6,
+                             grade=["TruePositive", "FalsePositive"] * 3))
+    svm = pd.DataFrame(dict(alert_id=list("abcdef"), svm=[True, False, True, False, False, True]))
+    args = dict(orig=dict(qwen=tmp_path / "oq.jsonl", gemma=tmp_path / "og.jsonl"), requests=old, test=test,
+                svm=svm, orig_models=tmp_path / "results_g", orig_qwen_models=tmp_path / "results_q",
+                out=tmp_path / "res")
+    res = gp.analyze(run_dir, **args)
+    assert res["qwen"]["digest_matches_original_run"] and res["gemma"]["gpu_fraction"] == .6
+    assert res["qwen"]["agreement_old_new"] == pytest.approx(4 / 6)
+    assert len(res["interaction_qwen_minus_gemma_prompt_delta"]) == 3
+    assert res["qwen"]["new_vs_svm"]["workload_reduction"] > 0 and (tmp_path / "res" / "comparison.json").exists()
+
+    write(run_dir / "guide_prompt_gemma_predictions.jsonl", new, guide_gemma, [1] * 6, model="qwen3:8b")
+    with pytest.raises(ValueError, match="Wrong model"):
+        gp.analyze(run_dir, **args)
+    write(run_dir / "guide_prompt_gemma_predictions.jsonl", old, guide_gemma, [1] * 6)  # old prompt hashes
+    with pytest.raises(ValueError, match="mismatched"):
+        gp.analyze(run_dir, **args)

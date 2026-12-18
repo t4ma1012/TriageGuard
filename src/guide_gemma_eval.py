@@ -42,10 +42,15 @@ def build(out="guide_gemma_machine2.zip", base=BASE_ZIP):
         z.writestr("README.txt", README.format(sha=hashlib.sha256(src.read("requests.json")).hexdigest()))
 
 
-def read_predictions(path, requests, models_path):
-    raw = Path(models_path).read_bytes()  # PowerShell 5.1 `>` writes UTF-16LE with BOM
+def models_ids(path):
+    """name -> short ID from `ollama list`; PowerShell 5.1 `>` writes UTF-16LE with BOM."""
+    raw = Path(path).read_bytes()
     text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", errors="ignore")
-    if not any(ln.split()[:1] == [MODEL] for ln in text.splitlines()):
+    return {ln.split()[0]: ln.split()[1] for ln in text.splitlines() if len(ln.split()) > 1}
+
+
+def read_predictions(path, requests, models_path):
+    if MODEL not in models_ids(models_path):
         raise ValueError(f"{MODEL} not listed in {models_path}")
     pred = pd.read_json(path, lines=True)
     expected = {row["alert_id"]: request_key(row) for row in requests}
