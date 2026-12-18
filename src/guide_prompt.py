@@ -82,8 +82,7 @@ def read_run(path, requests, arm):
     return pred
 
 
-def analyze(src, orig=ORIGINAL, requests=None, test=None, svm=None, orig_models="results/guide_gemma/models.txt",
-            orig_qwen_models="results/guide/models.txt", out=OUT):
+def _merged(src, orig, requests, test, svm, orig_models, orig_qwen_models):
     from src.guide_bundle import requests_for_eval
 
     src = Path(src)
@@ -113,6 +112,12 @@ def analyze(src, orig=ORIGINAL, requests=None, test=None, svm=None, orig_models=
             digest_matches_original_run=env["digest"].startswith(first[arm].get(mod.MODEL, "?")),
             fallback=dict(old=int((pd.read_json(orig[arm], lines=True).source == "fallback").sum()),
                           new=int((new.source == "fallback").sum())))
+    return df, result
+
+
+def analyze(src, orig=ORIGINAL, requests=None, test=None, svm=None, orig_models="results/guide_gemma/models.txt",
+            orig_qwen_models="results/guide/models.txt", out=OUT):
+    df, result = _merged(src, orig, requests, test, svm, orig_models, orig_qwen_models)
     y, w = df.label_tp.to_numpy(), df.weight.to_numpy()
 
     def f1(col, i=slice(None)):
@@ -137,10 +142,38 @@ def analyze(src, orig=ORIGINAL, requests=None, test=None, svm=None, orig_models=
     return result
 
 
+def clusters(src, orig=ORIGINAL, requests=None, test=None, svm=None, orig_models="results/guide_gemma/models.txt",
+             orig_qwen_models="results/guide/models.txt", out=OUT):
+    """Exploratory: paired new-minus-old prompt effect with whole organisations / exact texts resampled jointly
+    (same draw for all four prediction sets), fixed grade mass, seed 42; reuses guide_clusters.sensitivity."""
+    from src.guide_clusters import _f1, organizations, sensitivity
+
+    df, _ = _merged(src, orig, requests, test, svm, orig_models, orig_qwen_models)
+    df["organization"] = organizations(df.alert_id)
+    y = df.label_tp.to_numpy()
+    p = {c: df[c].to_numpy() for c in ("old_qwen", "new_qwen", "old_gemma", "new_gemma")}
+
+    def scores(w):
+        d = {a: _f1(y, p[f"new_{a}"], w) - _f1(y, p[f"old_{a}"], w) for a in ARMS}
+        return dict(qwen_prompt_delta=d["qwen"], gemma_prompt_delta=d["gemma"],
+                    interaction_qwen_minus_gemma=d["qwen"] - d["gemma"])
+
+    result = dict(status="exploratory, saved predictions only, not part of G1 or T30", seed=42, n=len(df),
+                  calibration="fixed total weight by IncidentGrade",
+                  organization=sensitivity(df, "organization", scores_fn=scores),
+                  exact_text=sensitivity(df, "text", scores_fn=scores))
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "clusters.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    return result
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["build"]:
         build()
     elif len(sys.argv) == 3 and sys.argv[1] == "analyze":
         print(json.dumps(analyze(sys.argv[2]), indent=2))
+    elif len(sys.argv) == 3 and sys.argv[1] == "clusters":
+        print(json.dumps(clusters(sys.argv[2]), indent=2))
     else:
-        raise SystemExit("Use: build | analyze DIR_WITH_RETURNED_FILES")
+        raise SystemExit("Use: build | analyze DIR | clusters DIR (DIR = returned files)")

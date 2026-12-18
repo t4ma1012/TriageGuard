@@ -159,6 +159,9 @@ def test_gemma_bundle_resume_and_analysis(tmp_path):
 MODEL_LINE = "ollama pull gemma3:4b"
 
 
+IDS = [f"guide:{i // 2}_{i}" for i in range(6)]  # 3 organisations
+
+
 def test_prompt_sensitivity_bundle_smoke_resume_and_eval(tmp_path):
     import json
     from zipfile import ZipFile
@@ -169,7 +172,7 @@ def test_prompt_sensitivity_bundle_smoke_resume_and_eval(tmp_path):
 
     shots = [dict(role="user", content="Alert:\nx"), dict(role="assistant", content="{}")]
     old = [dict(alert_id=a, messages=[dict(role="system", content="WAZUH"), *shots,
-                                       dict(role="user", content=f"Alert:\n{a}")]) for a in "abcdef"]
+                                       dict(role="user", content=f"Alert:\n{a}")]) for a in IDS]
     base = tmp_path / "base.zip"
     with ZipFile(base, "w") as z:
         for name in ("src/__init__.py", "src/llm/guide.py", "src/llm/runner.py"):
@@ -237,9 +240,9 @@ def test_prompt_sensitivity_bundle_smoke_resume_and_eval(tmp_path):
     (run_dir / "models.txt").write_text("NAME ID\ngemma3:4b 68ceab7e468a\nqwen3:8b 500a1f067a9f\n", encoding="utf-16")
     for name in ("results_q", "results_g"):
         (tmp_path / name).write_text("NAME ID\nqwen3:8b 500a1f067a9f\ngemma3:4b 68ceab7e468a\n")
-    test = pd.DataFrame(dict(alert_id=list("abcdef"), label_tp=[True, False] * 3, weight=[1.] * 6,
+    test = pd.DataFrame(dict(alert_id=IDS, text=list("xxyyzz"), label_tp=[True, False] * 3, weight=[1.] * 6,
                              grade=["TruePositive", "FalsePositive"] * 3))
-    svm = pd.DataFrame(dict(alert_id=list("abcdef"), svm=[True, False, True, False, False, True]))
+    svm = pd.DataFrame(dict(alert_id=IDS, svm=[True, False, True, False, False, True]))
     args = dict(orig=dict(qwen=tmp_path / "oq.jsonl", gemma=tmp_path / "og.jsonl"), requests=old, test=test,
                 svm=svm, orig_models=tmp_path / "results_g", orig_qwen_models=tmp_path / "results_q",
                 out=tmp_path / "res")
@@ -248,6 +251,13 @@ def test_prompt_sensitivity_bundle_smoke_resume_and_eval(tmp_path):
     assert res["qwen"]["agreement_old_new"] == pytest.approx(4 / 6)
     assert len(res["interaction_qwen_minus_gemma_prompt_delta"]) == 3
     assert res["qwen"]["new_vs_svm"]["workload_reduction"] > 0 and (tmp_path / "res" / "comparison.json").exists()
+    cl = gp.clusters(run_dir, **args)
+    assert cl["organization"]["groups"] == 3 and cl["exact_text"]["groups"] == 3
+    assert set(cl["organization"]["percentile95"]) == {"qwen_prompt_delta", "gemma_prompt_delta",
+                                                       "interaction_qwen_minus_gemma"}
+    assert cl["organization"]["draws"] > 0 and gp.clusters(run_dir, **args) == cl  # deterministic
+    assert cl["organization"]["estimate"]["qwen_prompt_delta"] == pytest.approx(
+        res["qwen"]["prompt_delta_new_minus_old"][0])  # same point estimate as the incident-level analysis
 
     write(run_dir / "guide_prompt_gemma_predictions.jsonl", new, guide_gemma, [1] * 6, model="qwen3:8b")
     with pytest.raises(ValueError, match="Wrong model"):

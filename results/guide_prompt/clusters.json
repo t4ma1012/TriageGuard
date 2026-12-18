@@ -1,0 +1,74 @@
+{
+  "status": "exploratory, saved predictions only, not part of G1 or T30",
+  "seed": 42,
+  "n": 1200,
+  "calibration": "fixed total weight by IncidentGrade",
+  "organization": {
+    "groups": 479,
+    "largest_n": 42,
+    "largest_share": 0.035,
+    "largest_weighted_share": 0.03177235175779964,
+    "mixed_label_groups": 51,
+    "incidents_in_mixed_label_groups": 343,
+    "skipped_missing_grade": 0,
+    "estimate": {
+      "qwen_prompt_delta": 0.07281755897536091,
+      "gemma_prompt_delta": 0.029729685959975605,
+      "interaction_qwen_minus_gemma": 0.0430878730153853
+    },
+    "percentile95": {
+      "qwen_prompt_delta": [
+        0.041012599753330214,
+        0.10570819712896815
+      ],
+      "gemma_prompt_delta": [
+        0.0051484649031022095,
+        0.05678931788973449
+      ],
+      "interaction_qwen_minus_gemma": [
+        0.0007754897429441555,
+        0.08340845926810186
+      ]
+    },
+    "draws": 2000,
+    "share_positive": {
+      "qwen_prompt_delta": 1.0,
+      "gemma_prompt_delta": 0.991,
+      "interaction_qwen_minus_gemma": 0.976
+    }
+  },
+  "exact_text": {
+    "groups": 561,
+    "largest_n": 134,
+    "largest_share": 0.11166666666666666,
+    "largest_weighted_share": 0.10039521634456805,
+    "mixed_label_groups": 39,
+    "incidents_in_mixed_label_groups": 521,
+    "skipped_missing_grade": 0,
+    "estimate": {
+      "qwen_prompt_delta": 0.07281755897536091,
+      "gemma_prompt_delta": 0.029729685959975605,
+      "interaction_qwen_minus_gemma": 0.0430878730153853
+    },
+    "percentile95": {
+      "qwen_prompt_delta": [
+        0.00928325209019749,
+        0.12005864553236456
+      ],
+      "gemma_prompt_delta": [
+        -0.0020597475106515326,
+        0.06912308688624368
+      ],
+      "interaction_qwen_minus_gemma": [
+        -0.0432962852510036,
+        0.0980988099492882
+      ]
+    },
+    "draws": 2000,
+    "share_positive": {
+      "qwen_prompt_delta": 0.9975,
+      "gemma_prompt_delta": 0.9675,
+      "interaction_qwen_minus_gemma": 0.7225
+    }
+  }
+}

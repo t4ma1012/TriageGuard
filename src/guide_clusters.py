@@ -29,8 +29,9 @@ def _f1(y, pred, weights):
     return float(tp / (2 * tp + errors) + tn / (2 * tn + errors))
 
 
-def sensitivity(frame, group, n_boot=2000, seed=42):
-    """Draw whole clusters jointly across grades, preserving weighted grade mass."""
+def sensitivity(frame, group, n_boot=2000, seed=42, scores_fn=None):
+    """Draw whole clusters jointly across grades, preserving weighted grade mass.
+    scores_fn(weights) -> {name: value} replaces the default SVM/LLM scores (same resample for every name)."""
     if frame[group].isna().any() or frame.grade.isna().any():
         raise ValueError("Missing cluster or grade")
     clusters, names = pd.factorize(frame[group], sort=True)
@@ -53,6 +54,7 @@ def sensitivity(frame, group, n_boot=2000, seed=42):
             result.update(llm=other, llm_minus_svm=other - base)
         return result
 
+    scores = scores_fn or scores
     rng = np.random.default_rng(seed)
     stats = []
     for _ in range(n_boot):
@@ -74,6 +76,8 @@ def sensitivity(frame, group, n_boot=2000, seed=42):
         estimate=scores(w),
         percentile95={k: np.percentile([s[k] for s in stats], [2.5, 97.5]).tolist()
                       for k in stats[0]},
+        **(dict(draws=len(stats), share_positive={k: float(np.mean([s[k] > 0 for s in stats]))
+                                                  for k in stats[0]}) if scores_fn else {}),
     )
 
 
