@@ -1,0 +1,21 @@
+{
+  "distinct_test_texts": 561,
+  "conflicting_text_groups": 39,
+  "incidents_in_conflicting_groups": 521,
+  "minimum_errors_on_this_sample": 141,
+  "minimum_weighted_error_on_this_sample": 0.08405035947496867,
+  "text_lookup_macro_f1_weighted": 0.6961840985337736,
+  "text_lookup_default_tp": false,
+  "text_lookup_hits": 846,
+  "test_rows_matching_actual_few_shot_text": 10,
+  "organization_subgroups": {
+    "seen": {
+      "n": 1066,
+      "svm_macro_f1_weighted": 0.6899549952103496
+    },
+    "unseen": {
+      "n": 134,
+      "svm_macro_f1_weighted": 0.6309523786696374
+    }
+  }
+}

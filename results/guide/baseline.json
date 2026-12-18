@@ -1,0 +1,16 @@
+{
+  "svm_ci95": [
+    0.6840034056073623,
+    0.6575677198998393,
+    0.7111076070150426
+  ],
+  "exploratory_seen_text": 0.676243023334933,
+  "exploratory_new_text": 0.6925932066653421,
+  "distinct_test_texts": 561,
+  "C": 1.0,
+  "cv_macro_f1": 0.7323216986461707,
+  "weighted_macro_f1": 0.6840034056073623,
+  "without_bp": 0.7604684405551014,
+  "exact_text_overlap_test_train": 846,
+  "exact_text_overlap_test_fewshot_pool": 565
+}

@@ -82,3 +82,78 @@ def test_paired_comparison(monkeypatch):
     assert result["workload_reduction"] == pytest.approx(4 / 6)
     assert result["missed_tp"] == 1
     assert result["delta_ci95"][2] < -.05
+
+
+def test_gemma_bundle_resume_and_analysis(tmp_path):
+    import json
+    from zipfile import ZipFile
+
+    from src import guide_gemma_eval as ge
+    from src.llm import guide, guide_gemma
+
+    reqs = [dict(alert_id=a, messages=[dict(role="user", content=a)]) for a in ("a", "b", "c", "d", "e", "f")]
+    base = tmp_path / "base.zip"
+    with ZipFile(base, "w") as z:
+        z.writestr("requests.json", json.dumps(reqs))
+        z.writestr("src/llm/guide.py", "qwen")
+        z.writestr("src/llm/cache.py", "shared")
+        z.writestr("README.txt", "qwen")
+    before = base.read_bytes()
+    ge.build(tmp_path / "g.zip", base)
+    assert base.read_bytes() == before
+    with ZipFile(base) as a, ZipFile(tmp_path / "g.zip") as b:
+        assert a.read("requests.json") == b.read("requests.json")
+        assert "src/llm/guide.py" not in b.namelist() and "src/llm/guide_gemma.py" in b.namelist()
+        assert MODEL_LINE in b.read("README.txt").decode()
+    assert guide_gemma.request_key(reqs[0]) != guide.request_key(reqs[0])
+    assert "think" not in guide_gemma.OPTIONS
+
+    ok = json.dumps(dict(is_true_positive=True, priority="high", confidence=.9, rationale="x"))
+
+    class Client:
+        n = 0
+
+        def chat(self, *args, **kwargs):
+            self.n += 1
+            return {"content": ok if self.n != 2 else "not json"}
+
+    client = Client()
+    rows = guide_gemma.run(reqs[:2], client, tmp_path)
+    assert rows[1]["n_attempts"] == 2 and rows[1]["source"] == "llm"  # retry path
+    rows = guide_gemma.run(reqs, client, tmp_path)  # resume: first two rows reused
+    assert client.n == 3 + 4 and len(rows) == 6
+    assert guide_gemma.run(reqs, None, tmp_path) == rows
+    assert not (tmp_path / "guide_cache.jsonl").exists()
+
+    pred = tmp_path / "guide_gemma_predictions.jsonl"
+    models = tmp_path / "models.txt"
+    models.write_text("NAME  ID  SIZE\ngemma3:4b  abc  3.3 GB\n")
+    test = pd.DataFrame(dict(alert_id=list("abcdef"), label_tp=[True, False] * 3, weight=[1.] * 6,
+                             grade=["TruePositive", "FalsePositive"] * 3))
+    svm = pd.DataFrame(dict(alert_id=list("abcdef"), svm=[True, False, True, False, False, True]))
+    qwen = [dict(alert_id=r["alert_id"], cache_key=guide.request_key(r), is_true_positive=i % 2 == 0,
+                 confidence=.5, source="llm") for i, r in enumerate(reqs)]
+    qpath = tmp_path / "q.jsonl"
+    qpath.write_text("\n".join(map(json.dumps, qwen)))
+    out = ge.analyze(pred, models, qpath, reqs, test, svm, tmp_path / "out")
+    assert out["vs_qwen"]["agreement"] == pytest.approx(.5) and out["vs_svm"]["n"] == 6
+    assert (tmp_path / "out" / "comparison.json").exists()
+
+    models.write_text("qwen3:8b  abc\n")
+    with pytest.raises(ValueError, match="not listed"):
+        ge.analyze(pred, models, None, reqs, test, svm)
+    models.write_text("gemma3:4b  abc\n")
+    for enc in ("utf-16", "utf-8-sig"):  # PowerShell 5.1 / 7 redirection
+        models.write_text("NAME  ID\ngemma3:4b  abc\r\n", encoding=enc)
+        assert len(ge.read_predictions(pred, reqs, models)) == 6
+    models.write_text("gemma3:4b  abc\n")
+    lines = pred.read_text().splitlines()
+    pred.write_text("\n".join(l.replace("gemma3:4b", "qwen3:8b") for l in lines))
+    with pytest.raises(ValueError, match="Wrong model"):
+        ge.analyze(pred, models, None, reqs, test, svm)
+    pred.write_text("\n".join(lines[:5]))
+    with pytest.raises(ValueError, match="mismatched"):
+        ge.analyze(pred, models, None, reqs, test, svm)
+
+
+MODEL_LINE = "ollama pull gemma3:4b"

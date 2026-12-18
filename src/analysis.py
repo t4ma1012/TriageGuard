@@ -499,7 +499,7 @@ def _reliability(conf, correct, bins=10, w=None, filename="reliability.png"):
 
 # ---------------- UC6 ----------------
 
-def uc6(ctx):
+def uc6(ctx, *, membership_strata=False):
     note("## UC6 — Rule / thời gian chưa thấy (H3a)")
     if not ctx or ctx["lf"] is None:
         return
@@ -538,7 +538,8 @@ def uc6(ctx):
                       "base_seed_count": len(seed_scores), "holdout_paired_seed": PRE["seed"],
                       "llm_hc_recall": metric_row(lh)["hc_recall"], "base_hc_recall": metric_row(bh)["hc_recall"],
                       "diff_holdout_llm_minus_base": paired_boot(lh, bh, mf1),
-                      **difference_in_differences(ctx["lf"], ctx["bf"], lh, bh, seed_pairs=seed_pairs)}
+                      **difference_in_differences(ctx["lf"], ctx["bf"], lh, bh, seed_pairs=seed_pairs,
+                                                  membership_strata=membership_strata)}
         note(f"- {split}: macro-F1w LLM {mf1(lh):.3f} (Δ {dl:+.3f} so với main test), baseline trung bình seed {base_mean:.3f} (Δ {base_delta_mean:+.3f}); "
              f"chiều Δ baseline < Δ LLM: {'đúng' if base_delta_mean < dl else 'sai'} (chỉ là chiều; kết luận H3a theo p_holm trong h3a.json)")
     if len(res) == 2:
@@ -546,11 +547,12 @@ def uc6(ctx):
             res[name]["p_holm"] = float(adj)
     else:
         note("- Holm UC6 chờ đủ hai phép thử.")
-    dump(res, "uc6", "h3a.json")
+    filename = "h3a_membership_sensitivity.json" if membership_strata else "h3a.json"
+    dump(res, "uc6", filename)
 
 
 
-def difference_in_differences(lm, bm, lh, bh, n_boot=2000, seed_pairs=None):
+def difference_in_differences(lm, bm, lh, bh, n_boot=2000, seed_pairs=None, *, membership_strata=False):
     # Sample each alert once even when it appears in both protocols.
     pairs = []
     for a, b in ((lm, bm), (lh, bh)):
@@ -563,6 +565,14 @@ def difference_in_differences(lm, bm, lh, bh, n_boot=2000, seed_pairs=None):
     ids = strata.index.to_numpy()
     rng = np.random.default_rng(0)
     groups = [ids[strata.to_numpy() == x] for x in strata.unique()]
+    if membership_strata:
+        # Keep counts by label stratum and overlap while sharing draws for common alerts.
+        membership = strata.index.isin(pairs[0][0].index).astype(int)
+        membership += 2 * strata.index.isin(pairs[1][0].index).astype(int)
+        for_group = pd.Series(membership, index=ids)
+        cells = [group[for_group.loc[group].to_numpy() == code]
+                 for group in groups for code in (1, 2, 3)]
+        groups = [cell for cell in cells if len(cell)]
     def calc(sample):
         counts = pd.Series(sample).value_counts()
         diffs = []
@@ -580,7 +590,8 @@ def difference_in_differences(lm, bm, lh, bh, n_boot=2000, seed_pairs=None):
         return diffs[1] - diffs[0]
     estimate = calc(ids)
     vals = np.array([calc(np.concatenate([rng.choice(g, len(g), replace=True) for g in groups])) for _ in range(n_boot)])
-    p = min(1.0, 2 * min(np.mean(vals <= 0), np.mean(vals >= 0)))
+    tail = min((vals <= 0).sum(), (vals >= 0).sum())
+    p = min(1.0, 2 * (tail + 1) / (n_boot + 1)) if membership_strata else min(1.0, 2 * tail / n_boot)
     return {"diff_in_differences": [estimate, *np.percentile(vals, [2.5, 97.5])], "p": float(p)}
 
 # ---------------- TP-HC gộp (amendment 2026-11-29) ----------------

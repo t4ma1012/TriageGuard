@@ -1,0 +1,45 @@
+{
+  "exploratory": true,
+  "n": 1200,
+  "seed": 42,
+  "bootstrap_draws": 2000,
+  "calibration": "fixed total weight by IncidentGrade",
+  "organizations_in_svm_train": 357,
+  "incidents_from_svm_train_organizations": 1066,
+  "organization": {
+    "groups": 479,
+    "largest_n": 42,
+    "largest_share": 0.035,
+    "largest_weighted_share": 0.03177235175779964,
+    "mixed_label_groups": 51,
+    "incidents_in_mixed_label_groups": 343,
+    "skipped_missing_grade": 0,
+    "estimate": {
+      "svm": 0.6840034056073652
+    },
+    "percentile95": {
+      "svm": [
+        0.6434808573114938,
+        0.7245955039892749
+      ]
+    }
+  },
+  "exact_text": {
+    "groups": 561,
+    "largest_n": 134,
+    "largest_share": 0.11166666666666666,
+    "largest_weighted_share": 0.10039521634456805,
+    "mixed_label_groups": 39,
+    "incidents_in_mixed_label_groups": 521,
+    "skipped_missing_grade": 0,
+    "estimate": {
+      "svm": 0.6840034056073652
+    },
+    "percentile95": {
+      "svm": [
+        0.6241447660167081,
+        0.7244347736909925
+      ]
+    }
+  }
+}

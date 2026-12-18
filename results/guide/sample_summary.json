@@ -1,0 +1,65 @@
+{
+  "seed": 42,
+  "Train": {
+    "rows": 9516837,
+    "total": 730778,
+    "unlabeled": 23670,
+    "population": {
+      "BenignPositive": 346598,
+      "FalsePositive": 214924,
+      "TruePositive": 145586
+    }
+  },
+  "train": {
+    "BenignPositive": {
+      "size": 1666,
+      "weight": 208.0420168067227
+    },
+    "FalsePositive": {
+      "size": 1667,
+      "weight": 128.92861427714456
+    },
+    "TruePositive": {
+      "size": 1667,
+      "weight": 87.33413317336533
+    }
+  },
+  "fewshot": {
+    "BenignPositive": {
+      "size": 50,
+      "weight": 6898.64
+    },
+    "FalsePositive": {
+      "size": 50,
+      "weight": 4265.14
+    },
+    "TruePositive": {
+      "size": 100,
+      "weight": 1439.19
+    }
+  },
+  "Test": {
+    "rows": 4147992,
+    "total": 303220,
+    "unlabeled": 0,
+    "population": {
+      "BenignPositive": 148215,
+      "FalsePositive": 92465,
+      "TruePositive": 62540
+    }
+  },
+  "eval": {
+    "BenignPositive": {
+      "size": 400,
+      "weight": 370.5375
+    },
+    "FalsePositive": {
+      "size": 400,
+      "weight": 231.1625
+    },
+    "TruePositive": {
+      "size": 400,
+      "weight": 156.35
+    }
+  }
+}

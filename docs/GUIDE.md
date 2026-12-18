@@ -38,3 +38,21 @@ Linear SVM trên TF-IDF của 5.000 incident train đạt **macro-F1 có trọng
 Chỉ có 561 văn bản khác nhau trong 1.200 incident test sau khi gộp trường. Phân tích thăm dò sau khi xem baseline cho thấy macro-F1 là 0,6762 trên 846 incident có văn bản trùng train và 0,6926 trên 354 incident còn lại. Văn bản mới vẫn có thể dùng detector đã gặp. CI trên lấy mẫu lại từng incident và chưa tính phụ thuộc theo tổ chức hay mẫu văn bản. Vì vậy chưa thể suy rộng sang tổ chức mới.
 
 Chưa có dự đoán Qwen3 trên GUIDE để kết luận G1 hoặc đánh giá tự đóng ở ngưỡng 0,95. Xem [thống kê mẫu](../results/guide/sample_summary.json) và [baseline](../results/guide/baseline.json).
+
+## Model thứ hai (thăm dò): gemma3:4b
+
+Gói `guide_gemma_machine2.zip` (tạo bằng `.venv/bin/python -m src.guide_gemma_eval build`) dành cho RTX 4050 (6 GB). `guide_machine2.zip` và cấu hình Qwen3, hash yêu cầu, G1, T30 giữ nguyên. Gói mới chỉ khác ở model và worker (`src/llm/guide_gemma.py`); `requests.json`, 1.200 mẫu, bốn ví dụ, schema, thử lại, fallback, nhiệt độ 0, ngữ cảnh 8192 và ngưỡng 0,95 giống hệt (file được sao nguyên byte từ zip cũ).
+
+Khác biệt cấu hình, có chủ đích: Gemma3 không có chế độ suy luận, nên bỏ `think=False` khỏi `options`. Hash yêu cầu vì thế khác Qwen3 (model và options đều nằm trong hash) nên cache hai bên không dùng chung. Tên file riêng: `guide_gemma_cache.jsonl`, `guide_gemma_predictions.jsonl`. Gemma3 có thể trả JSON kém hơn Qwen3 với schema này; số fallback được báo trong kết quả.
+
+**Lần chạy đầu trên máy GPU** (README trong gói có lệnh Windows): `ollama pull gemma3:4b`, rồi `python -m src.llm.guide_gemma --check` (3 incident, ghi vào `check/`), rồi `ollama ps`. `--check` in tỉ lệ GPU/CPU; PROCESSOR nên là `100% GPU`. Nếu có CPU offload thì báo lại tỉ lệ đó: độ trễ không so sánh được với lần chạy toàn GPU, nhưng dự đoán vẫn hợp lệ, nên khi smoke cho `source = llm` vẫn được chạy tiếp để lấy chỉ số chất lượng (không báo độ trễ như kết luận). Smoke dùng fallback thì dừng. Sau đó chạy lệnh không tham số để chạy đủ 1.200 incident; gián đoạn thì chạy lại đúng lệnh.
+
+**Trả về:** `guide_gemma_predictions.jsonl` (1.200 dòng), `models.txt`, `ollama_version.txt`, `guide_gemma_cache.jsonl`. Đặt vào `results/guide_gemma/` rồi chạy ở máy 1:
+
+```bash
+.venv/bin/python -m src.guide_gemma_eval analyze results/guide_gemma/guide_gemma_predictions.jsonl results/guide_gemma/models.txt results/guide/guide_predictions.jsonl
+```
+
+Mã từ chối khi: `models.txt` (UTF-8 hoặc UTF-16 có BOM do PowerShell 5.1) không có `gemma3:4b`; thiếu, thừa hoặc sai ID; `cache_key` khác hash yêu cầu tính lại ở máy 1; cột `model` khác `gemma3:4b`; dự đoán Qwen3 không khớp cùng yêu cầu. Kết quả ghi `results/guide_gemma/comparison.json`: Gemma so với SVM (hàm `compare` của G1, bootstrap ghép cặp phân tầng theo grade) và Gemma trừ Qwen3 (cùng bootstrap, seed 42), kèm độ đồng thuận và số fallback. Tham số thứ ba (Qwen3) là tùy chọn. Không có cờ G1 trong file này.
+
+**Khi nào thêm dataset có ích.** Gemma và Qwen3 chạy trên cùng 1.200 incident, nên khác biệt chỉ nói về model, không nói về dataset. Thêm dataset ngoài chỉ đáng làm khi: (1) cả hai model cùng ra kết luận trên GUIDE và cần xem kết luận có giữ được ở nguồn log khác; (2) phần "văn bản trùng train" (846/1.200) lấn át kết quả và cần tập có văn bản mới; (3) cần ước lượng độ biến thiên theo tổ chức, GUIDE chưa tách được. Nếu Gemma và Qwen3 đảo thứ tự so với SVM, ưu tiên kiểm tra model và prompt trước khi thêm dữ liệu.
