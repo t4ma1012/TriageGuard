@@ -1,0 +1,22 @@
+{
+  "rows": 8322,
+  "attack": 2496,
+  "attack_dev": 853,
+  "attack_test": 1643,
+  "rule_names": 241,
+  "templates": 226,
+  "rows_in_single_label_rule": 4851,
+  "unique_metadata_tuples": 2334,
+  "rows_in_mixed_label_tuples": 94,
+  "nonempty_dropped_fields": {
+    "host": 8060,
+    "uri": 8317,
+    "parameter": 6078,
+    "req_header": 8317,
+    "req_body": 4561,
+    "rsp_header": 7409,
+    "rsp_body": 6241,
+    "xff": 2698
+  },
+  "sanitised_to_unlisted": 16
+}

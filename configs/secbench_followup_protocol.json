@@ -1,0 +1,91 @@
+{
+  "status": "Exploratory: the benchmark test split was already opened and its results seen. Frozen before any follow-up outcome comparison. Sample sizes chosen from time budget and label-blind counts.",
+  "base_protocol_sha256": "ce4b1f222a78552a35bb64f50e4c779dc3c1f0b0d16ef387e08763c0da20e69a",
+  "model": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "options": {
+      "temperature": 0.0,
+      "seed": 0,
+      "num_ctx": 8192,
+      "num_thread": 8,
+      "num_predict": 256,
+      "think": false
+    },
+    "system_prompt": "configs/prompts/system.txt"
+  },
+  "representation": "src.secbench.features only; ablated arm removes data.alert.category and rule.groups lines",
+  "time_budget": {
+    "no_new_call_after": "2026-12-24T18:35+07:00",
+    "order": [
+      "test_ablated",
+      "cal_full",
+      "cal_ablated"
+    ],
+    "planning_seconds_per_unique_prompt": 11.4
+  },
+  "provenance": {
+    "test": {
+      "n": 400,
+      "ids_sha256": "484d7a44383cbf10ba93c1b123f08aef7038b447b09e721baee2851a04b2d68e",
+      "templates": 87,
+      "attack": 209,
+      "unique_full": 296,
+      "unique_ablated": 296
+    },
+    "cal": {
+      "n": 200,
+      "ids_sha256": "2aaf439152947f4aa6cc7ed69f6f261bc3917e91d971dc8d913f6f9f5cd8226e",
+      "templates": 34,
+      "attack": 172,
+      "unique_full": 200,
+      "unique_ablated": 200
+    },
+    "fit": {
+      "n": 4480,
+      "ids_sha256": "86c1c2992fe4b89fe0b4eea69674b0c4a1b62e4175aa5c45b98d809ea40e5662",
+      "templates": 35,
+      "attack": 408,
+      "unique_full": 467,
+      "unique_ablated": 467
+    }
+  },
+  "requests_sha256": {
+    "test_ablated": "789e29625cf65efc8dd937555b77900db675b924fe170113de9135bcb061b04a",
+    "cal_full": "7c7cf6f969ed9003eddf16e52cc57b4e09ea9658d9af416b99d19d66280071bd",
+    "cal_ablated": "8333422527d276da4f6fe33b78c3e740f38e82bdd3ea4880f8bf847d590a7735"
+  },
+  "study1": {
+    "eligible": "test templates with >=2 distinct metadata tuples; tuples split by hash into support/eval",
+    "conditions": "SVM on all dev rows + k support rows of the evaluated template (seen) or + k support rows of other templates with the same class counts (unseen); no eval tuple in any training",
+    "decision": "close if margin < 0",
+    "support": {
+      "n": 749,
+      "ids_sha256": "afb14bd20a225304acc8660b68af03479c8adf34141f3a3ca5fed9e2e09c4e0e",
+      "templates": 117,
+      "attack": 565,
+      "unique_full": 749,
+      "unique_ablated": 749
+    },
+    "evaluation": {
+      "n": 1398,
+      "ids_sha256": "d8526230e781ae4c2c90595cfcf50ae29cd71bbd24f81a742fdf55ab99dbc126",
+      "templates": 117,
+      "attack": 822,
+      "unique_full": 806,
+      "unique_ablated": 806
+    }
+  },
+  "study2": {
+    "fit": "SVM (TF-IDF(1,2)+LinearSVC C=1 balanced) on fit templates only",
+    "calibration": "round-robin distinct tuples over calibration templates; independent of fit and test",
+    "risk": "share of Attack alerts closed (unit: alert; calibration alerts are one per distinct tuple)",
+    "point_rule": "largest closing set on calibration with share <= 0.05; no uncertainty guarantee",
+    "certified_rule": "same search but require one-sided 95% Clopper-Pearson upper bound on the share of Attack-bearing calibration TEMPLATES with any closed Attack <= 0.05; if none qualifies, always review. Needs >=59 Attack-bearing templates with zero miss",
+    "scores": "SVM: close if margin < t. Qwen3: close only predicted not-attack with confidence >= t; thresholds are native to each model and not comparable"
+  },
+  "study3": {
+    "estimand": "ablated minus full on the same 400 ids, (a) each arm recalibrated by the point rule on its own calibration representation, (b) default decision without threshold"
+  },
+  "interval": "2000 paired bootstrap draws of rule templates, percentile 95%; templates are not organisations; no multiplicity correction"
+}

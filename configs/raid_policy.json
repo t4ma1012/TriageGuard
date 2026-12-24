@@ -1,0 +1,19 @@
+{
+  "status": "PROVISIONAL engineering targets, not SOC-approved, not preregistered",
+  "risk": "mean over TP-bearing organisations of the share of that organisation's TP auto-closed",
+  "bound": "one-sided Clopper-Pearson on the share of TP-bearing organisations with any TP closed (>= the risk above)",
+  "primary_target": 0.01,
+  "sensitivity_target": 0.05,
+  "alpha": 0.05,
+  "test_alpha": "alpha / 3 (Bonferroni over svm, qwen3, agreement)",
+  "policies": {
+    "always_review": "close nothing",
+    "svm": "close if svm_score < 0 and -svm_score >= t",
+    "qwen3": "close if Qwen3 says not TP and confidence >= t",
+    "agreement": "close if svm_score < 0 and Qwen3 says not TP and confidence >= t"
+  },
+  "threshold_search": "fixed sequence, strictest first; stop at first calibration bound above target; none passes = close nothing",
+  "fallback": "missing, invalid or fallback prediction goes to human review and is counted; ties at t close",
+  "seed": 42,
+  "bootstrap_draws": 2000
+}

@@ -1,0 +1,470 @@
+{
+  "protocol_sha256": "ce4b1f222a78552a35bb64f50e4c779dc3c1f0b0d16ef387e08763c0da20e69a",
+  "sample": {
+    "always_review": {
+      "n": 400,
+      "closed": 0,
+      "coverage": 0.0,
+      "reviewed": 400,
+      "attacks": 209,
+      "attacks_closed": 0,
+      "false_closure_rate": 0.0,
+      "attack_recall": 1.0,
+      "macro_f1": 0.34318555008210183,
+      "coverage_ci95": [
+        0.0,
+        0.0
+      ],
+      "attack_recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.276,
+        0.3981
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 0,
+      "upper95_template_any_miss": 0.04870291331009751
+    },
+    "svm_default": {
+      "n": 400,
+      "closed": 113,
+      "coverage": 0.2825,
+      "reviewed": 287,
+      "attacks": 209,
+      "attacks_closed": 7,
+      "false_closure_rate": 0.03349282296650718,
+      "attack_recall": 0.9665071770334929,
+      "macro_f1": 0.7559422750424448,
+      "coverage_ci95": [
+        0.1857,
+        0.3789
+      ],
+      "attack_recall_ci95": [
+        0.93,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.6542,
+        0.8277
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 3,
+      "upper95_template_any_miss": 0.12418721047743612
+    },
+    "svm_recall_0.90": {
+      "n": 400,
+      "closed": 144,
+      "coverage": 0.36,
+      "reviewed": 256,
+      "attacks": 209,
+      "attacks_closed": 17,
+      "false_closure_rate": 0.08133971291866028,
+      "attack_recall": 0.9186602870813397,
+      "macro_f1": 0.7920077034183919,
+      "coverage_ci95": [
+        0.2474,
+        0.4781
+      ],
+      "attack_recall_ci95": [
+        0.8545,
+        0.9667
+      ],
+      "macro_f1_ci95": [
+        0.6959,
+        0.8611
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 10,
+      "upper95_template_any_miss": 0.2662907983727942
+    },
+    "svm_recall_0.95": {
+      "n": 400,
+      "closed": 129,
+      "coverage": 0.3225,
+      "reviewed": 271,
+      "attacks": 209,
+      "attacks_closed": 11,
+      "false_closure_rate": 0.05263157894736842,
+      "attack_recall": 0.9473684210526316,
+      "macro_f1": 0.78125,
+      "coverage_ci95": [
+        0.2128,
+        0.4327
+      ],
+      "attack_recall_ci95": [
+        0.884,
+        0.9949
+      ],
+      "macro_f1_ci95": [
+        0.6795,
+        0.8572
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 4,
+      "upper95_template_any_miss": 0.1460972054507119
+    },
+    "qwen3_default": {
+      "n": 400,
+      "closed": 120,
+      "coverage": 0.3,
+      "reviewed": 280,
+      "attacks": 209,
+      "attacks_closed": 84,
+      "false_closure_rate": 0.4019138755980861,
+      "attack_recall": 0.5980861244019139,
+      "macro_f1": 0.3713793488910369,
+      "coverage_ci95": [
+        0.1822,
+        0.4491
+      ],
+      "attack_recall_ci95": [
+        0.3811,
+        0.8022
+      ],
+      "macro_f1_ci95": [
+        0.2666,
+        0.4743
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 26,
+      "upper95_template_any_miss": 0.5475609181927904
+    },
+    "qwen3_0.90": {
+      "n": 400,
+      "closed": 12,
+      "coverage": 0.03,
+      "reviewed": 388,
+      "attacks": 209,
+      "attacks_closed": 5,
+      "false_closure_rate": 0.023923444976076555,
+      "attack_recall": 0.9760765550239234,
+      "macro_f1": 0.3761913013342575,
+      "coverage_ci95": [
+        0.0081,
+        0.0599
+      ],
+      "attack_recall_ci95": [
+        0.9333,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.3004,
+        0.4449
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 3,
+      "upper95_template_any_miss": 0.12418721047743612
+    },
+    "agreement_0.90": {
+      "n": 400,
+      "closed": 0,
+      "coverage": 0.0,
+      "reviewed": 400,
+      "attacks": 209,
+      "attacks_closed": 0,
+      "false_closure_rate": 0.0,
+      "attack_recall": 1.0,
+      "macro_f1": 0.34318555008210183,
+      "coverage_ci95": [
+        0.0,
+        0.0
+      ],
+      "attack_recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.276,
+        0.3981
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 0,
+      "upper95_template_any_miss": 0.04870291331009751
+    },
+    "qwen3_0.95": {
+      "n": 400,
+      "closed": 12,
+      "coverage": 0.03,
+      "reviewed": 388,
+      "attacks": 209,
+      "attacks_closed": 5,
+      "false_closure_rate": 0.023923444976076555,
+      "attack_recall": 0.9760765550239234,
+      "macro_f1": 0.3761913013342575,
+      "coverage_ci95": [
+        0.0081,
+        0.0599
+      ],
+      "attack_recall_ci95": [
+        0.9333,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.3004,
+        0.4449
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 3,
+      "upper95_template_any_miss": 0.12418721047743612
+    },
+    "agreement_0.95": {
+      "n": 400,
+      "closed": 0,
+      "coverage": 0.0,
+      "reviewed": 400,
+      "attacks": 209,
+      "attacks_closed": 0,
+      "false_closure_rate": 0.0,
+      "attack_recall": 1.0,
+      "macro_f1": 0.34318555008210183,
+      "coverage_ci95": [
+        0.0,
+        0.0
+      ],
+      "attack_recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.276,
+        0.3981
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 0,
+      "upper95_template_any_miss": 0.04870291331009751
+    }
+  },
+  "svm_full_test": {
+    "always_review": {
+      "n": 3138,
+      "closed": 0,
+      "coverage": 0.0,
+      "reviewed": 3138,
+      "attacks": 1643,
+      "attacks_closed": 0,
+      "false_closure_rate": 0.0,
+      "attack_recall": 1.0,
+      "macro_f1": 0.34365195565781215,
+      "coverage_ci95": [
+        0.0,
+        0.0
+      ],
+      "attack_recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.2758,
+        0.3927
+      ],
+      "attack_templates": 134,
+      "attack_templates_with_miss": 0,
+      "upper95_template_any_miss": 0.02210816282264093
+    },
+    "svm_default": {
+      "n": 3138,
+      "closed": 868,
+      "coverage": 0.2766093052899936,
+      "reviewed": 2270,
+      "attacks": 1643,
+      "attacks_closed": 70,
+      "false_closure_rate": 0.0426049908703591,
+      "attack_recall": 0.9573950091296409,
+      "macro_f1": 0.7396996610255279,
+      "coverage_ci95": [
+        0.1833,
+        0.3778
+      ],
+      "attack_recall_ci95": [
+        0.9314,
+        0.9826
+      ],
+      "macro_f1_ci95": [
+        0.6438,
+        0.8023
+      ],
+      "attack_templates": 134,
+      "attack_templates_with_miss": 20,
+      "upper95_template_any_miss": 0.20944718021803002
+    },
+    "svm_recall_0.90": {
+      "n": 3138,
+      "closed": 1134,
+      "coverage": 0.361376673040153,
+      "reviewed": 2004,
+      "attacks": 1643,
+      "attacks_closed": 145,
+      "false_closure_rate": 0.08825319537431528,
+      "attack_recall": 0.9117468046256847,
+      "macro_f1": 0.7869372253522464,
+      "coverage_ci95": [
+        0.256,
+        0.475
+      ],
+      "attack_recall_ci95": [
+        0.8738,
+        0.9488
+      ],
+      "macro_f1_ci95": [
+        0.7014,
+        0.8443
+      ],
+      "attack_templates": 134,
+      "attack_templates_with_miss": 33,
+      "upper95_template_any_miss": 0.3151346046627654
+    },
+    "svm_recall_0.95": {
+      "n": 3138,
+      "closed": 971,
+      "coverage": 0.30943275971956663,
+      "reviewed": 2167,
+      "attacks": 1643,
+      "attacks_closed": 88,
+      "false_closure_rate": 0.05356055995130858,
+      "attack_recall": 0.9464394400486914,
+      "macro_f1": 0.7662062315203301,
+      "coverage_ci95": [
+        0.2061,
+        0.4127
+      ],
+      "attack_recall_ci95": [
+        0.9125,
+        0.9778
+      ],
+      "macro_f1_ci95": [
+        0.6661,
+        0.8312
+      ],
+      "attack_templates": 134,
+      "attack_templates_with_miss": 23,
+      "upper95_template_any_miss": 0.23431743106077618
+    }
+  },
+  "svm_points": {
+    "0.9": 0.3128388771889744,
+    "0.95": 0.08492711922829543
+  },
+  "llm": {
+    "n": 400,
+    "valid": 400,
+    "failed_to_review": 0,
+    "valid_first": 400,
+    "confidence_counts": {
+      "0.2": 10,
+      "0.6000000000000001": 26,
+      "0.8": 60,
+      "0.85": 12,
+      "0.9500000000000001": 292
+    },
+    "wall_s_total": 3389.2194530159786,
+    "wall_s_median": 8.06657178100022
+  },
+  "sensitivity_seen_rules_svm": {
+    "always_review": {
+      "n": 3874,
+      "closed": 0,
+      "coverage": 0.0,
+      "reviewed": 3874,
+      "attacks": 1481,
+      "attacks_closed": 0,
+      "false_closure_rate": 0.0,
+      "attack_recall": 1.0,
+      "macro_f1": 0.2765639589169001,
+      "coverage_ci95": [
+        0.0,
+        0.0
+      ],
+      "attack_recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.1683,
+        0.3873
+      ],
+      "attack_templates": 179,
+      "attack_templates_with_miss": 0,
+      "upper95_template_any_miss": 0.01659666674513315
+    },
+    "svm_default": {
+      "n": 3874,
+      "closed": 2083,
+      "coverage": 0.5376871450696954,
+      "reviewed": 1791,
+      "attacks": 1481,
+      "attacks_closed": 27,
+      "false_closure_rate": 0.01823092505064146,
+      "attack_recall": 0.9817690749493585,
+      "macro_f1": 0.9037152233809876,
+      "coverage_ci95": [
+        0.2646,
+        0.7339
+      ],
+      "attack_recall_ci95": [
+        0.9639,
+        0.9918
+      ],
+      "macro_f1_ci95": [
+        0.8183,
+        0.9418
+      ],
+      "attack_templates": 179,
+      "attack_templates_with_miss": 16,
+      "upper95_template_any_miss": 0.13259515916020637
+    },
+    "svm_recall_0.90": {
+      "n": 3874,
+      "closed": 2398,
+      "coverage": 0.6189984512132163,
+      "reviewed": 1476,
+      "attacks": 1481,
+      "attacks_closed": 125,
+      "false_closure_rate": 0.08440243079000675,
+      "attack_recall": 0.9155975692099932,
+      "macro_f1": 0.9330041031307503,
+      "coverage_ci95": [
+        0.3587,
+        0.804
+      ],
+      "attack_recall_ci95": [
+        0.8583,
+        0.9471
+      ],
+      "macro_f1_ci95": [
+        0.8796,
+        0.956
+      ],
+      "attack_templates": 179,
+      "attack_templates_with_miss": 51,
+      "upper95_template_any_miss": 0.34563041770546565
+    },
+    "svm_recall_0.95": {
+      "n": 3874,
+      "closed": 2224,
+      "coverage": 0.574083634486319,
+      "reviewed": 1650,
+      "attacks": 1481,
+      "attacks_closed": 54,
+      "false_closure_rate": 0.03646185010128292,
+      "attack_recall": 0.9635381498987171,
+      "macro_f1": 0.9257670972404415,
+      "coverage_ci95": [
+        0.3122,
+        0.7577
+      ],
+      "attack_recall_ci95": [
+        0.9345,
+        0.9804
+      ],
+      "macro_f1_ci95": [
+        0.8765,
+        0.9467
+      ],
+      "attack_templates": 179,
+      "attack_templates_with_miss": 30,
+      "upper95_template_any_miss": 0.22038571072043997
+    }
+  }
+}

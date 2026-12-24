@@ -1,0 +1,91 @@
+{
+  "status": "Frozen before any test-split policy was scored. Aggregate label counts per metadata column had been viewed during the data audit (rule names are near-deterministic for the label).",
+  "source": {
+    "repo": "https://github.com/Dxsssu/SecAlertBench",
+    "commit": "42a84889fda912ca432c994924a1ccd4b9df6274",
+    "file": "secalertbench.json",
+    "sha256": "33f95305d1c42f8e615e4f94066119570859dee7eb086dff7c2273536c932ea3",
+    "terms": "no LICENSE file at this commit; not redistributed"
+  },
+  "features": [
+    "rule_name",
+    "attack_type",
+    "kill_chain_all (stage names only)",
+    "proto",
+    "method",
+    "dport",
+    "rsp_status"
+  ],
+  "excluded": [
+    "Label",
+    "sip",
+    "dip",
+    "sport",
+    "host",
+    "xff",
+    "uri",
+    "parameter",
+    "req_header",
+    "req_body",
+    "rsp_header",
+    "rsp_body"
+  ],
+  "split": {
+    "unit": "rule-name template",
+    "seed": 42,
+    "dev": {
+      "rows": 5184,
+      "groups": 69,
+      "effective_groups": 2.366796400519687,
+      "largest_share": 0.6390817901234568
+    },
+    "test": {
+      "rows": 3138,
+      "groups": 157,
+      "effective_groups": 27.386676901511866,
+      "largest_share": 0.10930528999362651
+    },
+    "group_overlap": 0,
+    "exact_metadata_overlap": 0,
+    "unique_metadata_tuples": 2334
+  },
+  "sample": {
+    "n": 400,
+    "method": "simple random (hash order) of test alerts; no weights, no deduplication",
+    "ids_sha256": "484d7a44383cbf10ba93c1b123f08aef7038b447b09e721baee2851a04b2d68e",
+    "unique_prompts": 296,
+    "rows": 400,
+    "groups": 87,
+    "effective_groups": 27.6529554096094,
+    "largest_share": 0.1025
+  },
+  "llm": {
+    "model": "qwen3:8b",
+    "options": {
+      "temperature": 0.0,
+      "seed": 0,
+      "num_ctx": 8192,
+      "num_thread": 8,
+      "num_predict": 256,
+      "think": false
+    },
+    "shots": 0,
+    "system_prompt": "configs/prompts/system.txt",
+    "system_sha256": "ad5a8c4d413630ebac6455f8aa20effb5e3a4a860dd7cf86fb463eb890f59ca0",
+    "requests_sha256": "d98295cf0b1bbd418c0a26ed2f29cf03ed1031ea437db9a37805f6ce51e8778c",
+    "absent_fields": "rule.level is never sent; no GUIDE field or prompt is used; nothing is imputed"
+  },
+  "decisions": {
+    "close": "predicted not-attack; thresholded: also confidence >= t",
+    "llm_thresholds": [
+      0.9,
+      0.95
+    ],
+    "svm": "TF-IDF(1,2)+LinearSVC C=1 balanced, refit on dev templates only (target refit, NOT transfer); no frozen AIT/GUIDE SVM is run because schemas differ",
+    "svm_recall_points": "margin threshold = largest t whose 5-fold template-grouped dev out-of-fold attack recall >= [0.9, 0.95]; review if score >= t",
+    "agreement": "close if SVM default and Qwen3 >= t both say not-attack",
+    "failure": "invalid or missing response goes to human review and is counted",
+    "interval": "2000 bootstrap draws of rule templates, percentile 95%",
+    "sensitivity": "SVM only, separate table: split grouped by exact metadata tuple (rules seen in dev)"
+  }
+}

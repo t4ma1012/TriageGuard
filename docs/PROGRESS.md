@@ -1,0 +1,4 @@
+2026-12-24 16:00 | RAID SecBench: hậu kiểm SVM 20 cách chia | Claude | Không ổn định: đóng nhầm 0,5–24% Attack | results/secbench/svm_seeds.json
+2026-12-24 17:55 | RAID follow-up (3 phép đo SecAlertBench) | Claude Opus (review Cursor; Codex hết hạn mức) | Ngân sách 5%: SVM giảm 19,25% sót 5/209, Qwen3 giảm 0%; seen-unseen CI chứa 0; bỏ 2 trường làm Qwen3 mặc định sót 84→127; 111 test đạt | docs/GIAI_THICH/2026-12-24-raid-secbench-followup.md
+2026-12-24 15:55 | RAID: đo hàng đợi duyệt trên SecAlertBench (metadata) | Claude (review Codex) | SVM refit bỏ 28% sót 7/209; Qwen3 .95 bỏ 3% sót 5/209 | docs/GIAI_THICH/2026-12-24-raid-secbench.md
+2026-12-24 14:43 | RAID: kiểm toán nguồn, hồi cứu chính sách, giao thức | Claude (review Codex) | Dừng nhánh xác nhận (81 TP/72 org chưa dùng) | docs/GUIDE_RAID.md

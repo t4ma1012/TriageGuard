@@ -1,0 +1,165 @@
+{
+  "method": "draws replayed from raw CSVs with recorded seeds; used = union of replayed and saved manifests; an organisation is used if any of its incidents is in any train/few-shot/validation/test sample",
+  "note": "history_holdout run also read unlabelled alert history of all Train organisations (features only)",
+  "partitions": {
+    "Train": {
+      "bytes": 2425409087,
+      "rows": 9516837,
+      "orgs": 5769,
+      "incidents": 730778,
+      "labelled_incidents": 707108,
+      "unlabelled_incidents": 23670,
+      "per_grade": {
+        "BenignPositive": 346598,
+        "FalsePositive": 214924,
+        "TruePositive": 145586
+      },
+      "org_alert_pairs": 1265644
+    },
+    "Test": {
+      "bytes": 1087963831,
+      "rows": 4147992,
+      "orgs": 4400,
+      "incidents": 303220,
+      "labelled_incidents": 303220,
+      "unlabelled_incidents": 0,
+      "per_grade": {
+        "BenignPositive": 148215,
+        "FalsePositive": 92465,
+        "TruePositive": 62540
+      },
+      "org_alert_pairs": 637320
+    }
+  },
+  "partition_overlap": {
+    "orgs": 4054,
+    "org_incident_keys": 0,
+    "org_alert_pairs": 257060
+  },
+  "manifests": {
+    "published_svm_train": {
+      "rebuilt_incidents": 5000,
+      "saved_incidents": 5000,
+      "saved_present": true,
+      "identical": true,
+      "orgs": 1117
+    },
+    "fewshot_pool": {
+      "rebuilt_incidents": 200,
+      "saved_incidents": 200,
+      "saved_present": true,
+      "identical": true,
+      "orgs": 141
+    },
+    "published_eval_1200": {
+      "rebuilt_incidents": 1200,
+      "saved_incidents": 1200,
+      "saved_present": true,
+      "identical": true,
+      "orgs": 479
+    },
+    "f1_train": {
+      "rebuilt_incidents": 60000,
+      "saved_incidents": 60000,
+      "saved_present": true,
+      "identical": true,
+      "orgs": 2903
+    },
+    "f1_holdout": {
+      "rebuilt_incidents": 6000,
+      "saved_incidents": 6000,
+      "saved_present": true,
+      "identical": true,
+      "orgs": 1226
+    },
+    "seq_fit": {
+      "rebuilt_incidents": 45000,
+      "saved_incidents": 45000,
+      "saved_present": true,
+      "identical": true,
+      "orgs": 1881
+    },
+    "seq_val": {
+      "rebuilt_incidents": 12000,
+      "saved_incidents": 12000,
+      "saved_present": true,
+      "identical": true,
+      "orgs": 513
+    },
+    "seq_test": {
+      "rebuilt_incidents": 12000,
+      "saved_incidents": 12000,
+      "saved_present": true,
+      "identical": true,
+      "orgs": 646
+    },
+    "history_holdout": {
+      "rebuilt_incidents": 1404,
+      "saved_incidents": 1404,
+      "saved_present": true,
+      "identical": true,
+      "orgs": 804
+    }
+  },
+  "used_incidents": 131070,
+  "remaining": {
+    "orgs_total": 6115,
+    "orgs_used": 4434,
+    "orgs_unused": 1681,
+    "by_partition": {
+      "Train": {
+        "orgs_with_labelled_incidents": 921,
+        "incidents": 1441,
+        "per_grade": {
+          "TruePositive": 0,
+          "FalsePositive": 1382,
+          "BenignPositive": 59
+        },
+        "tp": 0,
+        "tp_bearing_orgs": 0,
+        "tp_top1_share": null,
+        "tp_top10_share": null,
+        "tp_effective_orgs_inverse_herfindahl": 0.0,
+        "tp_per_tp_org_max": 0,
+        "distinct_texts": 220,
+        "incidents_with_text_seen_in_used": 1323,
+        "tp_with_text_seen_in_used": 0
+      },
+      "Test": {
+        "orgs_with_labelled_incidents": 730,
+        "incidents": 1012,
+        "per_grade": {
+          "TruePositive": 81,
+          "FalsePositive": 862,
+          "BenignPositive": 69
+        },
+        "tp": 81,
+        "tp_bearing_orgs": 72,
+        "tp_top1_share": 0.024691358024691357,
+        "tp_top10_share": 0.2345679012345679,
+        "tp_effective_orgs_inverse_herfindahl": 66.27272727272727,
+        "tp_per_tp_org_max": 2,
+        "distinct_texts": 210,
+        "incidents_with_text_seen_in_used": 897,
+        "tp_with_text_seen_in_used": 59
+      }
+    },
+    "combined": {
+      "orgs_with_labelled_incidents": 1285,
+      "incidents": 2453,
+      "per_grade": {
+        "TruePositive": 81,
+        "FalsePositive": 2244,
+        "BenignPositive": 128
+      },
+      "tp": 81,
+      "tp_bearing_orgs": 72,
+      "tp_top1_share": 0.024691358024691357,
+      "tp_top10_share": 0.2345679012345679,
+      "tp_effective_orgs_inverse_herfindahl": 66.27272727272727,
+      "tp_per_tp_org_max": 2
+    },
+    "unused_orgs_in_both_partitions": 397
+  },
+  "seconds": 490.3
+}
