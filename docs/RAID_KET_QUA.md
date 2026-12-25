@@ -38,7 +38,7 @@ Chênh lệch tần suất vượt mức khoảng 34–36 điểm, khoảng tin 
 `qwen3:8b` chạy cục bộ, 600 mô tả phổ biến nhất, phủ 82% incident. AUC 0,44, kém hơn ngẫu nhiên, nên không dùng để đóng ca được (GUIDE che tên detector và tiêu đề alert). Khoảng cách vẫn lặp lại: vượt mức 2% ở cùng tổ chức, 41% ở tổ chức mới. Nguồn `llm.json`.
 
 ## Đạt chuẩn nộp chưa?
-**Chưa.** Bản thảo đầy đủ, biên dịch được, và script tính lại độc lập khớp mọi số đã kiểm. Nhưng Cursor chấm vòng hai 4/10 (trước lần sửa cuối, chưa chấm lại). Còn thiếu:
+**Chưa.** Bản thảo đầy đủ, biên dịch được, và script tính lại độc lập khớp mọi số đã kiểm. Nhưng Cursor chấm bản cuối 4/10 (ba vòng: 5, 4, 4). Còn thiếu:
 1. Nhóm kiểm định chính không kết luận được, kết quả nổi bật nhất (tần suất, nhóm dùng chung alert) là mô tả hoặc hậu kiểm. Đây là điểm yếu lớn nhất.
 2. Không có nguồn thứ hai có mã tổ chức. SecAlertBench và AIT-ADS chỉ là tham khảo.
 3. Nhãn là của khách hàng, nhóm không kiểm lại.

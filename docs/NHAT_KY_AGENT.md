@@ -164,3 +164,4 @@
 | 12-25 16:26 | GPT:codex | -m gpt-6.2-sol -c model_reasoning_effort=high -s read-only "$R" </dev/null > docs/critiques/orgrisk-groups-so… |  |
 | 12-25 16:39 | claude | cat > scripts/orgrisk_dev_fix.py <<'E' """Recompute the development-part numbers behind the repair (they chos… |  |
 | 12-25 17:36 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' def ed(p,*rs): s=open(p).read() for a,b in rs: assert s.cou… |  |
+| 12-25 17:37 | Cursor | git add -A && git commit -qm "RAID paper: local LLM side study, final tables, result report and explanation C… |  |
