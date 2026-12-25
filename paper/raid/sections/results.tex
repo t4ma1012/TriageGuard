@@ -3,7 +3,7 @@
 
 \subsection{Transfer to new organisations}
 
-At the 5\% budget, per-TP RCPS missed a mean of \IncNewOrg{}\% of TPs on new organisations and \IncSameOrg{}\% on the same organisations. Both means were close to budget. The test share exceeded 5\% in \ExcSameOrg{}\% of same-organisation splits and \ExcNewOrg{}\% of new-organisation splits with the same fitted models. The new-minus-same mean differences (P1) were \PASVM{}, \PALR{} and \PAXGB{} percentage points for SVM, LR and XGB, respectively (Table~\ref{tab:primary}). Table~\ref{tab:arms} and Fig.~\ref{fig:arms} show the wider spread when calibration and test organisations were disjoint.
+At the 5\% budget, per-TP RCPS missed a mean of \IncNewOrg{}\% of TPs on new organisations and \IncSameOrg{}\% on the same organisations. Both means were close to budget. The test share exceeded 5\% in \ExcSameOrg{}\% of same-organisation splits and \ExcNewOrg{}\% of new-organisation splits with the same fitted models. The new-minus-same mean differences (P1) were \PASVM{}, \PALR{} and \PAXGB{} percentage points for SVM, LR and XGB, respectively (Table~\ref{tab:primary}, computed before rounding). Table~\ref{tab:arms} and Fig.~\ref{fig:arms} show the wider spread when calibration and test organisations were disjoint.
 
 \begin{table}[!htbp]
 \caption{Per-TP RCPS at a 5\% budget by evaluation arm and model. Missed TPs is the mean TP-weighted risk. The 10th to 90th percentile range describes variation across splits. Splits \(>5\%\) counts exceedance of TP-weighted risk. Mean organisation risk gives each TP-bearing organisation equal weight. Closed is the share of all test incidents closed. All entries are percentages.}
@@ -101,9 +101,9 @@ First-alert detector--title pairs absent from fitting and calibration accounted 
 
 \subsection{The development-selected repair did not carry over}
 
-On development organisations, the selected repair reduced the mean missed-TP share from 7.1\% to 3.3\%. This gain did not reproduce on confirm organisations. The repair missed \FixInc{}\% of post-onboarding TPs versus \BaseInc{}\% for the baseline, and exceeded budget in \FixExc{}\% of splits versus \BaseExc{}\%.
+On development organisations, the selected repair reduced the mean missed-TP share from 7.1\% to 3.3\%. A gain of that size did not reproduce on confirm organisations. The repair missed \FixInc{}\% of post-onboarding TPs versus \BaseInc{}\% for the baseline, and exceeded budget in \FixExc{}\% of splits versus \BaseExc{}\%.
 
-For SVM, LR and XGB, respectively, the effect was not uniform across models: P3 was \PCSVM{}, \PCLR{} and \PCXGB{} percentage points, and P5 was \PESVM{}\%, \PELR{}\% and \PEXGB{}\% (Table~\ref{tab:primary}). Post-onboarding closure was \FixCov{}\% with the repair versus \BaseCov{}\% with the baseline, with P4 differences of \PDSVM{}, \PDLR{} and \PDXGB{} percentage points. Across the full period, the repair closed \FixTotal{}\% of incidents. The day-zero baseline closed \BaseDayZero{}\%.
+For SVM, LR and XGB, respectively, the effect was not uniform across models. Only XGB missed fewer TPs than its baseline: P3 was \PCSVM{}, \PCLR{} and \PCXGB{} percentage points, and P5 was \PESVM{}\%, \PELR{}\% and \PEXGB{}\% (Table~\ref{tab:primary}). Post-onboarding closure was \FixCov{}\% with the repair versus \BaseCov{}\% with the baseline, with P4 differences of \PDSVM{}, \PDLR{} and \PDXGB{} percentage points. Across the full period, the repair closed \FixTotal{}\% of incidents. The day-zero baseline closed \BaseDayZero{}\%.
 
 In a post-hoc comparison, organisation-balanced training alone missed \WeightedInc{}\% of TPs and exceeded budget in \WeightedExc{}\% of splits. It closed \WeightedCov{}\% of post-onboarding incidents, below both the baseline and repair. The local step alone missed \LocalOnlyInc{}\% of TPs and exceeded budget in \LocalOnlyExc{}\% of splits. In the repair, eligible organisations supplied \AbleTP{}\% of post-onboarding TPs.
 

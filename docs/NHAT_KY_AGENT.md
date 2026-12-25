@@ -153,3 +153,9 @@
 | 12-25 15:02 | claude | cat /tmp/claude-1000/-home-t4ma-orca-workspaces-PPHM-raid-org-risk/*/tasks/bm2ho2spi.output; /home/t4ma/proje… |  |
 | 12-25 15:03 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' def ed(p,*rs): s=open(p).read() for a,b in rs: assert s.cou… |  |
 | 12-25 15:03 | claude | sed -i "s/A reviewer of our code pointed out that GUIDE incidents/GUIDE incidents/" paper/raid/sections/resul… |  |
+| 12-25 15:27 | GPT:codex | -m gpt-6.2-sol -s read-only "trả lời đúng 1 chữ: ok" </dev/null 2>&1 / tail -n 3 |  |
+| 12-25 15:27 | Cursor | git add -A paper && git commit -qm "RAID paper: regenerated tables (intervals still provisional) Co-Authored-… |  |
+| 12-25 15:27 | claude | S=/tmp/claude-1000/s/885342829466/scratchpad; cd $S; rm -f pg-*; pdftoppm -r 45 -png /home/t4ma/orca/workspac… |  |
+| 12-25 15:29 | GPT:codex | -m gpt-6.2-sol -s read-only "ok" </dev/null 2>&1 / tail -n 4 /home/t4ma/projects/PPHM/.venv/bin/python - <<'E… |  |
+| 12-25 15:30 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import numpy as np, pandas as pd, pyarrow.parquet as pq fro… |  |
+| 12-25 15:30 | claude | cat > docs/RAID_KET_QUA.md <<'E' # RAID-paper: kết quả (2026-12-25) **Kết luận.** Ngưỡng tự đóng hiệu chỉnh ở… |  |

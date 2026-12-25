@@ -4,3 +4,5 @@
 2. **LLM lớn hơn 8B.** Máy 15 GB RAM, không GPU, các phiên khác đang chiếm khoảng 4 GB; mẫu lớn nhất có sẵn là `qwen3:8b`. *Đề xuất:* dùng qwen3:8b cho phần phụ. Muốn model lớn hơn thì cần máy có GPU.
 3. **SecAlertBench không có LICENSE.** *Đề xuất:* chỉ công bố số gộp và mã, không phát tán dữ liệu; muốn hơn thế thì bạn phải tự xin phép tác giả.
 4. **WitFoo Precinct 6** (Apache-2.0) bị loại khỏi phép đo bỏ sót: 5 tổ chức, tài liệu của họ ghi nhãn do engine sinh, không có nhãn analyst độc lập. *Đề xuất:* chỉ nhắc trong phần chọn dữ liệu.
+5. **Codex hết hạn mức lúc 15:29, có lại 16:32** (25/12). Lượt chấm thứ hai của Codex (phần nhóm dùng chung alert) chưa chạy; Cursor đã chấm. *Đề xuất:* chạy lại sau 16:32, không mua thêm lượt.
+6. **Phát hiện hậu kiểm làm đổi luận điểm chính.** 36% incident GUIDE dùng chung alert, nên đối chứng "cùng tổ chức" đã khóa bị lạc quan. *Đề xuất:* giữ số đã khóa, trình bày kiểm tra hậu kiểm ngay cạnh, ghi rõ là hậu kiểm (đã làm).
