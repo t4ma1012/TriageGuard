@@ -160,6 +160,8 @@ for u, nm, label in (("TP", "TP", "Single TPs"), ("alert group", "Group", "Alert
     rows.append([label, f"{r.units:,.0f}", f"{r.effective:,.0f}", pct(r["mean"]), pct(r.sd), pct(r.exceed, 0)])
     put(f"GA{nm}Exc", pct(r.exceed, 0)), put(f"GA{nm}SD", pct(r.sd))
 table("units", ["Unit drawn", "Units", "Effective units", "Mean risk", "SD of risk", "Draws $>5\\%$"], rows, "lrrrrr")
+for nm in ("baseline", "repair"):
+    put("Dev" + nm.capitalize(), pct(J["dev_fix"][nm]["inc"]))
 if "llm" in J:
     lm, li = pd.DataFrame(J["llm"]["rows"]), J["llm"]["info"]
     lm = lm[(lm.alpha == .05) & (lm.method == "rcps_inc")].set_index("arm")

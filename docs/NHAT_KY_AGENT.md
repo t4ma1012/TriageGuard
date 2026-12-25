@@ -159,3 +159,6 @@
 | 12-25 15:29 | GPT:codex | -m gpt-6.2-sol -s read-only "ok" </dev/null 2>&1 / tail -n 4 /home/t4ma/projects/PPHM/.venv/bin/python - <<'E… |  |
 | 12-25 15:30 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import numpy as np, pandas as pd, pyarrow.parquet as pq fro… |  |
 | 12-25 15:30 | claude | cat > docs/RAID_KET_QUA.md <<'E' # RAID-paper: kết quả (2026-12-25) **Kết luận.** Ngưỡng tự đóng hiệu chỉnh ở… |  |
+| 12-25 16:26 | claude | ls data/interim/orgrisk/jack_*/wc -l; export OMP_NUM_THREADS=1; PY=/home/t4ma/projects/PPHM/.venv/bin/python … |  |
+| 12-25 16:26 | claude | grep -n "CI-CHECK" paper/raid/sections/*.tex / cut -c1-140 /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' … |  |
+| 12-25 16:26 | GPT:codex | -m gpt-6.2-sol -c model_reasoning_effort=high -s read-only "$R" </dev/null > docs/critiques/orgrisk-groups-so… |  |
