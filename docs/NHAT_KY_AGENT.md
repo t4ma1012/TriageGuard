@@ -141,3 +141,15 @@
 | 12-25 13:57 | claude | cat >> paper/raid/refs.bib <<'E' @article{bahadur1956nonexistence, title={The Nonexistence of Certain Statist… |  |
 | 12-25 13:57 | claude | pkill -f "src.orgrisk_llm score"; curl -s -m 10 http://127.0.0.1:11434/api/generate -d '{"model":"qwen3:8b","… |  |
 | 12-25 14:03 | claude | cat data/interim/orgrisk/run.log data/interim/orgrisk/auc.log; date; /home/t4ma/projects/PPHM/.venv/bin/pytho… |  |
+| 12-25 14:21 | claude | PY=/home/t4ma/projects/PPHM/.venv/bin/python; /home/t4ma/projects/PPHM/.venv/bin/python -c " import json;d=js… |  |
+| 12-25 14:21 | claude | export OMP_NUM_THREADS=1; PY=/home/t4ma/projects/PPHM/.venv/bin/python; $PY - <<'E' # provisional: jackknife … |  |
+| 12-25 14:22 | GPT:codex | -m gpt-6-sol -s read-only "ok" </dev/null 2>&1 / tail -3; codex debug models 2>/dev/null / grep -o '"slug":"[… |  |
+| 12-25 14:22 | GPT:codex | -m gpt-6.2-sol -c model_reasoning_effort=high -s workspace-write "$(cat /tmp/claude-1000/s/885342829466/scrat… |  |
+| 12-25 14:24 | GPT:codex | -m gpt-6.2-sol -c model_reasoning_effort=high -s workspace-write "$(cat $S/write2.txt)" </dev/null 2>$S/sol.e… |  |
+| 12-25 14:31 | GPT:codex | " / cut -c1-60; git status --short |  |
+| 12-25 14:37 | claude | cat > src/orgrisk_checks.py <<'E' """Post-hoc checks asked for by the review (not in the locked protocol) -> … |  |
+| 12-25 14:37 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' p='scripts/raid_tables.py'; s=open(p).read() s=s.replace(''… |  |
+| 12-25 15:00 | claude | cat > src/orgrisk_groups.py <<'E' """Post-hoc audit: the same exact-risk population as orgrisk_run.audit_job,… |  |
+| 12-25 15:02 | claude | cat /tmp/claude-1000/-home-t4ma-orca-workspaces-PPHM-raid-org-risk/*/tasks/bm2ho2spi.output; /home/t4ma/proje… |  |
+| 12-25 15:03 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' def ed(p,*rs): s=open(p).read() for a,b in rs: assert s.cou… |  |
+| 12-25 15:03 | claude | sed -i "s/A reviewer of our code pointed out that GUIDE incidents/GUIDE incidents/" paper/raid/sections/resul… |  |

@@ -10,6 +10,7 @@ Chế độ: **tự động**. Đọc `docs/RAID_BRIEF_2026-12-25.md` rồi file
 ## Đang chạy nền (cập nhật 14:22, sau khi WSL khởi động lại)
 `setsid nohup sh data/interim/orgrisk/resume.sh >> data/interim/orgrisk/run.log 2>&1 &`: jack 0..19 rồi chấm và đánh giá LLM. Chạy lại được bất cứ lúc nào, tự bỏ qua phần đã có; kiểm `pgrep -af orgrisk` trước để khỏi chạy trùng. main, novel, sens_*, audit đã xong.
 Đã xong thêm: mệnh đề (`paper/raid/sections/theory.tex`, Astra đã soát), rò rỉ (`leak.json`), AUC (`auc.json`), `scripts/recheck_orgrisk.py`, `scripts/raid_tables.py`, refs.bib, `docs/paper/outline.md`, giao thức LLM `configs/orgrisk_llm.json`. Mục 2, 3 bên dưới đã xong.
+**Phát hiện hậu kiểm (15:02):** 36% incident dùng chung alert; giữ nhóm về một phía thì cùng tổ chức vượt mức 5% -> 30% (tổ chức mới 38%). File `checks.json`, `group_audit.json`; bài đã viết lại theo đó. Bản nháp đủ section đã biên dịch được; review Codex Sol + Cursor đã xử lý (docs/critiques/orgrisk-*).
 Còn: đủ jack thì chạy orgrisk_report -> raid_tables -> recheck; viết các section còn lại; review chéo; RAID_KET_QUA.md.
 
 ## Việc tiếp theo
