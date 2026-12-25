@@ -163,7 +163,8 @@ def risks(miss, n, closed, total, k, cap, alpha):
     r, w, big = m[b] / n[b], np.minimum(n[b], cap), n[b] >= 5
     return dict(inc=m.sum() / n.sum(), org=r.mean(), cap=(w * r).sum() / w.sum(),
                 coverage=(closed[:, k].sum() if k >= 0 else 0) / total,
-                over5=float((r[big] > alpha).mean()), p95=float(np.quantile(r[big], .95)), worst=float(r[big].max()))
+                **(dict(over5=float((r[big] > alpha).mean()), p95=float(np.quantile(r[big], .95)), worst=float(r[big].max()))
+                   if big.any() else dict.fromkeys(("over5", "p95", "worst"), np.nan)))
 
 
 def counts(data, lev, n_lev, mask):

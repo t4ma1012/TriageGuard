@@ -69,6 +69,9 @@ for q, label in Q.items():
         rows.append([label if i == 0 else "", ml, pct(r.estimate), f"[{pct(r.lo_sim)}, {pct(r.hi_sim)}]", pct(r.max_jump)])
         put(f"{q[0]}{'zABCDE'[int(q[1])]}{ml}", pct(r.estimate))
         put(f"{q[0]}{'zABCDE'[int(q[1])]}{ml}CI", f"[{pct(r.lo_sim)}, {pct(r.hi_sim)}]")
+for m, ml in M.items():  # pointwise, indicative only
+    r = prim.loc[("exceed_diff", m)]
+    put(f"ExcDiff{ml}", pct(r.estimate, 0)), put(f"ExcDiff{ml}CI", f"[{pct(r.lo95, 0)}, {pct(r.hi95, 0)}]")
 table("primary", ["Quantity (percentage points)", "Model", "Estimate", "Simultaneous 95\\% interval", "Largest jump"], rows, "llrrr")
 
 # Table: audit
