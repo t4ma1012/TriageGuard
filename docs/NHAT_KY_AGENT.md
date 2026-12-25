@@ -139,3 +139,5 @@
 | 12-25 13:56 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import pandas as pd from src import orgrisk as o pd.set_opt… |  |
 | 12-25 13:57 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' p='src/orgrisk.py'; s=open(p).read() s=s.replace(" return m… |  |
 | 12-25 13:57 | claude | cat >> paper/raid/refs.bib <<'E' @article{bahadur1956nonexistence, title={The Nonexistence of Certain Statist… |  |
+| 12-25 13:57 | claude | pkill -f "src.orgrisk_llm score"; curl -s -m 10 http://127.0.0.1:11434/api/generate -d '{"model":"qwen3:8b","… |  |
+| 12-25 14:03 | claude | cat data/interim/orgrisk/run.log data/interim/orgrisk/auc.log; date; /home/t4ma/projects/PPHM/.venv/bin/pytho… |  |

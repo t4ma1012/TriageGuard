@@ -7,8 +7,10 @@ Chế độ: **tự động**. Đọc `docs/RAID_BRIEF_2026-12-25.md` rồi file
 - Việc của các phiên trước: commit 290afb8. Giao thức khóa: commit 6a0a1e9 (Codex Astra đã phản biện, nhận 11/11 ý).
 - Bước 4 (nguồn thứ hai): `src/orgrisk_second.py` -> `results/orgrisk/second.json`. **Thăm dò, không nằm trong giao thức khóa.** RCPS mức alert, α=5%, tần suất vượt: rule mới 25–31%, cùng rule 5–11% (SecAlertBench). AIT-ADS: 2–3% so với dưới 1%, vẫn giữ; bảo đảm theo kịch bản không thể đóng gì vì chỉ có 3 cụm hiệu chỉnh.
 
-## Đang chạy nền (nohup, PID 223452, bắt đầu khoảng 13:26)
-Chuỗi `python -m src.orgrisk_run`: main -> novel -> sens -> audit -> jack 0..19. Log `data/interim/orgrisk/run.log`, mỗi chặng xong in 1 dòng; file ra `data/interim/orgrisk/{main,novel,sens_*,audit,jack_0..19}.parquet`. Chặng nào thiếu thì chạy lại đúng chặng đó (mã từ chối ghi đè). Nếu lỗi: sửa lỗi, ghi PROGRESS, không đổi giao thức. **Chưa ai xem kết quả nào của phần xác nhận.**
+## Đang chạy nền (cập nhật 14:22, sau khi WSL khởi động lại)
+`setsid nohup sh data/interim/orgrisk/resume.sh >> data/interim/orgrisk/run.log 2>&1 &`: jack 0..19 rồi chấm và đánh giá LLM. Chạy lại được bất cứ lúc nào, tự bỏ qua phần đã có; kiểm `pgrep -af orgrisk` trước để khỏi chạy trùng. main, novel, sens_*, audit đã xong.
+Đã xong thêm: mệnh đề (`paper/raid/sections/theory.tex`, Astra đã soát), rò rỉ (`leak.json`), AUC (`auc.json`), `scripts/recheck_orgrisk.py`, `scripts/raid_tables.py`, refs.bib, `docs/paper/outline.md`, giao thức LLM `configs/orgrisk_llm.json`. Mục 2, 3 bên dưới đã xong.
+Còn: đủ jack thì chạy orgrisk_report -> raid_tables -> recheck; viết các section còn lại; review chéo; RAID_KET_QUA.md.
 
 ## Việc tiếp theo
 1. Đủ file: `OMP_NUM_THREADS=1 /home/t4ma/projects/PPHM/.venv/bin/python -m src.orgrisk_report` -> `results/orgrisk/results.json` (script này chưa chạy thử lần nào). Đọc P1, P3, P4, P5; `max_jump` cho biết một nhóm tổ chức có chi phối không.

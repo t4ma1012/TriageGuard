@@ -50,7 +50,7 @@ def score(limit):
     for i, k in enumerate(top[:limit]):
         if k not in done:
             done[k] = ask(prompt(by[k]))
-            if i % 20 == 0:
+            if i % 5 == 0:
                 OUT.write_text(json.dumps(done))
                 print(i, flush=True)
     OUT.write_text(json.dumps(done))
