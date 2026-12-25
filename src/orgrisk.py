@@ -18,7 +18,7 @@ WORK, OUT = Path("data/interim/orgrisk"), Path("results/orgrisk")
 TP = "TruePositive"
 MODELS = ("svm", "lr", "xgb")
 ALPHAS = (.01, .02, .05, .10)
-DELTA, MIN_DF, DEV_SHARE, EPS = .10, 20, .30, 1e-9
+DELTA, MIN_DF, DEV_SHARE, EPS, THREADS = .10, 20, .30, 1e-9, 1
 WINDOW_S, DAY = 3600, 86400
 START = 1716681600  # 2024-05-26 UTC: 1% quantile of first alerts; earlier stragglers do not start an onboarding
 
@@ -67,7 +67,7 @@ def train(name, x, y, w):
         return LinearSVC(C=.1).fit(x, y, sample_weight=w).decision_function
     if name == "lr":
         return LogisticRegression(C=1., solver="liblinear").fit(x, y, sample_weight=w).decision_function
-    m = xgb.XGBClassifier(n_estimators=300, max_depth=8, learning_rate=.1, tree_method="hist", n_jobs=1, random_state=0)
+    m = xgb.XGBClassifier(n_estimators=300, max_depth=8, learning_rate=.1, tree_method="hist", n_jobs=THREADS, random_state=0)
     m.fit(x, y, sample_weight=w)
     return lambda z: m.predict(z, output_margin=True).astype(float)
 

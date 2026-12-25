@@ -165,3 +165,34 @@
 | 12-25 16:39 | claude | cat > scripts/orgrisk_dev_fix.py <<'E' """Recompute the development-part numbers behind the repair (they chos… |  |
 | 12-25 17:36 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' def ed(p,*rs): s=open(p).read() for a,b in rs: assert s.cou… |  |
 | 12-25 17:37 | Cursor | git add -A && git commit -qm "RAID paper: local LLM side study, final tables, result report and explanation C… |  |
+| 12-25 17:37 | claude | sed -i 's/\\ExcDiffXGB{} points, with pointwise/\\ExcDiffXGB{} points before rounding of the shares, with poi… |  |
+| 12-25 20:38 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat scripts/raid_tables.py paper/raid/tables/{units,second}… |  |
+| 12-25 20:39 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; cat > /tmp/cl… |  |
+| 12-25 20:42 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; mv data/external/hackerone /tmp/claude-1000/s/043272498157/… |  |
+| 12-25 20:42 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat src/orgrisk_data.py; ls -la data/interim/orgrisk / head… |  |
+| 12-25 20:42 | claude | S=/tmp/claude-1000/s/043272498157/scratchpad; mkdir -p $S/web; cd $S/web; for u in https://www.hackerone.com/… |  |
+| 12-25 20:42 | claude | WebSearch: HackerOne docs public disclosure of reports full or limited disclosure redact program and hacker a… |  |
+| 12-25 20:43 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad cat > src/link… |  |
+| 12-25 20:44 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad cat > src/link… |  |
+| 12-25 20:45 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
+| 12-25 20:45 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
+| 12-25 20:46 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
+| 12-25 20:47 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad cat > configs/… |  |
+| 12-25 20:47 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad cat > src/link… |  |
+| 12-25 20:49 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat > /tmp/claude-1000/s/043272498157/scratchpad/mk.py <<'E… |  |
+| 12-25 20:49 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; pkill -f src.linked_power; /home/t4ma/projects/PPHM/.venv/b… |  |
+| 12-25 20:50 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; sed -i 's/hot \* m\[:, None\]\]/hot[:len(m)] * m[:, None]]/… |  |
+| 12-25 20:50 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
+| 12-25 20:51 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
+| 12-25 20:51 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
+| 12-25 20:51 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
+| 12-25 20:53 | GPT:codex | -m gpt-6.3-astra -c model_reasoning_effort=high -s read-only "$(cat $S/ask.txt)" -o docs/critiques/linked-pro… |  |
+| 12-25 20:54 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
+| 12-25 20:55 | GPT:codex | -m gpt-6.3-astra -c model_reasoning_effort=high -s read-only -o docs/critiques/linked-protocol-astra.md - < $… |  |
+| 12-25 20:57 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
+| 12-25 20:58 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
+| 12-25 20:59 | claude | S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma/projects/PPHM/.venv/bin/python; cd $S/dry1 && tim… |  |
+| 12-25 21:01 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
+| 12-25 21:01 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
+| 12-25 21:01 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
+| 12-25 21:01 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |

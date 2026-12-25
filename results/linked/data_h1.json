@@ -1,0 +1,24 @@
+{
+ "items": 9255,
+ "organisations": 328,
+ "positives": 8055,
+ "columns": 51687,
+ "distinct_rows": 9224,
+ "positives_by_organisation": {
+  "units": 324,
+  "ge5": 177,
+  "largest": 738,
+  "top10_share": 0.46679081315952825,
+  "effective": 33.83633063979912
+ },
+ "positives_by_group": {
+  "units": 4719,
+  "ge5": 214,
+  "largest": 45,
+  "top10_share": 0.042458100558659215,
+  "effective": 1501.3310734201818
+ },
+ "positives_in_shared_groups": 0.5641216635630043,
+ "items_in_shared_groups": 0.5333333333333333,
+ "lost": {}
+}

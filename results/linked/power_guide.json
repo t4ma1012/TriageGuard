@@ -1,0 +1,134 @@
+[
+ {
+  "rho_org": 0.02,
+  "rho_group": 0.05,
+  "same_split": 0.1744,
+  "same_group": 0.2642,
+  "new_org": 0.4247,
+  "link": 0.0897,
+  "org": 0.1606,
+  "sd_link": 0.0225,
+  "sd_org": 0.0449
+ },
+ {
+  "rho_org": 0.02,
+  "rho_group": 0.15,
+  "same_split": 0.1764,
+  "same_group": 0.3089,
+  "new_org": 0.425,
+  "link": 0.1325,
+  "org": 0.1161,
+  "sd_link": 0.0307,
+  "sd_org": 0.0469
+ },
+ {
+  "rho_org": 0.02,
+  "rho_group": 0.3,
+  "same_split": 0.1744,
+  "same_group": 0.3614,
+  "new_org": 0.4353,
+  "link": 0.1869,
+  "org": 0.0739,
+  "sd_link": 0.0518,
+  "sd_org": 0.0521
+ },
+ {
+  "rho_org": 0.02,
+  "rho_group": 0.5,
+  "same_split": 0.1778,
+  "same_group": 0.3894,
+  "new_org": 0.4425,
+  "link": 0.2117,
+  "org": 0.0531,
+  "sd_link": 0.0525,
+  "sd_org": 0.0383
+ },
+ {
+  "rho_org": 0.05,
+  "rho_group": 0.05,
+  "same_split": 0.1753,
+  "same_group": 0.2758,
+  "new_org": 0.4519,
+  "link": 0.1006,
+  "org": 0.1761,
+  "sd_link": 0.0315,
+  "sd_org": 0.049
+ },
+ {
+  "rho_org": 0.05,
+  "rho_group": 0.15,
+  "same_split": 0.1772,
+  "same_group": 0.3131,
+  "new_org": 0.4522,
+  "link": 0.1358,
+  "org": 0.1392,
+  "sd_link": 0.0375,
+  "sd_org": 0.051
+ },
+ {
+  "rho_org": 0.05,
+  "rho_group": 0.3,
+  "same_split": 0.1733,
+  "same_group": 0.3586,
+  "new_org": 0.4544,
+  "link": 0.1853,
+  "org": 0.0958,
+  "sd_link": 0.0468,
+  "sd_org": 0.0561
+ },
+ {
+  "rho_org": 0.05,
+  "rho_group": 0.5,
+  "same_split": 0.1706,
+  "same_group": 0.3956,
+  "new_org": 0.4583,
+  "link": 0.225,
+  "org": 0.0628,
+  "sd_link": 0.0382,
+  "sd_org": 0.0296
+ },
+ {
+  "rho_org": 0.1,
+  "rho_group": 0.05,
+  "same_split": 0.1783,
+  "same_group": 0.2919,
+  "new_org": 0.4686,
+  "link": 0.1136,
+  "org": 0.1767,
+  "sd_link": 0.0326,
+  "sd_org": 0.0509
+ },
+ {
+  "rho_org": 0.1,
+  "rho_group": 0.15,
+  "same_split": 0.1767,
+  "same_group": 0.3236,
+  "new_org": 0.4669,
+  "link": 0.1469,
+  "org": 0.1433,
+  "sd_link": 0.0461,
+  "sd_org": 0.0529
+ },
+ {
+  "rho_org": 0.1,
+  "rho_group": 0.3,
+  "same_split": 0.1767,
+  "same_group": 0.3614,
+  "new_org": 0.465,
+  "link": 0.1847,
+  "org": 0.1036,
+  "sd_link": 0.0418,
+  "sd_org": 0.0449
+ },
+ {
+  "rho_org": 0.1,
+  "rho_group": 0.5,
+  "same_split": 0.1739,
+  "same_group": 0.3908,
+  "new_org": 0.4683,
+  "link": 0.2169,
+  "org": 0.0775,
+  "sd_link": 0.0359,
+  "sd_org": 0.0314
+ }
+]
