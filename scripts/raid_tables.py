@@ -162,6 +162,8 @@ for u, nm, label in (("TP", "TP", "Single TPs"), ("alert group", "Group", "Alert
 table("units", ["Unit drawn", "Units", "Effective units", "Mean risk", "SD of risk", "Draws $>5\\%$"], rows, "lrrrrr")
 for nm in ("baseline", "repair"):
     put("Dev" + nm.capitalize(), pct(J["dev_fix"][nm]["inc"]))
+sc = J["scramble"]
+put("ScrTrue", pct(sc["true"], 0)), put("ScrMean", pct(sc["scrambled_mean"], 0)), put("ScrRange", f"{pct(sc['scrambled_min'], 0)}--{pct(sc['scrambled_max'], 0)}"), put("ScrN", sc["scrambles"])
 if "llm" in J:
     lm, li = pd.DataFrame(J["llm"]["rows"]), J["llm"]["info"]
     lm = lm[(lm.alpha == .05) & (lm.method == "rcps_inc")].set_index("arm")

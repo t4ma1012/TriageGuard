@@ -1,0 +1,24 @@
+\paragraph{Locked contrasts.}
+Table~\ref{tab:linked} gives the four verdicts. On CredData, keeping linked findings together raised the over-budget frequency from \CredSplitExc{}\% to \CredGroupExc{}\%, close to the GUIDE effect, and new owners added \CredOrg{} points, which is inconclusive. On HackerOne the order is reversed. Keeping linked reports together added \HoneLink{} points, and the interval excludes half of the GUIDE effect, so the grouping finding does not replicate there. New programmes added \HoneOrg{} points, and this contrast replicates. Its jackknife standard error (\HoneOrgSE{} points) was smaller than the average error in the two GUIDE-like simulated settings (\HoneOrgSimSE{}). With those errors the lower limit would be \HoneOrgSimLower{} points, so this verdict is less secure than its interval suggests.
+
+\begin{table}[!htbp]
+\caption{Prospective test at a 5\% budget: differences in the share of splits over budget, in percentage points, averaged over three models. Intervals are simultaneous over the four contrasts. Model columns are point estimates.}
+\label{tab:linked}
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/linked}}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Arms of the prospective test, per-TP RCPS at a 5\% budget, averaged over models. Splits $>5\%$ uses all 20 splits per fit, the other columns one split per fit. Shared org.\ and Shared link give the share of test positives whose organisation or link group also has positives in calibration. All entries are percentages.}
+\label{tab:linkedarms}
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tables/linked_arms}}
+\end{table}
+
+\paragraph{Blocks, not links.}
+On CredData the permuted links reproduced almost the whole effect: \CredScrMean{}\% of splits over budget on average, against \CredScrTrue{}\% with the real links. On HackerOne the figures were \HoneScrMean{}\% and \HoneScrTrue{}\%. The real links exceeded all 199 permutations in both sources (Holm-adjusted $p=\CredScrP{}$ each), so linked items do resemble each other beyond their organisation, but the increment is one to three points. The size of the blocks decides. The effective number of link groups is \CredEffGroups{} on CredData and \HoneEffGroups{} on HackerOne. The exact-risk audit agrees. Drawing single items, link groups or organisations gave \CredAudItem{}\%, \CredAudGroup{}\% and \CredAudOrg{}\% exceedance on CredData, and \HoneAudItem{}\%, \HoneAudGroup{}\% and \HoneAudOrg{}\% on HackerOne.
+
+\paragraph{From item-level splits to new organisations.}
+The sum of the two contrasts was not locked separately. It was \CredTotal{} points on CredData and \HoneTotal{} on HackerOne, with pointwise 95\% intervals \CredTotalCI{} and \HoneTotalCI{}. The ordering of the three arms was the same in all eight sensitivity settings, which vary the negative class, the links, the organisation unit and the features and drop the largest organisation. The mean behaves differently across sources. New owners raised the mean missed share on CredData to \CredNewInc{}\%, above budget, while it stayed at \HoneNewInc{}\% on HackerOne. Neither source supports a claim about useful automation. On HackerOne a rule at this budget closes only \HoneNewCov{}\% of reports.

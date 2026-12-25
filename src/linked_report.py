@@ -10,7 +10,7 @@ from src.linked_data import OUT, WORK
 
 P = json.load(open("configs/linked_protocol.json"))
 G = P["jackknife_groups"]
-CONTRASTS = {"link": ("same_group", "same_split"), "org": ("new_org", "same_group")}
+CONTRASTS = {"link": ("same_group", "same_split"), "org": ("new_org", "same_group"), "total": ("new_org", "same_split")}  # total: not locked, added after the results
 SOURCES = ("cred", "h1")
 
 
@@ -47,9 +47,9 @@ def contrasts(source, full):
             v = base[a, m] - base[b, m]
             x = np.array([j[a, m] - j[b, m] for j in jack])
             se = float(np.sqrt((G - 1) / G * ((x - x.mean()) ** 2).sum()))
-            q = stats.t.ppf(1 - (.05 / P["family"] if m == "mean" else .05) / 2, G - 1)  # single models: pointwise 95%
+            q = stats.t.ppf(1 - (.05 / P["family"] if m == "mean" and c != "total" else .05) / 2, G - 1)  # single models: and total: pointwise 95%
             rows.append(dict(source=source, contrast=c, model=m, estimate=v, se=se, lo=v - q * se, hi=v + q * se, max_jump=float(np.abs(x - v).max()),
-                             **(dict(verdict=verdict(v - q * se, v + q * se, P["margin"][c])) if m == "mean" else {})))
+                             **(dict(verdict=verdict(v - q * se, v + q * se, P["margin"][c])) if m == "mean" and c != "total" else {})))
     return rows
 
 

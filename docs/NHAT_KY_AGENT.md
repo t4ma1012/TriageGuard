@@ -196,3 +196,10 @@
 | 12-25 21:01 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
 | 12-25 21:01 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
 | 12-25 21:01 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
+| 12-25 21:17 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; PY=/home/t4ma… |  |
+| 12-25 21:17 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; export OMP_NU… |  |
+| 12-25 21:34 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import pa… |  |
+| 12-25 23:49 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; grep -v -E "^(jack/sens/main/audit)_" /tmp/claude-1000/-hom… |  |
+| 12-25 23:49 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; OMP_NUM_THREADS=1 /home/t4ma/projects/PPHM/.venv/bin/python… |  |
+| 12-25 23:50 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python python3 - <<'E… |  |
+| 12-25 23:51 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat results/orgrisk/scramble.json; python3 -c " import json… |  |
