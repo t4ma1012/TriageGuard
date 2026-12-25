@@ -1,0 +1,138 @@
+{
+ "splits": 5,
+ "base_tp_rate": 0.20599844802875897,
+ "models": [
+  {
+   "fields": "EvidenceRole",
+   "model": "lr",
+   "auc_mean": 0.68638,
+   "auc_std": 0.05997,
+   "inc_mean": 0.04728,
+   "inc_std": 0.03422,
+   "coverage_mean": 0.15444,
+   "coverage_std": 0.07912
+  },
+  {
+   "fields": "EvidenceRole",
+   "model": "xgb",
+   "auc_mean": 0.66553,
+   "auc_std": 0.0332,
+   "inc_mean": 0.04054,
+   "inc_std": 0.0368,
+   "coverage_mean": 0.18945,
+   "coverage_std": 0.09363
+  },
+  {
+   "fields": "LastVerdict",
+   "model": "lr",
+   "auc_mean": 0.67336,
+   "auc_std": 0.05103,
+   "inc_mean": 0.0442,
+   "inc_std": 0.03148,
+   "coverage_mean": 0.11958,
+   "coverage_std": 0.07368
+  },
+  {
+   "fields": "LastVerdict",
+   "model": "xgb",
+   "auc_mean": 0.65884,
+   "auc_std": 0.03264,
+   "inc_mean": 0.03902,
+   "inc_std": 0.03614,
+   "coverage_mean": 0.18673,
+   "coverage_std": 0.09211
+  },
+  {
+   "fields": "SuspicionLevel",
+   "model": "lr",
+   "auc_mean": 0.67401,
+   "auc_std": 0.05136,
+   "inc_mean": 0.04469,
+   "inc_std": 0.03226,
+   "coverage_mean": 0.12293,
+   "coverage_std": 0.07811
+  },
+  {
+   "fields": "SuspicionLevel",
+   "model": "xgb",
+   "auc_mean": 0.6592,
+   "auc_std": 0.03388,
+   "inc_mean": 0.03766,
+   "inc_std": 0.03551,
+   "coverage_mean": 0.18721,
+   "coverage_std": 0.09283
+  },
+  {
+   "fields": "all three",
+   "model": "lr",
+   "auc_mean": 0.68719,
+   "auc_std": 0.05897,
+   "inc_mean": 0.04601,
+   "inc_std": 0.03265,
+   "coverage_mean": 0.14281,
+   "coverage_std": 0.07497
+  },
+  {
+   "fields": "all three",
+   "model": "xgb",
+   "auc_mean": 0.66733,
+   "auc_std": 0.03604,
+   "inc_mean": 0.04042,
+   "inc_std": 0.03837,
+   "coverage_mean": 0.19081,
+   "coverage_std": 0.0942
+  },
+  {
+   "fields": "excluded",
+   "model": "lr",
+   "auc_mean": 0.67301,
+   "auc_std": 0.05081,
+   "inc_mean": 0.04437,
+   "inc_std": 0.03169,
+   "coverage_mean": 0.12275,
+   "coverage_std": 0.07776
+  },
+  {
+   "fields": "excluded",
+   "model": "xgb",
+   "auc_mean": 0.65896,
+   "auc_std": 0.03088,
+   "inc_mean": 0.04001,
+   "inc_std": 0.03413,
+   "coverage_mean": 0.18461,
+   "coverage_std": 0.09084
+  }
+ ],
+ "values": [
+  {
+   "value": "EvidenceRole=Impacted",
+   "share": 0.9681845895590343,
+   "tp_rate": 0.20791078161163953
+  },
+  {
+   "value": "EvidenceRole=Related",
+   "share": 0.8517709100410956,
+   "tp_rate": 0.22676766972511178
+  },
+  {
+   "value": "SuspicionLevel=Suspicious",
+   "share": 0.18072447759539476,
+   "tp_rate": 0.19281344644588178
+  },
+  {
+   "value": "LastVerdict=Malicious",
+   "share": 0.09262041634004006,
+   "tp_rate": 0.30275601910725924
+  },
+  {
+   "value": "LastVerdict=NoThreatsFound",
+   "share": 0.10067819559588569,
+   "tp_rate": 0.284689042254075
+  },
+  {
+   "value": "LastVerdict=Suspicious",
+   "share": 0.2053907245963687,
+   "tp_rate": 0.2109516558078569
+  }
+ ]
+}

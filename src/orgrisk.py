@@ -230,3 +230,10 @@ def risks_by_org(miss, n, closed, total, k, cap, alpha):
     """`risks` with one level per organisation."""
     pick = lambda a: np.where(k >= 0, a[np.arange(len(k)), np.maximum(k, 0)], 0)[:, None]  # noqa: E731
     return risks(pick(miss), n, pick(closed), total, 0, cap, alpha)
+
+
+def closing_bound(j, mean_n, biggest, alpha, delta):
+    """Proposition 1 (paper/raid): a rule that keeps P(TP-weighted risk > alpha) <= delta for every distribution over
+    organisations with at most `biggest` TPs closes anything with probability at most this, when calibrated on `j`
+    i.i.d. organisations averaging `mean_n` TPs."""
+    return min(1., delta * (1 + alpha * mean_n / ((1 - alpha) * biggest)) ** j)

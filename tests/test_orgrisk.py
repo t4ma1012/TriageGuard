@@ -70,3 +70,20 @@ def test_shadow_uses_only_labels_older_than_the_delay():
     k, after, able = o.shadow(D, lev, 4, np.ones(60, bool), 0, .05, 3, "replace")
     assert able[0] and k[0] == 2 and after.sum() == 30  # the late, easily missed TPs did not inform the level
     assert not o.shadow(D, lev, 4, np.ones(60, bool), 0, .05, 1, "replace")[2][0]
+
+
+def test_closing_bound_is_what_contamination_forces():
+    """A rule that closes more often than the bound must exceed its budget under the proof's contaminated population."""
+    j, big, alpha, delta = 50, 100, .05, .1
+    n = np.r_[np.full(99, 2), big]  # population P: mean 2.98 TPs, nothing missed at the only level
+    bound = o.closing_bound(j, n.mean(), big, alpha, delta)
+    eps = 1.0001 * alpha * n.mean() / (alpha * n.mean() + (1 - alpha) * big)
+    risk = eps * big / ((1 - eps) * n.mean() + eps * big)
+    assert risk > alpha and bound < .2
+    rng, hits = np.random.default_rng(0), 0
+    for _ in range(4000):
+        bad = rng.random(j) < eps
+        size = np.where(bad, big, rng.choice(n, j))
+        hits += o.calibrate((bad * size)[:, None], size, alpha, 5, delta)["rcps_inc"] == 0
+    assert hits / 4000 > delta  # closes far more often than the bound allows, so it exceeds alpha more often than delta
+    assert o.closing_bound(5000, 3, 5, alpha, delta) == 1
