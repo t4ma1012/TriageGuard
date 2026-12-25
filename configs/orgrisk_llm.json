@@ -1,0 +1,10 @@
+{
+ "status": "Exploratory side study, locked before any LLM score was joined to a label. Written after the main-stage results of configs/orgrisk_protocol.json had been read; not part of that protocol.",
+ "question": "Is the calibration-to-new-organisation gap specific to models trained on GUIDE, or does it also appear for a zero-shot score that never saw any GUIDE label?",
+ "model": "qwen3:8b (Ollama, local CPU, temperature 0, thinking off, one output token)",
+ "score": "P(yes) / (P(yes) + P(no)) from the top-20 log-probabilities of the first answer token, case and leading space ignored; an incident is closed when the score is at or below the threshold",
+ "input": "categories, MITRE techniques and entity types of the evidence within 1 h, with counts. Detector and title are anonymised integers in GUIDE and are not shown.",
+ "scored": "the 600 most frequent descriptions among DEV organisations (no label used). Every incident of a confirm organisation whose description is not among them, or for which neither yes nor no is returned, is always reviewed, so the policy is defined on all confirm incidents.",
+ "evaluation": "arms same_org and new_org, 200 splits, seeds 0..199, methods and alphas of the main protocol; no fitting, grid = distinct scores",
+ "prompt": "You are a security operations analyst. An incident was raised in a customer's environment.\nAlert categories: {c}\nMITRE ATT&CK techniques: {m}\nEntities in the evidence: {e}\nIs this incident a true positive, that is, real malicious activity rather than a false alarm or benign expected activity? Answer with one word, yes or no."
+}
