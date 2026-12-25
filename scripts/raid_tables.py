@@ -150,6 +150,13 @@ for a, u, nm in (("same_org", "incident", "Same"), ("same_org", "alert group", "
     r = ck.loc[(a, u)]
     put(f"Ck{nm}Exc", pct(r.exceed, 0)), put(f"Ck{nm}Cov", pct(r.coverage)), put(f"Ck{nm}Inc", pct(r.inc)), put(f"Ck{nm}Shared", pct(r.shared)), put(f"Ck{nm}Nothing", pct(r.closes_nothing, 0))
     put(f"Ck{nm}TP", f"{r.tp_q50:,.0f}"), put(f"Ck{nm}TPRange", f"{r.tp_q10:,.0f}--{r.tp_q90:,.0f}")
+ga = pd.DataFrame(J["group_audit"]["rows"]).groupby("unit").mean(numeric_only=True)
+rows = []
+for u, nm, label in (("TP", "TP", "Single TPs"), ("alert group", "Group", "Alert-sharing groups"), ("organisation", "Org", "Organisations")):
+    r = ga.loc[u]
+    rows.append([label, f"{r.units:,.0f}", f"{r.effective:,.0f}", pct(r["mean"]), pct(r.sd), pct(r.exceed, 0)])
+    put(f"GA{nm}Exc", pct(r.exceed, 0)), put(f"GA{nm}SD", pct(r.sd))
+table("units", ["Unit drawn", "Units", "Effective units", "Mean risk", "SD of risk", "Draws $>5\\%$"], rows, "lrrrrr")
 if "llm" in J:
     lm, li = pd.DataFrame(J["llm"]["rows"]), J["llm"]["info"]
     lm = lm[(lm.alpha == .05) & (lm.method == "rcps_inc")].set_index("arm")

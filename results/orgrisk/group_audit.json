@@ -1,0 +1,87 @@
+{
+ "fits": 20,
+ "draws": 300,
+ "rows": [
+  {
+   "unit": "TP",
+   "model": "lr",
+   "mean": 0.04512,
+   "exceed": 0.01383,
+   "sd": 0.00104,
+   "units": 92396.9,
+   "effective": 92396.9
+  },
+  {
+   "unit": "TP",
+   "model": "svm",
+   "mean": 0.04535,
+   "exceed": 0.02817,
+   "sd": 0.00168,
+   "units": 92396.9,
+   "effective": 92396.9
+  },
+  {
+   "unit": "TP",
+   "model": "xgb",
+   "mean": 0.04208,
+   "exceed": 0.01267,
+   "sd": 0.00144,
+   "units": 92396.9,
+   "effective": 92396.9
+  },
+  {
+   "unit": "alert group",
+   "model": "lr",
+   "mean": 0.04534,
+   "exceed": 0.32067,
+   "sd": 0.01018,
+   "units": 56808.85,
+   "effective": 1069.25585
+  },
+  {
+   "unit": "alert group",
+   "model": "svm",
+   "mean": 0.04521,
+   "exceed": 0.34933,
+   "sd": 0.01018,
+   "units": 56808.85,
+   "effective": 1069.25585
+  },
+  {
+   "unit": "alert group",
+   "model": "xgb",
+   "mean": 0.04131,
+   "exceed": 0.18133,
+   "sd": 0.0084,
+   "units": 56808.85,
+   "effective": 1069.25585
+  },
+  {
+   "unit": "organisation",
+   "model": "lr",
+   "mean": 0.04759,
+   "exceed": 0.40083,
+   "sd": 0.02287,
+   "units": 1018.65,
+   "effective": 28.03666
+  },
+  {
+   "unit": "organisation",
+   "model": "svm",
+   "mean": 0.04814,
+   "exceed": 0.41083,
+   "sd": 0.02191,
+   "units": 1018.65,
+   "effective": 28.03666
+  },
+  {
+   "unit": "organisation",
+   "model": "xgb",
+   "mean": 0.04774,
+   "exceed": 0.35567,
+   "sd": 0.02798,
+   "units": 1018.65,
+   "effective": 28.03666
+  }
+ ]
+}

@@ -20,6 +20,9 @@ At the 5\% budget, per-TP RCPS missed a mean of \IncNewOrg{}\% of TPs on new org
 \label{fig:arms}
 \end{figure}
 
+\paragraph{Incidents that share alerts.}
+A reviewer of our code pointed out that GUIDE incidents of one organisation can contain the same alert. This check was added after the main results were known. In the confirm data, \SharedAll{}\% of incidents belong to a group connected by shared alerts. Under the incident split, \CkSameShared{}\% of same-organisation test incidents have a relative in the calibration set. We repeated the first 100 splits with each group kept on one side. Exceedance in the same-organisation arm rose from \CkSameExc{}\% to \CkSameGroupExc{}\%, compared with \CkNewExc{}\% on new organisations. The mean stayed below budget at \CkSameGroupInc{}\%. In 40 random splits with refitting, exceedance rose from \CkRandomExc{}\% to \CkRandomGroupExc{}\% and closure fell from \CkRandomCov{}\% to \CkRandomGroupCov{}\%. The low same-organisation figure in Table~\ref{tab:arms} therefore depends on relatives being present on both sides. It should not be read as the effect of knowing the organisation alone. The median calibration set held \CkSameTP{} TPs in the same-organisation arm and \CkNewTP{} in the new-organisation arm (10th to 90th percentiles \CkSameTPRange{} and \CkNewTPRange{}). No split of either arm closed nothing.
+
 Random incident splits closed \CovRandom{}\% of all incidents, compared with \CovNewOrg{}\% on new organisations. The paired same-organisation arm, which also fit on separate organisations, closed \CovSameOrg{}\%. In the exploratory ranking check, ROC AUC, computed on the threshold levels, was \AUCRandom{} under random splitting and \AUCNew{} on new organisations, across model-specific means.
 
 Ordering all stages by time in a common organisation pool gave \ExcTemporal{}\% exceedance, \CovTemporal{}\% closure and ROC AUC of \AUCTemporal{}. In the fixed-fit time comparison, adding a calibration-to-test time gap gave \ExcSameOrgLater{}\% exceedance and \CovSameOrgLater{}\% closure with the same organisations, compared with \ExcNewOrgLater{}\% exceedance and \CovNewOrgLater{}\% closure with new ones.
@@ -68,9 +71,19 @@ At GUIDE scale, Proposition~\ref{prop:closing} uses \ConfJ{} TP-bearing calibrat
 \label{fig:bound}
 \end{figure}
 
-\subsection{Organisation-dependent scores and TP concentration}
+\subsection{Linked incidents, dependent scores and TP concentration}
 
-In the exact-risk audit (Table~\ref{tab:causes}), per-TP RCPS exceeded budget in \causeReal{}\% of draws with real scores. Permuting scores across organisations at fixed sizes reduced this share to \causeScoresPermuted{}\%. Permuting within TP-count strata, which preserves the score distribution within each size band, reduced it to \causeScoresPermutedInSizeStrata{}\%. This supports a role for organisation-dependent scores beyond differences between size bands.
+\begin{table}[!htbp]
+\caption{Post-hoc audit of per-TP RCPS at a 5\% budget by the unit drawn for calibration. The target is always the exact TP-weighted population risk. Each draw takes half as many units as the population holds, with replacement. Effective units is the squared total divided by the sum of squared unit sizes. SD is over draws within a fit, in percentage points.}
+\label{tab:units}
+\centering
+\setlength{\tabcolsep}{5pt}
+\input{tables/units}
+\end{table}
+
+The effect builds up over two levels of dependence (Table~\ref{tab:units}). With single TPs as units, \GATPExc{}\% of draws exceeded budget. With alert-sharing groups as units, \GAGroupExc{}\% did, and with organisations \GAOrgExc{}\%. The frequency saturates because the selected thresholds sit just below the budget, so small errors already cross it. The standard deviation of the realised risk keeps growing, from \GATPSD{} to \GAGroupSD{} and \GAOrgSD{} percentage points. Organisation sampling thus roughly doubles the size of the error that linked incidents already cause.
+
+In the locked exact-risk audit (Table~\ref{tab:causes}), per-TP RCPS exceeded budget in \causeReal{}\% of draws with real scores. Permuting scores across organisations at fixed sizes reduced this share to \causeScoresPermuted{}\%. Permuting within TP-count strata, which preserves the score distribution within each size band, reduced it to \causeScoresPermutedInSizeStrata{}\%. This supports a role for dependent scores beyond differences between size bands. Permuting single TPs also breaks up alert-sharing groups, so these controls do not separate the two levels.
 
 \begin{table}[!htbp]
 \caption{Exact-risk controls with organisation sampling at a 5\% budget. Eff. orgs is the inverse sum of squared population TP shares. Mean risk is for per-TP RCPS. The last two columns give the percentages of draws with TP-weighted risk above budget for per-TP RCPS and CRC. Counts and risks are averaged over fits and models.}
@@ -80,7 +93,7 @@ In the exact-risk audit (Table~\ref{tab:causes}), per-TP RCPS exceeded budget in
 \resizebox{\linewidth}{!}{\input{tables/causes}}
 \end{table}
 
-The ten largest TP-bearing organisations supplied \ConfTopTen{}\% of confirm TPs. Capping each audit organisation at 20 TPs gave \causeSizeCap{}\% exceedance. Random thinning to the same total while retaining every organisation gave \causeSizeCapControl{}\%. The contrast supports a role for TP concentration alongside organisation-dependent scores.
+The ten largest TP-bearing organisations supplied \ConfTopTen{}\% of confirm TPs. Capping each audit organisation at 20 TPs gave \causeSizeCap{}\% exceedance. Random thinning to the same total while retaining every organisation gave \causeSizeCapControl{}\%. The contrast supports a role for TP concentration alongside dependent scores.
 
 Deduplicating identical TP feature rows within organisations gave \causeDedup{}\% exceedance, close to \causeDedupControl{}\% for random thinning to the same per-organisation counts. Pairing organisations on TP rate gave \ExcMatchRate{}\% exceedance, close to \ExcHalves{}\% in unmatched halves of the same set. Matching on TP count gave \ExcMatchSize{}\%. Dropping the ten largest organisations of each split's non-fit pool left \ExcDropTen{}\% exceedance.
 

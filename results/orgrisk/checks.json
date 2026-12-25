@@ -1,0 +1,71 @@
+{
+ "info": {
+  "incidents": 760055,
+  "groups": 539081,
+  "in_shared": 0.3614843662629678,
+  "largest": 2878,
+  "splits": 100
+ },
+ "rows": [
+  {
+   "arm": "new_org",
+   "unit": "incident",
+   "inc": 0.04834,
+   "exceed": 0.38333,
+   "coverage": 0.15092,
+   "shared": 0.0,
+   "closes_nothing": 0.0,
+   "tp_q10": 33410.6,
+   "tp_q50": 44926.0,
+   "tp_q90": 58710.6
+  },
+  {
+   "arm": "random",
+   "unit": "alert group",
+   "inc": 0.05264,
+   "exceed": 0.53333,
+   "coverage": 0.3958,
+   "shared": 0.0,
+   "closes_nothing": 0.0,
+   "tp_q10": 46099.3,
+   "tp_q50": 47235.0,
+   "tp_q90": 49756.9
+  },
+  {
+   "arm": "random",
+   "unit": "incident",
+   "inc": 0.04675,
+   "exceed": 0.14167,
+   "coverage": 0.43733,
+   "shared": 0.33309,
+   "closes_nothing": 0.0,
+   "tp_q10": 47574.1,
+   "tp_q50": 47806.0,
+   "tp_q90": 47997.2
+  },
+  {
+   "arm": "same_org",
+   "unit": "alert group",
+   "inc": 0.03952,
+   "exceed": 0.29667,
+   "coverage": 0.13885,
+   "shared": 0.0,
+   "closes_nothing": 0.0,
+   "tp_q10": 39595.9,
+   "tp_q50": 47944.5,
+   "tp_q90": 53737.0
+  },
+  {
+   "arm": "same_org",
+   "unit": "incident",
+   "inc": 0.04155,
+   "exceed": 0.05,
+   "coverage": 0.14258,
+   "shared": 0.30821,
+   "closes_nothing": 0.0,
+   "tp_q10": 40315.8,
+   "tp_q50": 47773.5,
+   "tp_q90": 53516.8
+  }
+ ]
+}
