@@ -1,0 +1,186 @@
+{
+  "revision": "42a84889fda912ca432c994924a1ccd4b9df6274",
+  "processed_sha256": "33f95305d1c42f8e615e4f94066119570859dee7eb086dff7c2273536c932ea3",
+  "raw_examples": {
+    "a": {
+      "sha256": "87c81af210d4cdbc4ffaf971c1f096afdccee3306af6179e0524a2805a4e3ccb",
+      "examples": 3,
+      "same_name": {
+        "rule_name": [
+          19,
+          75,
+          134
+        ],
+        "attack_type": [
+          10,
+          66,
+          124
+        ],
+        "kill_chain_all": [
+          25,
+          82,
+          141
+        ],
+        "proto": [
+          26,
+          83,
+          142
+        ],
+        "method": [
+          17,
+          73,
+          132
+        ],
+        "dport": [
+          34,
+          91,
+          150
+        ],
+        "rsp_status": [
+          35,
+          92,
+          151
+        ]
+      },
+      "candidate": {
+        "rule_name": {},
+        "attack_type": {},
+        "kill_chain_all": {},
+        "proto": {},
+        "method": {},
+        "dport": {},
+        "rsp_status": {}
+      },
+      "annotation_like_keys": [],
+      "seconds_from_write_date_to_timestamp": [
+        5.0,
+        6.0,
+        7.0
+      ],
+      "attack_type_equals_vuln_type": 3,
+      "kill_chain_code_is_last_code_of_kill_chain_all": 3
+    },
+    "b": {
+      "sha256": "79147b6f8a04062a6616a44561601ddbda2283bb0175b61154e1ceac1fdb0e28",
+      "examples": 3,
+      "same_name": {
+        "rule_name": [],
+        "attack_type": [],
+        "kill_chain_all": [],
+        "proto": [],
+        "method": [],
+        "dport": [],
+        "rsp_status": []
+      },
+      "candidate": {
+        "rule_name": {
+          "threat_name": [
+            10,
+            27,
+            44
+          ]
+        },
+        "attack_type": {
+          "secondary_alert_type": [
+            9,
+            26,
+            43
+          ]
+        },
+        "kill_chain_all": {
+          "attack_stage": [
+            14,
+            31,
+            48
+          ]
+        },
+        "proto": {},
+        "method": {},
+        "dport": {},
+        "rsp_status": {}
+      },
+      "annotation_like_keys": []
+    },
+    "c": {
+      "sha256": "6dd662386c3ef4d456961c6248ae372a332f83d55bf9109bea300c2584206ae9",
+      "examples": 3,
+      "same_name": {
+        "rule_name": [],
+        "attack_type": [],
+        "kill_chain_all": [],
+        "proto": [],
+        "method": [],
+        "dport": [],
+        "rsp_status": []
+      },
+      "candidate": {
+        "rule_name": {
+          "event_name": [
+            6,
+            30,
+            54
+          ]
+        },
+        "attack_type": {
+          "security_type": [
+            7,
+            31,
+            55
+          ]
+        },
+        "kill_chain_all": {},
+        "proto": {},
+        "method": {
+          "response_method": [
+            21,
+            45,
+            69
+          ]
+        },
+        "dport": {
+          "destination_port": [
+            12,
+            36,
+            60
+          ]
+        },
+        "rsp_status": {}
+      },
+      "annotation_like_keys": []
+    }
+  },
+  "processed": {
+    "rows": 8322,
+    "nonempty": {
+      "rule_name": 8322,
+      "attack_type": 8322,
+      "kill_chain_all": 8322,
+      "proto": 8322,
+      "method": 8317,
+      "dport": 8322,
+      "rsp_status": 8317
+    },
+    "kill_chain_in_enterprise_a_coded_format": 8322,
+    "enterprise_or_time_keys": [],
+    "rows_with_a_raw_example_rule_name": {
+      "a": 817,
+      "b": 382,
+      "c": 0
+    },
+    "rule_names_with_HTTP_prefix_as_in_enterprise_c": 0,
+    "attack_type_values": 23,
+    "kill_chain_values": 11,
+    "rule_name_to_attack_type": {
+      "values": 241,
+      "mapping_to_one_value": 239
+    },
+    "rule_name_to_kill_chain": {
+      "values": 241,
+      "mapping_to_one_value": 240
+    },
+    "attack_type_to_kill_chain": {
+      "values": 23,
+      "mapping_to_one_value": 7
+    }
+  }
+}

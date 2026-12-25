@@ -1,0 +1,78 @@
+{
+  "status": "Exploratory second model on an opened benchmark. All Qwen3 and SVM results on these ids are known. Frozen before any Gemma answer on SecAlertBench existed. Not pooled with GUIDE.",
+  "base_protocol": {
+    "configs/secbench_alert5_protocol.json": "218512ed006de7146cbdda530070cf2c573d738d86792c0a0359d7e4f196033a"
+  },
+  "base_results": {
+    "results/secbench_alert5/results.json": "69ba85704482b3a146d2c3f64e819f8aaa651530e3ff3f19352a730d6f60006d"
+  },
+  "same_as_base": [
+    "ids, labels, templates and multiplicities of test (400) and calibration (704)",
+    "four arms",
+    "system and user prompt, output schema, retries, fallback",
+    "threshold rule and 5% budget",
+    "default contrasts and the Bonferroni family of 32"
+  ],
+  "model": {
+    "name": "gemma3:4b",
+    "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+    "options": {
+      "temperature": 0.0,
+      "seed": 0,
+      "num_ctx": 8192,
+      "num_thread": 8,
+      "num_predict": 256
+    },
+    "runtime": "local Ollama, CPU",
+    "differs_from_qwen3": "no `think` field (Gemma 3 has no thinking mode); its chat template places the system prompt inside the first user turn"
+  },
+  "requests_sha256": {
+    "test_full": "56e8afba3c5b64d1280a93f17993f6b270245943369db828af897df15b39e0a5",
+    "test_no_attack_type": "8fd95ac7f46f3a0e5b1fc530845fb44850a416a14c70d4a0c15eb9c5d94308df",
+    "test_no_kill_chain": "8cc253ab376c8786e095a945a1e7fd8a11ce2936b748f0eadef3b45c04f1a91a",
+    "test_no_both": "bced241a1f74f6df09f472d82054b5f33f00190830f2d3827c700724edfc38d8",
+    "cal_full": "788b3a9daa4033fee574bf8efe0bc078d623362181669b585fc8ce789dc1b2d8",
+    "cal_no_attack_type": "258604889ce4326ee179f417b586e393fe24bd55963993dbffe9a813b7e87766",
+    "cal_no_kill_chain": "d68687996c281566adcfe444f3f87686760905623ff74a56a14fb87197eded77",
+    "cal_no_both": "f9e0f284523e11a74dd1700adc9caffcb1604d9ce011124cae2e232ffa0dd44d"
+  },
+  "distinct_prompts": {
+    "per_arm": {
+      "test_full": 296,
+      "test_no_attack_type": 296,
+      "test_no_kill_chain": 296,
+      "test_no_both": 296,
+      "cal_full": 272,
+      "cal_no_attack_type": 272,
+      "cal_no_kill_chain": 272,
+      "cal_no_both": 272
+    },
+    "total": 2272
+  },
+  "order": "four test arms, then four calibration arms",
+  "primary": "default decision (valid not-attack = close): the four field effects on coverage and Attack closure share, with intervals adjusted for the same 32 contrasts as Qwen3",
+  "secondary": [
+    "calibrated decision: threshold from Gemma's own 704 calibration rows, per arm; Qwen3 thresholds never used",
+    "Gemma minus Qwen3 on the same ids, per arm x rule x metric; Bonferroni over 16",
+    "Gemma effect minus Qwen3 effect, default rule; Bonferroni over 8"
+  ],
+  "replication_rule": "An effect is called replicated only if it has the same sign and its family-adjusted interval excludes 0 in both models. Otherwise it is reported as not replicated or inconclusive",
+  "failure": "invalid or missing answer after 3 attempts: review, counted",
+  "timing": "one unscored warm-up request, then wall time of non-cached calls only",
+  "replay": "12 cached prompts resent after the run",
+  "intervals": {
+    "unit": "rule template, paired",
+    "draws": 50000,
+    "seed": 42,
+    "conditional_on": "thresholds"
+  },
+  "code_sha256": {
+    "src/secbench_gemma.py": "830409903b7519fecfd5075589856d9248941d7b30e458e8f237fb09f7a7c646",
+    "src/secbench_alert5.py": "c908c514a84ec5e1c7506c3ab3c52d9d5d2a56bf830d726f60314aadaf5d35d4",
+    "src/secbench_followup.py": "007368314b195d4877b441556d0aace476fded95a4881f3a06551445e94ff359",
+    "src/secbench.py": "69adb8b68f4a313c77368f7483059aa8d5e9400d36e03965545c88307e255da7",
+    "src/llm/runner.py": "bc81382e256500015a73791a5a3d61819f5f2277296483838ab555ee7a0c1cc4",
+    "src/llm/client.py": "7b4e5e674695094d2c167408be2ae2530288b7d5d29a914447af050a1460d359",
+    "src/llm/parse.py": "2ebb0456608dc4c26633a5271ec9514104e31b2fafccf7898248bf216c3190e5"
+  }
+}

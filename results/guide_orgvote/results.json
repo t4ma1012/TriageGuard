@@ -1,0 +1,3275 @@
+{
+  "status": "EXPLORATORY; opened data; no independent-test claim",
+  "protocol_sha256": "176f44855e6002174b25876f2f87f960ce71383e1491a933793878147fb2a6cb",
+  "local_files_sha256": {
+    "decisions.csv": "121073896b43af7bb65ed69b3d2129baae5cca5de5e36ba4f68e5cf33148cb59",
+    "incidents.csv": "7707acf084089fc7ac245721a30b3c5a519404d9a10df781974e050e4cc2aabd"
+  },
+  "table": {
+    "svm_incident": {
+      "tp_closed": 20,
+      "tp": 400,
+      "risk_incident": 0.05,
+      "org_share_sum": 10.54029304029304,
+      "tp_orgs": 177,
+      "risk_org": 0.059549678193745986,
+      "tp_orgs_with_miss": 17,
+      "closed": 405,
+      "incidents": 1200,
+      "weight_closed": 111358.31249999997,
+      "weight_total": 303220.0,
+      "coverage_weighted": 0.3672525311654903,
+      "coverage_sample": 0.3375,
+      "ci95": {
+        "risk_incident": [
+          0.038,
+          0.0725
+        ],
+        "risk_org": [
+          0.0326,
+          0.0827
+        ],
+        "coverage_weighted": [
+          0.2593,
+          0.4634
+        ]
+      },
+      "ci95_fixed_thresholds": {
+        "risk_incident": [
+          0.0271,
+          0.0787
+        ],
+        "risk_org": [
+          0.0302,
+          0.0936
+        ],
+        "coverage_weighted": [
+          0.2912,
+          0.4444
+        ]
+      },
+      "closed_tp_concentration": {
+        "orgs": 17,
+        "total": 20,
+        "largest": 3,
+        "orgs_with_one": 15,
+        "top1_share": 0.15,
+        "top5_share": 0.4,
+        "top10_share": 0.65,
+        "effective_orgs": 14.285714285714286
+      },
+      "folds": [
+        {
+          "threshold": 0.5430573951369455,
+          "always_review": false,
+          "calibration": {
+            "tp_closed": 16,
+            "tp": 339,
+            "risk_incident": 0.0471976401179941,
+            "tp_orgs": 141,
+            "risk_org": 0.0641155534772556,
+            "closed": 331
+          },
+          "test": {
+            "tp_closed": 5,
+            "tp": 61,
+            "risk_incident": 0.08196721311475409,
+            "tp_orgs": 36,
+            "risk_org": 0.06944444444444445,
+            "closed": 86,
+            "incidents": 222
+          }
+        },
+        {
+          "threshold": 0.6390696802817897,
+          "always_review": false,
+          "calibration": {
+            "tp_closed": 17,
+            "tp": 355,
+            "risk_incident": 0.04788732394366197,
+            "tp_orgs": 141,
+            "risk_org": 0.060023900449432364,
+            "closed": 344
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 45,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 45,
+            "incidents": 172
+          }
+        },
+        {
+          "threshold": 0.622564743716657,
+          "always_review": false,
+          "calibration": {
+            "tp_closed": 15,
+            "tp": 313,
+            "risk_incident": 0.04792332268370607,
+            "tp_orgs": 142,
+            "risk_org": 0.043710983851828915,
+            "closed": 262
+          },
+          "test": {
+            "tp_closed": 3,
+            "tp": 87,
+            "risk_incident": 0.034482758620689655,
+            "tp_orgs": 35,
+            "risk_org": 0.06666666666666665,
+            "closed": 130,
+            "incidents": 297
+          }
+        },
+        {
+          "threshold": 0.5742834747019926,
+          "always_review": false,
+          "calibration": {
+            "tp_closed": 15,
+            "tp": 305,
+            "risk_incident": 0.04918032786885246,
+            "tp_orgs": 142,
+            "risk_org": 0.059014342465046686,
+            "closed": 336
+          },
+          "test": {
+            "tp_closed": 5,
+            "tp": 95,
+            "risk_incident": 0.05263157894736842,
+            "tp_orgs": 35,
+            "risk_org": 0.06172161172161172,
+            "closed": 75,
+            "incidents": 250
+          }
+        },
+        {
+          "threshold": 0.5430573951369455,
+          "always_review": false,
+          "calibration": {
+            "tp_closed": 14,
+            "tp": 288,
+            "risk_incident": 0.04861111111111111,
+            "tp_orgs": 142,
+            "risk_org": 0.05629288551823763,
+            "closed": 348
+          },
+          "test": {
+            "tp_closed": 7,
+            "tp": 112,
+            "risk_incident": 0.0625,
+            "tp_orgs": 35,
+            "risk_org": 0.10133437990580847,
+            "closed": 69,
+            "incidents": 259
+          }
+        }
+      ],
+      "subsets": {
+        "org_not_in_svm_train": {
+          "tp_closed": 4,
+          "tp": 47,
+          "risk_incident": 0.0851063829787234,
+          "org_share_sum": 4.0,
+          "tp_orgs": 45,
+          "risk_org": 0.08888888888888889,
+          "tp_orgs_with_miss": 4,
+          "closed": 33,
+          "incidents": 134,
+          "weight_closed": 7886.612500000001,
+          "weight_total": 31222.712499999998,
+          "coverage_weighted": 0.2525921634771483,
+          "coverage_sample": 0.2462686567164179
+        },
+        "text_not_in_svm_train": {
+          "tp_closed": 6,
+          "tp": 95,
+          "risk_incident": 0.06315789473684211,
+          "org_share_sum": 5.25,
+          "tp_orgs": 62,
+          "risk_org": 0.0846774193548387,
+          "tp_orgs_with_miss": 6,
+          "closed": 141,
+          "incidents": 354,
+          "weight_closed": 42458.78749999999,
+          "weight_total": 97024.33749999998,
+          "coverage_weighted": 0.43760966159650405,
+          "coverage_sample": 0.3983050847457627
+        },
+        "text_not_in_calibration": {
+          "tp_closed": 8,
+          "tp": 221,
+          "risk_incident": 0.03619909502262444,
+          "org_share_sum": 5.958333333333333,
+          "tp_orgs": 103,
+          "risk_org": 0.05784789644012945,
+          "tp_orgs_with_miss": 8,
+          "closed": 264,
+          "incidents": 653,
+          "weight_closed": 78965.275,
+          "weight_total": 169398.675,
+          "coverage_weighted": 0.4661504878949024,
+          "coverage_sample": 0.40428790199081166
+        },
+        "org_not_in_fewshot_pool": {
+          "tp_closed": 12,
+          "tp": 200,
+          "risk_incident": 0.06,
+          "org_share_sum": 7.059523809523809,
+          "tp_orgs": 133,
+          "risk_org": 0.05307912638739706,
+          "tp_orgs_with_miss": 10,
+          "closed": 190,
+          "incidents": 663,
+          "weight_closed": 52361.249999999985,
+          "weight_total": 168960.73749999996,
+          "coverage_weighted": 0.3099018788314652,
+          "coverage_sample": 0.2865761689291101
+        }
+      }
+    },
+    "svm_org": {
+      "tp_closed": 19,
+      "tp": 400,
+      "risk_incident": 0.0475,
+      "org_share_sum": 9.54029304029304,
+      "tp_orgs": 177,
+      "risk_org": 0.053899960679621696,
+      "tp_orgs_with_miss": 16,
+      "closed": 393,
+      "incidents": 1200,
+      "weight_closed": 107683.54999999999,
+      "weight_total": 303220.0,
+      "coverage_weighted": 0.3551334014906668,
+      "coverage_sample": 0.3275,
+      "ci95": {
+        "risk_incident": [
+          0.0246,
+          0.0805
+        ],
+        "risk_org": [
+          0.0385,
+          0.0703
+        ],
+        "coverage_weighted": [
+          0.247,
+          0.4518
+        ]
+      },
+      "ci95_fixed_thresholds": {
+        "risk_incident": [
+          0.0253,
+          0.0757
+        ],
+        "risk_org": [
+          0.0257,
+          0.0863
+        ],
+        "coverage_weighted": [
+          0.2788,
+          0.4318
+        ]
+      },
+      "closed_tp_concentration": {
+        "orgs": 16,
+        "total": 19,
+        "largest": 3,
+        "orgs_with_one": 14,
+        "top1_share": 0.15789473684210525,
+        "top5_share": 0.42105263157894735,
+        "top10_share": 0.6842105263157895,
+        "effective_orgs": 13.37037037037037
+      },
+      "folds": [
+        {
+          "threshold": 0.6013915320172808,
+          "always_review": false,
+          "calibration": {
+            "tp_closed": 14,
+            "tp": 339,
+            "risk_incident": 0.04129793510324484,
+            "tp_orgs": 141,
+            "risk_org": 0.049931156314135035,
+            "closed": 311
+          },
+          "test": {
+            "tp_closed": 5,
+            "tp": 61,
+            "risk_incident": 0.08196721311475409,
+            "tp_orgs": 36,
+            "risk_org": 0.06944444444444445,
+            "closed": 85,
+            "incidents": 222
+          }
+        },
+        {
+          "threshold": 0.6939394997004202,
+          "always_review": false,
+          "calibration": {
+            "tp_closed": 13,
+            "tp": 355,
+            "risk_incident": 0.036619718309859155,
+            "tp_orgs": 141,
+            "risk_org": 0.04465747018938508,
+            "closed": 330
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 45,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 44,
+            "incidents": 172
+          }
+        },
+        {
+          "threshold": 0.622564743716657,
+          "always_review": false,
+          "calibration": {
+            "tp_closed": 15,
+            "tp": 313,
+            "risk_incident": 0.04792332268370607,
+            "tp_orgs": 142,
+            "risk_org": 0.043710983851828915,
+            "closed": 262
+          },
+          "test": {
+            "tp_closed": 3,
+            "tp": 87,
+            "risk_incident": 0.034482758620689655,
+            "tp_orgs": 35,
+            "risk_org": 0.06666666666666665,
+            "closed": 130,
+            "incidents": 297
+          }
+        },
+        {
+          "threshold": 0.622564743716657,
+          "always_review": false,
+          "calibration": {
+            "tp_closed": 13,
+            "tp": 305,
+            "risk_incident": 0.04262295081967213,
+            "tp_orgs": 142,
+            "risk_org": 0.04492983542279316,
+            "closed": 321
+          },
+          "test": {
+            "tp_closed": 5,
+            "tp": 95,
+            "risk_incident": 0.05263157894736842,
+            "tp_orgs": 35,
+            "risk_org": 0.06172161172161172,
+            "closed": 71,
+            "incidents": 250
+          }
+        },
+        {
+          "threshold": 0.6013915320172808,
+          "always_review": false,
+          "calibration": {
+            "tp_closed": 13,
+            "tp": 288,
+            "risk_incident": 0.04513888888888889,
+            "tp_orgs": 142,
+            "risk_org": 0.04925063199711086,
+            "closed": 333
+          },
+          "test": {
+            "tp_closed": 6,
+            "tp": 112,
+            "risk_incident": 0.05357142857142857,
+            "tp_orgs": 35,
+            "risk_org": 0.0727629513343799,
+            "closed": 63,
+            "incidents": 259
+          }
+        }
+      ],
+      "subsets": {
+        "org_not_in_svm_train": {
+          "tp_closed": 3,
+          "tp": 47,
+          "risk_incident": 0.06382978723404255,
+          "org_share_sum": 3.0,
+          "tp_orgs": 45,
+          "risk_org": 0.06666666666666667,
+          "tp_orgs_with_miss": 3,
+          "closed": 29,
+          "incidents": 134,
+          "weight_closed": 6618.6500000000015,
+          "weight_total": 31222.712499999998,
+          "coverage_weighted": 0.21198190259734806,
+          "coverage_sample": 0.21641791044776118
+        },
+        "text_not_in_svm_train": {
+          "tp_closed": 5,
+          "tp": 95,
+          "risk_incident": 0.05263157894736842,
+          "org_share_sum": 4.25,
+          "tp_orgs": 62,
+          "risk_org": 0.06854838709677419,
+          "tp_orgs_with_miss": 5,
+          "closed": 132,
+          "incidents": 354,
+          "weight_closed": 39756.26249999999,
+          "weight_total": 97024.33749999998,
+          "coverage_weighted": 0.40975556777184896,
+          "coverage_sample": 0.3728813559322034
+        },
+        "text_not_in_calibration": {
+          "tp_closed": 7,
+          "tp": 221,
+          "risk_incident": 0.03167420814479638,
+          "org_share_sum": 4.958333333333333,
+          "tp_orgs": 103,
+          "risk_org": 0.04813915857605178,
+          "tp_orgs_with_miss": 7,
+          "closed": 253,
+          "incidents": 653,
+          "weight_closed": 75661.04999999999,
+          "weight_total": 169398.675,
+          "coverage_weighted": 0.4466448748787438,
+          "coverage_sample": 0.3874425727411945
+        },
+        "org_not_in_fewshot_pool": {
+          "tp_closed": 11,
+          "tp": 200,
+          "risk_incident": 0.055,
+          "org_share_sum": 6.059523809523809,
+          "tp_orgs": 133,
+          "risk_org": 0.04556032939491586,
+          "tp_orgs_with_miss": 9,
+          "closed": 184,
+          "incidents": 663,
+          "weight_closed": 50491.587499999994,
+          "weight_total": 168960.73749999996,
+          "coverage_weighted": 0.29883621631327223,
+          "coverage_sample": 0.277526395173454
+        }
+      }
+    },
+    "qwen3_incident": {
+      "tp_closed": 0,
+      "tp": 400,
+      "risk_incident": 0.0,
+      "org_share_sum": 0.0,
+      "tp_orgs": 177,
+      "risk_org": 0.0,
+      "tp_orgs_with_miss": 0,
+      "closed": 0,
+      "incidents": 1200,
+      "weight_closed": 0.0,
+      "weight_total": 303220.0,
+      "coverage_weighted": 0.0,
+      "coverage_sample": 0.0,
+      "ci95": {
+        "risk_incident": [
+          0.0,
+          0.0
+        ],
+        "risk_org": [
+          0.0,
+          0.0
+        ],
+        "coverage_weighted": [
+          0.0,
+          0.0
+        ]
+      },
+      "ci95_fixed_thresholds": {
+        "risk_incident": [
+          0.0,
+          0.0
+        ],
+        "risk_org": [
+          0.0,
+          0.0
+        ],
+        "coverage_weighted": [
+          0.0,
+          0.0
+        ]
+      },
+      "closed_tp_concentration": {
+        "orgs": 0,
+        "total": 0
+      },
+      "folds": [
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 339,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 61,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 222
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 355,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 45,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 172
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 313,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 87,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 297
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 305,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 95,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 250
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 288,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 112,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 259
+          }
+        }
+      ],
+      "subsets": {
+        "org_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 47,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 45,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 134,
+          "weight_closed": 0.0,
+          "weight_total": 31222.712499999998,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "text_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 95,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 62,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 354,
+          "weight_closed": 0.0,
+          "weight_total": 97024.33749999998,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "text_not_in_calibration": {
+          "tp_closed": 0,
+          "tp": 221,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 103,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 653,
+          "weight_closed": 0.0,
+          "weight_total": 169398.675,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "org_not_in_fewshot_pool": {
+          "tp_closed": 0,
+          "tp": 200,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 133,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 663,
+          "weight_closed": 0.0,
+          "weight_total": 168960.73749999996,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        }
+      }
+    },
+    "qwen3_org": {
+      "tp_closed": 0,
+      "tp": 400,
+      "risk_incident": 0.0,
+      "org_share_sum": 0.0,
+      "tp_orgs": 177,
+      "risk_org": 0.0,
+      "tp_orgs_with_miss": 0,
+      "closed": 0,
+      "incidents": 1200,
+      "weight_closed": 0.0,
+      "weight_total": 303220.0,
+      "coverage_weighted": 0.0,
+      "coverage_sample": 0.0,
+      "ci95": {
+        "risk_incident": [
+          0.0,
+          0.0
+        ],
+        "risk_org": [
+          0.0,
+          0.0
+        ],
+        "coverage_weighted": [
+          0.0,
+          0.0
+        ]
+      },
+      "ci95_fixed_thresholds": {
+        "risk_incident": [
+          0.0,
+          0.0
+        ],
+        "risk_org": [
+          0.0,
+          0.0
+        ],
+        "coverage_weighted": [
+          0.0,
+          0.0
+        ]
+      },
+      "closed_tp_concentration": {
+        "orgs": 0,
+        "total": 0
+      },
+      "folds": [
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 339,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 61,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 222
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 355,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 45,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 172
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 313,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 87,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 297
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 305,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 95,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 250
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 288,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 112,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 259
+          }
+        }
+      ],
+      "subsets": {
+        "org_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 47,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 45,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 134,
+          "weight_closed": 0.0,
+          "weight_total": 31222.712499999998,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "text_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 95,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 62,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 354,
+          "weight_closed": 0.0,
+          "weight_total": 97024.33749999998,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "text_not_in_calibration": {
+          "tp_closed": 0,
+          "tp": 221,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 103,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 653,
+          "weight_closed": 0.0,
+          "weight_total": 169398.675,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "org_not_in_fewshot_pool": {
+          "tp_closed": 0,
+          "tp": 200,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 133,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 663,
+          "weight_closed": 0.0,
+          "weight_total": 168960.73749999996,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        }
+      }
+    },
+    "gemma3_incident": {
+      "tp_closed": 0,
+      "tp": 400,
+      "risk_incident": 0.0,
+      "org_share_sum": 0.0,
+      "tp_orgs": 177,
+      "risk_org": 0.0,
+      "tp_orgs_with_miss": 0,
+      "closed": 0,
+      "incidents": 1200,
+      "weight_closed": 0.0,
+      "weight_total": 303220.0,
+      "coverage_weighted": 0.0,
+      "coverage_sample": 0.0,
+      "ci95": {
+        "risk_incident": [
+          0.0,
+          0.0857
+        ],
+        "risk_org": [
+          0.0,
+          0.056
+        ],
+        "coverage_weighted": [
+          0.0,
+          0.1012
+        ]
+      },
+      "ci95_fixed_thresholds": {
+        "risk_incident": [
+          0.0,
+          0.0
+        ],
+        "risk_org": [
+          0.0,
+          0.0
+        ],
+        "coverage_weighted": [
+          0.0,
+          0.0
+        ]
+      },
+      "closed_tp_concentration": {
+        "orgs": 0,
+        "total": 0
+      },
+      "folds": [
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 339,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 61,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 222
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 355,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 45,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 172
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 313,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 87,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 297
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 305,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 95,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 250
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 288,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 112,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 259
+          }
+        }
+      ],
+      "subsets": {
+        "org_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 47,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 45,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 134,
+          "weight_closed": 0.0,
+          "weight_total": 31222.712499999998,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "text_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 95,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 62,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 354,
+          "weight_closed": 0.0,
+          "weight_total": 97024.33749999998,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "text_not_in_calibration": {
+          "tp_closed": 0,
+          "tp": 221,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 103,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 653,
+          "weight_closed": 0.0,
+          "weight_total": 169398.675,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "org_not_in_fewshot_pool": {
+          "tp_closed": 0,
+          "tp": 200,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 133,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 663,
+          "weight_closed": 0.0,
+          "weight_total": 168960.73749999996,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        }
+      }
+    },
+    "gemma3_org": {
+      "tp_closed": 9,
+      "tp": 400,
+      "risk_incident": 0.0225,
+      "org_share_sum": 4.541666666666667,
+      "tp_orgs": 177,
+      "risk_org": 0.025659133709981168,
+      "tp_orgs_with_miss": 7,
+      "closed": 26,
+      "incidents": 1200,
+      "weight_closed": 7148.787500000002,
+      "weight_total": 303220.0,
+      "coverage_weighted": 0.023576240023745143,
+      "coverage_sample": 0.021666666666666667,
+      "ci95": {
+        "risk_incident": [
+          0.0,
+          0.1044
+        ],
+        "risk_org": [
+          0.0,
+          0.0516
+        ],
+        "coverage_weighted": [
+          0.0,
+          0.1097
+        ]
+      },
+      "ci95_fixed_thresholds": {
+        "risk_incident": [
+          0.007,
+          0.0417
+        ],
+        "risk_org": [
+          0.0064,
+          0.0503
+        ],
+        "coverage_weighted": [
+          0.0092,
+          0.0431
+        ]
+      },
+      "closed_tp_concentration": {
+        "orgs": 7,
+        "total": 9,
+        "largest": 2,
+        "orgs_with_one": 5,
+        "top1_share": 0.2222222222222222,
+        "top5_share": 0.7777777777777778,
+        "top10_share": 1.0,
+        "effective_orgs": 6.230769230769231
+      },
+      "folds": [
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 339,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 61,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 222
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 355,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 45,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 172
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 313,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 87,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 297
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 305,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 95,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 250
+          }
+        },
+        {
+          "threshold": 0.8,
+          "always_review": false,
+          "calibration": {
+            "tp_closed": 26,
+            "tp": 288,
+            "risk_incident": 0.09027777777777778,
+            "tp_orgs": 142,
+            "risk_org": 0.04773082942097027,
+            "closed": 86
+          },
+          "test": {
+            "tp_closed": 9,
+            "tp": 112,
+            "risk_incident": 0.08035714285714286,
+            "tp_orgs": 35,
+            "risk_org": 0.12976190476190477,
+            "closed": 26,
+            "incidents": 259
+          }
+        }
+      ],
+      "subsets": {
+        "org_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 47,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 45,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 1,
+          "incidents": 134,
+          "weight_closed": 231.1625,
+          "weight_total": 31222.712499999998,
+          "coverage_weighted": 0.007403664880173368,
+          "coverage_sample": 0.007462686567164179
+        },
+        "text_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 95,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 62,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 2,
+          "incidents": 354,
+          "weight_closed": 741.075,
+          "weight_total": 97024.33749999998,
+          "coverage_weighted": 0.007638032055616976,
+          "coverage_sample": 0.005649717514124294
+        },
+        "text_not_in_calibration": {
+          "tp_closed": 1,
+          "tp": 221,
+          "risk_incident": 0.004524886877828055,
+          "org_share_sum": 0.125,
+          "tp_orgs": 103,
+          "risk_org": 0.0012135922330097086,
+          "tp_orgs_with_miss": 1,
+          "closed": 5,
+          "incidents": 653,
+          "weight_closed": 1499.125,
+          "weight_total": 169398.675,
+          "coverage_weighted": 0.008849685512593295,
+          "coverage_sample": 0.007656967840735069
+        },
+        "org_not_in_fewshot_pool": {
+          "tp_closed": 4,
+          "tp": 200,
+          "risk_incident": 0.02,
+          "org_share_sum": 3.0,
+          "tp_orgs": 133,
+          "risk_org": 0.022556390977443608,
+          "tp_orgs_with_miss": 3,
+          "closed": 17,
+          "incidents": 663,
+          "weight_closed": 4884.887500000001,
+          "weight_total": 168960.73749999996,
+          "coverage_weighted": 0.028911376526158935,
+          "coverage_sample": 0.02564102564102564
+        }
+      }
+    },
+    "qwen3_guide_prompt_incident": {
+      "tp_closed": 0,
+      "tp": 400,
+      "risk_incident": 0.0,
+      "org_share_sum": 0.0,
+      "tp_orgs": 177,
+      "risk_org": 0.0,
+      "tp_orgs_with_miss": 0,
+      "closed": 0,
+      "incidents": 1200,
+      "weight_closed": 0.0,
+      "weight_total": 303220.0,
+      "coverage_weighted": 0.0,
+      "coverage_sample": 0.0,
+      "ci95": {
+        "risk_incident": [
+          0.0,
+          0.0
+        ],
+        "risk_org": [
+          0.0,
+          0.0
+        ],
+        "coverage_weighted": [
+          0.0,
+          0.0
+        ]
+      },
+      "ci95_fixed_thresholds": {
+        "risk_incident": [
+          0.0,
+          0.0
+        ],
+        "risk_org": [
+          0.0,
+          0.0
+        ],
+        "coverage_weighted": [
+          0.0,
+          0.0
+        ]
+      },
+      "closed_tp_concentration": {
+        "orgs": 0,
+        "total": 0
+      },
+      "folds": [
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 339,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 61,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 222
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 355,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 45,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 172
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 313,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 87,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 297
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 305,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 95,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 250
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 288,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 112,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 259
+          }
+        }
+      ],
+      "subsets": {
+        "org_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 47,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 45,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 134,
+          "weight_closed": 0.0,
+          "weight_total": 31222.712499999998,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "text_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 95,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 62,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 354,
+          "weight_closed": 0.0,
+          "weight_total": 97024.33749999998,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "text_not_in_calibration": {
+          "tp_closed": 0,
+          "tp": 221,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 103,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 653,
+          "weight_closed": 0.0,
+          "weight_total": 169398.675,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "org_not_in_fewshot_pool": {
+          "tp_closed": 0,
+          "tp": 200,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 133,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 663,
+          "weight_closed": 0.0,
+          "weight_total": 168960.73749999996,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        }
+      }
+    },
+    "qwen3_guide_prompt_org": {
+      "tp_closed": 0,
+      "tp": 400,
+      "risk_incident": 0.0,
+      "org_share_sum": 0.0,
+      "tp_orgs": 177,
+      "risk_org": 0.0,
+      "tp_orgs_with_miss": 0,
+      "closed": 0,
+      "incidents": 1200,
+      "weight_closed": 0.0,
+      "weight_total": 303220.0,
+      "coverage_weighted": 0.0,
+      "coverage_sample": 0.0,
+      "ci95": {
+        "risk_incident": [
+          0.0,
+          0.0
+        ],
+        "risk_org": [
+          0.0,
+          0.0
+        ],
+        "coverage_weighted": [
+          0.0,
+          0.0
+        ]
+      },
+      "ci95_fixed_thresholds": {
+        "risk_incident": [
+          0.0,
+          0.0
+        ],
+        "risk_org": [
+          0.0,
+          0.0
+        ],
+        "coverage_weighted": [
+          0.0,
+          0.0
+        ]
+      },
+      "closed_tp_concentration": {
+        "orgs": 0,
+        "total": 0
+      },
+      "folds": [
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 339,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 61,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 222
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 355,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 45,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 172
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 313,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 87,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 297
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 305,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 95,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 250
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 288,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 112,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 259
+          }
+        }
+      ],
+      "subsets": {
+        "org_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 47,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 45,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 134,
+          "weight_closed": 0.0,
+          "weight_total": 31222.712499999998,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "text_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 95,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 62,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 354,
+          "weight_closed": 0.0,
+          "weight_total": 97024.33749999998,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "text_not_in_calibration": {
+          "tp_closed": 0,
+          "tp": 221,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 103,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 653,
+          "weight_closed": 0.0,
+          "weight_total": 169398.675,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "org_not_in_fewshot_pool": {
+          "tp_closed": 0,
+          "tp": 200,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 133,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 663,
+          "weight_closed": 0.0,
+          "weight_total": 168960.73749999996,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        }
+      }
+    },
+    "gemma3_guide_prompt_incident": {
+      "tp_closed": 0,
+      "tp": 400,
+      "risk_incident": 0.0,
+      "org_share_sum": 0.0,
+      "tp_orgs": 177,
+      "risk_org": 0.0,
+      "tp_orgs_with_miss": 0,
+      "closed": 0,
+      "incidents": 1200,
+      "weight_closed": 0.0,
+      "weight_total": 303220.0,
+      "coverage_weighted": 0.0,
+      "coverage_sample": 0.0,
+      "ci95": {
+        "risk_incident": [
+          0.0,
+          0.0504
+        ],
+        "risk_org": [
+          0.0,
+          0.0485
+        ],
+        "coverage_weighted": [
+          0.0,
+          0.0715
+        ]
+      },
+      "ci95_fixed_thresholds": {
+        "risk_incident": [
+          0.0,
+          0.0
+        ],
+        "risk_org": [
+          0.0,
+          0.0
+        ],
+        "coverage_weighted": [
+          0.0,
+          0.0
+        ]
+      },
+      "closed_tp_concentration": {
+        "orgs": 0,
+        "total": 0
+      },
+      "folds": [
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 339,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 61,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 222
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 355,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 45,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 172
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 313,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 87,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 297
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 305,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 95,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 250
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 288,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 112,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 259
+          }
+        }
+      ],
+      "subsets": {
+        "org_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 47,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 45,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 134,
+          "weight_closed": 0.0,
+          "weight_total": 31222.712499999998,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "text_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 95,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 62,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 354,
+          "weight_closed": 0.0,
+          "weight_total": 97024.33749999998,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "text_not_in_calibration": {
+          "tp_closed": 0,
+          "tp": 221,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 103,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 653,
+          "weight_closed": 0.0,
+          "weight_total": 169398.675,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "org_not_in_fewshot_pool": {
+          "tp_closed": 0,
+          "tp": 200,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 133,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 663,
+          "weight_closed": 0.0,
+          "weight_total": 168960.73749999996,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        }
+      }
+    },
+    "gemma3_guide_prompt_org": {
+      "tp_closed": 0,
+      "tp": 400,
+      "risk_incident": 0.0,
+      "org_share_sum": 0.0,
+      "tp_orgs": 177,
+      "risk_org": 0.0,
+      "tp_orgs_with_miss": 0,
+      "closed": 0,
+      "incidents": 1200,
+      "weight_closed": 0.0,
+      "weight_total": 303220.0,
+      "coverage_weighted": 0.0,
+      "coverage_sample": 0.0,
+      "ci95": {
+        "risk_incident": [
+          0.0,
+          0.0699
+        ],
+        "risk_org": [
+          0.0,
+          0.0475
+        ],
+        "coverage_weighted": [
+          0.0,
+          0.0812
+        ]
+      },
+      "ci95_fixed_thresholds": {
+        "risk_incident": [
+          0.0,
+          0.0
+        ],
+        "risk_org": [
+          0.0,
+          0.0
+        ],
+        "coverage_weighted": [
+          0.0,
+          0.0
+        ]
+      },
+      "closed_tp_concentration": {
+        "orgs": 0,
+        "total": 0
+      },
+      "folds": [
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 339,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 61,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 222
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 355,
+            "risk_incident": 0.0,
+            "tp_orgs": 141,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 45,
+            "risk_incident": 0.0,
+            "tp_orgs": 36,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 172
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 313,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 87,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 297
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 305,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 95,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 250
+          }
+        },
+        {
+          "threshold": null,
+          "always_review": true,
+          "calibration": {
+            "tp_closed": 0,
+            "tp": 288,
+            "risk_incident": 0.0,
+            "tp_orgs": 142,
+            "risk_org": 0.0,
+            "closed": 0
+          },
+          "test": {
+            "tp_closed": 0,
+            "tp": 112,
+            "risk_incident": 0.0,
+            "tp_orgs": 35,
+            "risk_org": 0.0,
+            "closed": 0,
+            "incidents": 259
+          }
+        }
+      ],
+      "subsets": {
+        "org_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 47,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 45,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 134,
+          "weight_closed": 0.0,
+          "weight_total": 31222.712499999998,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "text_not_in_svm_train": {
+          "tp_closed": 0,
+          "tp": 95,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 62,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 354,
+          "weight_closed": 0.0,
+          "weight_total": 97024.33749999998,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "text_not_in_calibration": {
+          "tp_closed": 0,
+          "tp": 221,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 103,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 653,
+          "weight_closed": 0.0,
+          "weight_total": 169398.675,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        },
+        "org_not_in_fewshot_pool": {
+          "tp_closed": 0,
+          "tp": 200,
+          "risk_incident": 0.0,
+          "org_share_sum": 0.0,
+          "tp_orgs": 133,
+          "risk_org": 0.0,
+          "tp_orgs_with_miss": 0,
+          "closed": 0,
+          "incidents": 663,
+          "weight_closed": 0.0,
+          "weight_total": 168960.73749999996,
+          "coverage_weighted": 0.0,
+          "coverage_sample": 0.0
+        }
+      }
+    }
+  },
+  "org_minus_incident": {
+    "svm": {
+      "primary": true,
+      "vacuous": false,
+      "risk_incident": {
+        "diff": -0.0025000000000000022,
+        "ci95": [
+          -0.0327,
+          0.0276
+        ],
+        "ci_family": [
+          -0.0498,
+          0.0521
+        ],
+        "ci95_fixed_thresholds": [
+          -0.0088,
+          0.0
+        ]
+      },
+      "risk_org": {
+        "diff": -0.00564971751412429,
+        "ci95": [
+          -0.0361,
+          0.0239
+        ],
+        "ci_family": [
+          -0.0515,
+          0.0399
+        ],
+        "ci95_fixed_thresholds": [
+          -0.0186,
+          0.0
+        ]
+      },
+      "coverage_weighted": {
+        "diff": -0.012119129674823481,
+        "ci95": [
+          -0.0887,
+          0.0484
+        ],
+        "ci_family": [
+          -0.1302,
+          0.1052
+        ],
+        "ci95_fixed_thresholds": [
+          -0.0205,
+          -0.0053
+        ]
+      }
+    },
+    "qwen3": {
+      "primary": true,
+      "vacuous": true,
+      "risk_incident": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_family": [
+          0.0,
+          0.0
+        ],
+        "ci95_fixed_thresholds": [
+          0.0,
+          0.0
+        ]
+      },
+      "risk_org": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_family": [
+          0.0,
+          0.0
+        ],
+        "ci95_fixed_thresholds": [
+          0.0,
+          0.0
+        ]
+      },
+      "coverage_weighted": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_family": [
+          0.0,
+          0.0
+        ],
+        "ci95_fixed_thresholds": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "gemma3": {
+      "primary": true,
+      "vacuous": false,
+      "risk_incident": {
+        "diff": 0.0225,
+        "ci95": [
+          -0.0463,
+          0.0751
+        ],
+        "ci_family": [
+          -0.1092,
+          0.1214
+        ],
+        "ci95_fixed_thresholds": [
+          0.007,
+          0.0417
+        ]
+      },
+      "risk_org": {
+        "diff": 0.025659133709981168,
+        "ci95": [
+          -0.0292,
+          0.0466
+        ],
+        "ci_family": [
+          -0.0593,
+          0.0578
+        ],
+        "ci95_fixed_thresholds": [
+          0.0064,
+          0.0503
+        ]
+      },
+      "coverage_weighted": {
+        "diff": 0.023576240023745143,
+        "ci95": [
+          -0.0491,
+          0.0909
+        ],
+        "ci_family": [
+          -0.0849,
+          0.1217
+        ],
+        "ci95_fixed_thresholds": [
+          0.0092,
+          0.0431
+        ]
+      }
+    },
+    "qwen3_guide_prompt": {
+      "primary": false,
+      "vacuous": true,
+      "risk_incident": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_family": [
+          0.0,
+          0.0
+        ],
+        "ci95_fixed_thresholds": [
+          0.0,
+          0.0
+        ]
+      },
+      "risk_org": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_family": [
+          0.0,
+          0.0
+        ],
+        "ci95_fixed_thresholds": [
+          0.0,
+          0.0
+        ]
+      },
+      "coverage_weighted": {
+        "diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_family": [
+          0.0,
+          0.0
+        ],
+        "ci95_fixed_thresholds": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "gemma3_guide_prompt": {
+      "primary": false,
+      "vacuous": true,
+      "risk_incident": {
+        "diff": 0.0,
+        "ci95": [
+          -0.0317,
+          0.0414
+        ],
+        "ci_family": [
+          -0.088,
+          0.1036
+        ],
+        "ci95_fixed_thresholds": [
+          0.0,
+          0.0
+        ]
+      },
+      "risk_org": {
+        "diff": 0.0,
+        "ci95": [
+          -0.0292,
+          0.0426
+        ],
+        "ci_family": [
+          -0.0559,
+          0.0562
+        ],
+        "ci95_fixed_thresholds": [
+          0.0,
+          0.0
+        ]
+      },
+      "coverage_weighted": {
+        "diff": 0.0,
+        "ci95": [
+          -0.0363,
+          0.059
+        ],
+        "ci_family": [
+          -0.0792,
+          0.1143
+        ],
+        "ci95_fixed_thresholds": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "sensitivity": {
+    "svm": {
+      "allocations": {
+        "5_folds": {
+          "incident": {
+            "risk_incident": [
+              0.045,
+              0.05,
+              0.0575
+            ],
+            "risk_org": [
+              0.0487,
+              0.0595,
+              0.0709
+            ],
+            "coverage_weighted": [
+              0.3579,
+              0.3687,
+              0.3803
+            ]
+          },
+          "org": {
+            "risk_incident": [
+              0.0375,
+              0.045,
+              0.0525
+            ],
+            "risk_org": [
+              0.044,
+              0.052,
+              0.0648
+            ],
+            "coverage_weighted": [
+              0.3459,
+              0.3517,
+              0.3639
+            ]
+          },
+          "org_minus_incident": {
+            "risk_incident": [
+              -0.0151,
+              -0.005,
+              0.0
+            ],
+            "risk_org": [
+              -0.0198,
+              -0.0061,
+              0.0
+            ],
+            "coverage_weighted": [
+              -0.0277,
+              -0.0161,
+              -0.0059
+            ]
+          },
+          "share_of_allocations_risk_above_budget": {
+            "incident_scheme_risk_incident": 0.42,
+            "incident_scheme_risk_org": 0.96,
+            "org_scheme_risk_incident": 0.035,
+            "org_scheme_risk_org": 0.62
+          }
+        },
+        "2_folds": {
+          "incident": {
+            "risk_incident": [
+              0.04,
+              0.05,
+              0.0776
+            ],
+            "risk_org": [
+              0.0449,
+              0.0595,
+              0.0772
+            ],
+            "coverage_weighted": [
+              0.3225,
+              0.372,
+              0.4031
+            ]
+          },
+          "org": {
+            "risk_incident": [
+              0.0325,
+              0.045,
+              0.0726
+            ],
+            "risk_org": [
+              0.0379,
+              0.0504,
+              0.0762
+            ],
+            "coverage_weighted": [
+              0.2915,
+              0.3493,
+              0.3908
+            ]
+          },
+          "org_minus_incident": {
+            "risk_incident": [
+              -0.03,
+              -0.005,
+              0.015
+            ],
+            "risk_org": [
+              -0.0283,
+              -0.0061,
+              0.0113
+            ],
+            "coverage_weighted": [
+              -0.0674,
+              -0.0198,
+              0.0247
+            ]
+          },
+          "share_of_allocations_risk_above_budget": {
+            "incident_scheme_risk_incident": 0.475,
+            "incident_scheme_risk_org": 0.875,
+            "org_scheme_risk_incident": 0.17,
+            "org_scheme_risk_org": 0.52
+          }
+        }
+      },
+      "leave_one_org_out": {
+        "incident": {
+          "min_max": {
+            "risk_incident": [
+              0.0476,
+              0.053
+            ],
+            "risk_org": [
+              0.0542,
+              0.0647
+            ],
+            "coverage_weighted": [
+              0.3525,
+              0.3841
+            ]
+          },
+          "without_largest_tp_org": {
+            "risk_incident": 0.0528,
+            "risk_org": 0.0599,
+            "coverage_weighted": 0.3674
+          }
+        },
+        "org": {
+          "min_max": {
+            "risk_incident": [
+              0.0428,
+              0.0501
+            ],
+            "risk_org": [
+              0.0485,
+              0.0599
+            ],
+            "coverage_weighted": [
+              0.3455,
+              0.3632
+            ]
+          },
+          "without_largest_tp_org": {
+            "risk_incident": 0.0501,
+            "risk_org": 0.0542,
+            "coverage_weighted": 0.3599
+          }
+        }
+      }
+    },
+    "qwen3": {
+      "allocations": {
+        "5_folds": {
+          "incident": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "org": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "org_minus_incident": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "share_of_allocations_risk_above_budget": {
+            "incident_scheme_risk_incident": 0.0,
+            "incident_scheme_risk_org": 0.0,
+            "org_scheme_risk_incident": 0.0,
+            "org_scheme_risk_org": 0.0
+          }
+        },
+        "2_folds": {
+          "incident": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "org": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "org_minus_incident": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "share_of_allocations_risk_above_budget": {
+            "incident_scheme_risk_incident": 0.0,
+            "incident_scheme_risk_org": 0.0,
+            "org_scheme_risk_incident": 0.0,
+            "org_scheme_risk_org": 0.0
+          }
+        }
+      },
+      "leave_one_org_out": {
+        "incident": {
+          "min_max": {
+            "risk_incident": [
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0
+            ]
+          },
+          "without_largest_tp_org": {
+            "risk_incident": 0.0,
+            "risk_org": 0.0,
+            "coverage_weighted": 0.0
+          }
+        },
+        "org": {
+          "min_max": {
+            "risk_incident": [
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0
+            ]
+          },
+          "without_largest_tp_org": {
+            "risk_incident": 0.0,
+            "risk_org": 0.0,
+            "coverage_weighted": 0.0
+          }
+        }
+      }
+    },
+    "gemma3": {
+      "allocations": {
+        "5_folds": {
+          "incident": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0575
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0308
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0407
+            ]
+          },
+          "org": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0576
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0339
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0407
+            ]
+          },
+          "org_minus_incident": {
+            "risk_incident": [
+              -0.0525,
+              0.0,
+              0.0475
+            ],
+            "risk_org": [
+              -0.0228,
+              0.0,
+              0.0311
+            ],
+            "coverage_weighted": [
+              -0.0326,
+              0.0,
+              0.0352
+            ]
+          },
+          "share_of_allocations_risk_above_budget": {
+            "incident_scheme_risk_incident": 0.12,
+            "incident_scheme_risk_org": 0.0,
+            "org_scheme_risk_incident": 0.08,
+            "org_scheme_risk_org": 0.005
+          }
+        },
+        "2_folds": {
+          "incident": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.075
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0503
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0744
+            ]
+          },
+          "org": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.075
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0505
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0739
+            ]
+          },
+          "org_minus_incident": {
+            "risk_incident": [
+              -0.0676,
+              0.0,
+              0.0625
+            ],
+            "risk_org": [
+              -0.0378,
+              0.0,
+              0.0459
+            ],
+            "coverage_weighted": [
+              -0.068,
+              0.0,
+              0.0632
+            ]
+          },
+          "share_of_allocations_risk_above_budget": {
+            "incident_scheme_risk_incident": 0.425,
+            "incident_scheme_risk_org": 0.03,
+            "org_scheme_risk_incident": 0.335,
+            "org_scheme_risk_org": 0.035
+          }
+        }
+      },
+      "leave_one_org_out": {
+        "incident": {
+          "min_max": {
+            "risk_incident": [
+              0.0,
+              0.0236
+            ],
+            "risk_org": [
+              0.0,
+              0.0258
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0238
+            ]
+          },
+          "without_largest_tp_org": {
+            "risk_incident": 0.0,
+            "risk_org": 0.0,
+            "coverage_weighted": 0.0
+          }
+        },
+        "org": {
+          "min_max": {
+            "risk_incident": [
+              0.0176,
+              0.0237
+            ],
+            "risk_org": [
+              0.0201,
+              0.0258
+            ],
+            "coverage_weighted": [
+              0.0202,
+              0.0243
+            ]
+          },
+          "without_largest_tp_org": {
+            "risk_incident": 0.0237,
+            "risk_org": 0.0258,
+            "coverage_weighted": 0.0239
+          }
+        }
+      }
+    },
+    "qwen3_guide_prompt": {
+      "allocations": {
+        "5_folds": {
+          "incident": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "org": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "org_minus_incident": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "share_of_allocations_risk_above_budget": {
+            "incident_scheme_risk_incident": 0.0,
+            "incident_scheme_risk_org": 0.0,
+            "org_scheme_risk_incident": 0.0,
+            "org_scheme_risk_org": 0.0
+          }
+        },
+        "2_folds": {
+          "incident": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "org": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "org_minus_incident": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "share_of_allocations_risk_above_budget": {
+            "incident_scheme_risk_incident": 0.0,
+            "incident_scheme_risk_org": 0.0,
+            "org_scheme_risk_incident": 0.0,
+            "org_scheme_risk_org": 0.0
+          }
+        }
+      },
+      "leave_one_org_out": {
+        "incident": {
+          "min_max": {
+            "risk_incident": [
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0
+            ]
+          },
+          "without_largest_tp_org": {
+            "risk_incident": 0.0,
+            "risk_org": 0.0,
+            "coverage_weighted": 0.0
+          }
+        },
+        "org": {
+          "min_max": {
+            "risk_incident": [
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0
+            ]
+          },
+          "without_largest_tp_org": {
+            "risk_incident": 0.0,
+            "risk_org": 0.0,
+            "coverage_weighted": 0.0
+          }
+        }
+      }
+    },
+    "gemma3_guide_prompt": {
+      "allocations": {
+        "5_folds": {
+          "incident": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "org": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "org_minus_incident": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "share_of_allocations_risk_above_budget": {
+            "incident_scheme_risk_incident": 0.005,
+            "incident_scheme_risk_org": 0.0,
+            "org_scheme_risk_incident": 0.005,
+            "org_scheme_risk_org": 0.0
+          }
+        },
+        "2_folds": {
+          "incident": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.085
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0603
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0776
+            ]
+          },
+          "org": {
+            "risk_incident": [
+              0.0,
+              0.0,
+              0.0826
+            ],
+            "risk_org": [
+              0.0,
+              0.0,
+              0.0607
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0,
+              0.0762
+            ]
+          },
+          "org_minus_incident": {
+            "risk_incident": [
+              -0.0801,
+              0.0,
+              0.0501
+            ],
+            "risk_org": [
+              -0.0503,
+              0.0,
+              0.0588
+            ],
+            "coverage_weighted": [
+              -0.0582,
+              0.0,
+              0.0629
+            ]
+          },
+          "share_of_allocations_risk_above_budget": {
+            "incident_scheme_risk_incident": 0.075,
+            "incident_scheme_risk_org": 0.075,
+            "org_scheme_risk_incident": 0.07,
+            "org_scheme_risk_org": 0.1
+          }
+        }
+      },
+      "leave_one_org_out": {
+        "incident": {
+          "min_max": {
+            "risk_incident": [
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0
+            ]
+          },
+          "without_largest_tp_org": {
+            "risk_incident": 0.0,
+            "risk_org": 0.0,
+            "coverage_weighted": 0.0
+          }
+        },
+        "org": {
+          "min_max": {
+            "risk_incident": [
+              0.0,
+              0.0
+            ],
+            "risk_org": [
+              0.0,
+              0.0
+            ],
+            "coverage_weighted": [
+              0.0,
+              0.0
+            ]
+          },
+          "without_largest_tp_org": {
+            "risk_incident": 0.0,
+            "risk_org": 0.0,
+            "coverage_weighted": 0.0
+          }
+        }
+      }
+    }
+  },
+  "structure": {
+    "orgs": 479,
+    "tp_bearing_orgs": 177,
+    "zero_tp_orgs": 302,
+    "incidents_in_zero_tp_orgs": 624,
+    "incidents_with_text_in_calibration_folds": 547,
+    "tp_with_text_in_calibration_folds": 179
+  }
+}

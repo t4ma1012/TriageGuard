@@ -1,0 +1,181 @@
+{
+  "status": "Saved results only; nothing was rerun. Reference evidence, not a replication of the RAID studies",
+  "labels": {
+    "tp_fp": "manual, from the authors",
+    "tp": 104,
+    "fp": 74,
+    "priority": "NOT manual: a fixed map of Wazuh rule.level (178/178 rows verified)"
+  },
+  "ids": {
+    "all": 178,
+    "llm_evaluated": 170,
+    "excluded_as_few_shot_examples": 8,
+    "excluded_tp": 4
+  },
+  "protocol_differences": [
+    "Qwen3: 4 fixed examples taken from the same 178, 8 candidate examples excluded, one pass on 170",
+    "SVM: out-of-fold predictions on all 178, 5 folds x 3 repeats; random folds share rules, group folds do not",
+    "Published Rieger LLMs were zero-shot on all 178 with other models: not comparable with this Qwen3 run"
+  ],
+  "results": {
+    "qwen3_rieger_main_machine1": {
+      "n": 170,
+      "tp": 100,
+      "fp": 70,
+      "missed_tp": 4,
+      "missed_tp_wilson95": [
+        0.04,
+        0.01566330399154762,
+        0.0983707143588792
+      ],
+      "false_alarms": 46,
+      "cleared_fp": 24,
+      "f1_tp": 0.7933884297520661,
+      "macro_f1": 0.6415921740597066,
+      "fallback": 0,
+      "priority_macro_f1": {
+        "rule_priority": 0.25449534161490683,
+        "triage_priority": 0.3094788775824854
+      }
+    },
+    "qwen3_rieger_hidden_machine1": {
+      "n": 170,
+      "tp": 100,
+      "fp": 70,
+      "missed_tp": 5,
+      "missed_tp_wilson95": [
+        0.05,
+        0.021543679154367973,
+        0.11175046923191914
+      ],
+      "false_alarms": 43,
+      "cleared_fp": 27,
+      "f1_tp": 0.7983193277310925,
+      "macro_f1": 0.6638655462184875,
+      "fallback": 0,
+      "priority_macro_f1": {
+        "rule_priority": 0.16368317265556528,
+        "triage_priority": 0.14634676333725527
+      }
+    },
+    "qwen3_rieger_main_machine2": {
+      "n": 170,
+      "tp": 100,
+      "fp": 70,
+      "missed_tp": 4,
+      "missed_tp_wilson95": [
+        0.04,
+        0.01566330399154762,
+        0.0983707143588792
+      ],
+      "false_alarms": 47,
+      "cleared_fp": 23,
+      "f1_tp": 0.7901234567901234,
+      "macro_f1": 0.6321751304569174,
+      "fallback": 0,
+      "priority_macro_f1": {
+        "rule_priority": 0.24943806791009088,
+        "triage_priority": 0.30735021869596174
+      }
+    },
+    "qwen3_rieger_hidden_machine2": {
+      "n": 170,
+      "tp": 100,
+      "fp": 70,
+      "missed_tp": 5,
+      "missed_tp_wilson95": [
+        0.05,
+        0.021543679154367973,
+        0.11175046923191914
+      ],
+      "false_alarms": 45,
+      "cleared_fp": 25,
+      "f1_tp": 0.7916666666666666,
+      "macro_f1": 0.6458333333333333,
+      "fallback": 0,
+      "priority_macro_f1": {
+        "rule_priority": 0.15703512192095598,
+        "triage_priority": 0.1407576080017025
+      }
+    },
+    "svm_cv_random_178": {
+      "repeats": 3,
+      "n": 178,
+      "tp": 104,
+      "fp": 74,
+      "missed_tp": [
+        9,
+        11,
+        5
+      ],
+      "false_alarms": [
+        7,
+        7,
+        7
+      ],
+      "f1_tp": 0.9256506486089581,
+      "macro_f1": 0.9116120742844518
+    },
+    "svm_cv_random_same_170": {
+      "repeats": 3,
+      "n": 170,
+      "tp": 100,
+      "fp": 70,
+      "missed_tp": [
+        7,
+        10,
+        4
+      ],
+      "false_alarms": [
+        7,
+        7,
+        7
+      ],
+      "f1_tp": 0.9298394638793729,
+      "macro_f1": 0.91505755032568
+    },
+    "svm_cv_group_178": {
+      "repeats": 3,
+      "n": 178,
+      "tp": 104,
+      "fp": 74,
+      "missed_tp": [
+        17,
+        19,
+        13
+      ],
+      "false_alarms": [
+        20,
+        18,
+        16
+      ],
+      "f1_tp": 0.8361532767055125,
+      "macro_f1": 0.800827544778738
+    },
+    "svm_cv_group_same_170": {
+      "repeats": 3,
+      "n": 170,
+      "tp": 100,
+      "fp": 70,
+      "missed_tp": [
+        14,
+        16,
+        12
+      ],
+      "false_alarms": [
+        19,
+        18,
+        15
+      ],
+      "f1_tp": 0.8459008774841199,
+      "macro_f1": 0.8083001807404848
+    }
+  },
+  "saved_metrics_table_reproduced": true,
+  "input_sha256": {
+    "results/llm/rieger/rieger_main.jsonl": "07d9c0304da7182433a7713f0bccfe6f703c9ab8117d9bdb73057ff666eacf73",
+    "results/llm/rieger/rieger_hidden.jsonl": "ae7af289e87ab1dbd371daadb01ef01a7b437e2e2604e1d08f87bb836aa24aa3",
+    "results/machine2/llm/rieger/rieger_main.jsonl": "aa90788365301a05d9c4cd2c038840cf6a0da58651c79b7900d11bea79807670",
+    "results/machine2/llm/rieger/rieger_hidden.jsonl": "b6e663effd258671446b294fcf9d7f3e829b40a1c82cc897b5a6f8ce953bb141"
+  }
+}

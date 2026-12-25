@@ -1,0 +1,358 @@
+{
+  "status": "Exploratory: the benchmark and this 400-alert test were opened before; test outcomes of `full` and `no_both` (default) were already seen. Frozen before scoring this calibration set or the arms no_attack_type and no_kill_chain.",
+  "source": {
+    "commit": "42a84889fda912ca432c994924a1ccd4b9df6274",
+    "sha256": "33f95305d1c42f8e615e4f94066119570859dee7eb086dff7c2273536c932ea3"
+  },
+  "base_protocols": {
+    "configs/secbench_protocol.json": "ce4b1f222a78552a35bb64f50e4c779dc3c1f0b0d16ef387e08763c0da20e69a",
+    "configs/secbench_followup_protocol.json": "df8aee048f76dc86cf8295dbaab5983517c80f7ee791aba834eb62f8ac83d792"
+  },
+  "seeds": {
+    "split_and_svm": 42,
+    "qwen": 0,
+    "bootstrap": 42
+  },
+  "model": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "options": {
+      "temperature": 0.0,
+      "seed": 0,
+      "num_ctx": 8192,
+      "num_thread": 8,
+      "num_predict": 256,
+      "think": false
+    },
+    "system_prompt": "configs/prompts/system.txt",
+    "system_sha256": "ad5a8c4d413630ebac6455f8aa20effb5e3a4a860dd7cf86fb463eb890f59ca0",
+    "schema_sha256": "3bafae80b33dcad843813bb68b112cc905f22f6c4443b1216c6f21ad64007dd0"
+  },
+  "svm": "TF-IDF(1,2) min_df=2 sublinear + LinearSVC C=1 balanced; refit per arm on fit templates of the target",
+  "arms": {
+    "full": {
+      "removed_lines": []
+    },
+    "no_attack_type": {
+      "removed_lines": [
+        "data.alert.category:"
+      ]
+    },
+    "no_kill_chain": {
+      "removed_lines": [
+        "rule.groups:"
+      ]
+    },
+    "no_both": {
+      "removed_lines": [
+        "data.alert.category:",
+        "rule.groups:"
+      ]
+    }
+  },
+  "representation": "src.secbench.features allowlist, line order unchanged; an arm only deletes lines",
+  "parts": {
+    "test": {
+      "rows": 400,
+      "attack": 209,
+      "ids_sha256": "484d7a44383cbf10ba93c1b123f08aef7038b447b09e721baee2851a04b2d68e",
+      "templates": 87,
+      "attack_templates": 60,
+      "unique_tuples": {
+        "full": 296,
+        "no_attack_type": 296,
+        "no_kill_chain": 296,
+        "no_both": 296
+      },
+      "rows_repeating_an_earlier_tuple": 104,
+      "attack_rows_repeating_an_earlier_tuple": 12,
+      "all_alerts": {
+        "rows": 400,
+        "groups": 87,
+        "effective_groups": 27.6529554096094,
+        "largest_share": 0.1025
+      },
+      "attack_alerts": {
+        "rows": 209,
+        "groups": 60,
+        "effective_groups": 14.420931000330143,
+        "largest_share": 0.1674641148325359
+      },
+      "attack_template_sizes": [
+        35,
+        26,
+        26,
+        8,
+        6,
+        6,
+        6,
+        6,
+        6,
+        5,
+        5,
+        5,
+        5,
+        4,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "cal": {
+      "rows": 704,
+      "attack": 445,
+      "ids_sha256": "440003134c0adbbde285416f3b208249af684721f3bf0799f125cf48304ef947",
+      "templates": 34,
+      "attack_templates": 32,
+      "unique_tuples": {
+        "full": 272,
+        "no_attack_type": 272,
+        "no_kill_chain": 272,
+        "no_both": 272
+      },
+      "rows_repeating_an_earlier_tuple": 432,
+      "attack_rows_repeating_an_earlier_tuple": 201,
+      "all_alerts": {
+        "rows": 704,
+        "groups": 34,
+        "effective_groups": 4.221097995128349,
+        "largest_share": 0.43607954545454547
+      },
+      "attack_alerts": {
+        "rows": 445,
+        "groups": 32,
+        "effective_groups": 2.2838936624185457,
+        "largest_share": 0.6561797752808989
+      },
+      "attack_template_sizes": [
+        292,
+        22,
+        17,
+        12,
+        11,
+        7,
+        7,
+        6,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "fit": {
+      "rows": 4480,
+      "attack": 408,
+      "ids_sha256": "86c1c2992fe4b89fe0b4eea69674b0c4a1b62e4175aa5c45b98d809ea40e5662",
+      "templates": 35,
+      "attack_templates": 33,
+      "unique_tuples": {
+        "full": 467,
+        "no_attack_type": 467,
+        "no_kill_chain": 467,
+        "no_both": 467
+      },
+      "rows_repeating_an_earlier_tuple": 4013,
+      "attack_rows_repeating_an_earlier_tuple": 98,
+      "all_alerts": {
+        "rows": 4480,
+        "groups": 35,
+        "effective_groups": 1.7860813728507159,
+        "largest_share": 0.7395089285714286
+      },
+      "attack_alerts": {
+        "rows": 408,
+        "groups": 33,
+        "effective_groups": 5.305118235706546,
+        "largest_share": 0.3946078431372549
+      },
+      "attack_template_sizes": [
+        161,
+        47,
+        40,
+        29,
+        11,
+        10,
+        10,
+        8,
+        7,
+        7,
+        6,
+        6,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "excluded_rows_sharing_a_tuple_with_another_part": {
+    "cal": 0,
+    "fit": 0
+  },
+  "requests_sha256": {
+    "test_full": "d98295cf0b1bbd418c0a26ed2f29cf03ed1031ea437db9a37805f6ce51e8778c",
+    "test_no_attack_type": "d6de29d54ef27fe8bb4bc62093a47742d0862df9bd7a6a9a5aa0326010f5e804",
+    "test_no_kill_chain": "cf15d72468dceb643bdc7e087770095407538404b980f1b1bd56b5fce0bd3c12",
+    "test_no_both": "789e29625cf65efc8dd937555b77900db675b924fe170113de9135bcb061b04a",
+    "cal_full": "0aff62271bc67932421995217d0d91d6544540b3f5d560613e44fb877aeeab24",
+    "cal_no_attack_type": "7c3c8d3b85965b2fc427616677192cf91adbd8f6fa6aca79851bd9f6e3431d5c",
+    "cal_no_kill_chain": "9ac59431a901e3e9615f88d4ce19c4325ef1517886e488807b2552d174bee529",
+    "cal_no_both": "2ae01dad11f6d90ffb07fb1410045aed54357062135f11baa06a5c881edb9928"
+  },
+  "calibration": {
+    "rows": "all eligible rows of the calibration templates, original multiplicities; equal prompts share one cached computation but each alert counts once",
+    "risk": "closed Attack alerts / all Attack alerts",
+    "budget": 0.05,
+    "max_closed_attacks": 22,
+    "rule": "per arm and model: largest threshold whose empirical calibration risk <= budget; else always review. The budget is never relaxed",
+    "scores": "SVM: close if margin < t. Qwen3: close only a valid not-attack answer with confidence >= t",
+    "meaning": "empirical target on calibration alerts, NOT a guarantee for new alerts or templates"
+  },
+  "guarantee_feasibility": {
+    "unit": "Attack-bearing template (alerts in a template are dependent); templates assumed independent and exchangeable, which the data cannot verify",
+    "method": "fixed sequence from strictest threshold, one-sided 5% exact binomial test of 'share of Attack-bearing templates with any closed Attack > 5%'; stops at first non-rejection",
+    "attack_templates": 32,
+    "templates_needed_with_zero_miss": 59,
+    "best_possible_p_value": 0.19371148445850087,
+    "outcome": "No step can reject even with zero misses, so no certified threshold exists and none is searched. An alert-weighted guarantee would additionally need a bound on template size"
+  },
+  "failure": "invalid or missing Qwen3 answer goes to review and is counted",
+  "estimands": {
+    "per_arm": [
+      "coverage = closed/400",
+      "closed Attack / 209"
+    ],
+    "effects": {
+      "remove_attack_type": [
+        -1,
+        1,
+        0,
+        0
+      ],
+      "remove_kill_chain": [
+        -1,
+        0,
+        1,
+        0
+      ],
+      "remove_both": [
+        -1,
+        0,
+        0,
+        1
+      ],
+      "interaction": [
+        1,
+        -1,
+        -1,
+        1
+      ]
+    },
+    "effect_weights_over": [
+      "full",
+      "no_attack_type",
+      "no_kill_chain",
+      "no_both"
+    ],
+    "scale": "additive difference of proportions, same 400 ids",
+    "rules": {
+      "default": "SVM margin < 0; Qwen3 valid not-attack",
+      "calibrated": "own threshold of each arm"
+    }
+  },
+  "intervals": {
+    "unit": "rule template, paired",
+    "draws": 50000,
+    "pointwise": "95% percentile",
+    "family": "Bonferroni over 32 contrasts = 4 effects x 2 models x 2 rules x 2 metrics",
+    "power": "report adjusted-interval width and approximate 80%-power detectable effect; an interval containing 0 is not evidence of no effect",
+    "conditional_on": "SVM fit and thresholds; not on organisations"
+  },
+  "sensitivity": "leave one calibration template out, re-select the threshold, count test closures",
+  "replay": "12 previously cached prompts are sent again to check that the cache matches the model now",
+  "code_sha256": {
+    "src/secbench_alert5.py": "c908c514a84ec5e1c7506c3ab3c52d9d5d2a56bf830d726f60314aadaf5d35d4",
+    "src/secbench_followup.py": "007368314b195d4877b441556d0aace476fded95a4881f3a06551445e94ff359",
+    "src/secbench.py": "69adb8b68f4a313c77368f7483059aa8d5e9400d36e03965545c88307e255da7"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "status": "EXPLORATORY re-use of the opened 1,200. Known before this freeze: all labels, every arm's pooled risk/coverage curve and default decisions (results/guide_raid/retro.json: no LLM confidence level closes anything with an organisation upper bound <= 5%), and TP counts per organisation. Not known: any organisation-disjoint calibrated result or any comparison of the two voting schemes. This is not an independent test and supports no deployment or generalisation claim.",
+  "data": {
+    "incidents": 1200,
+    "tp": 400,
+    "orgs": 479,
+    "ids_sha256": "2536fe28a8bf3fa5a6221a72f0e95c229b7e735cd030638db760bff833f2e143",
+    "manifest_files": {
+      "eval": "f835e39312ec605d2e727cbf37363f8da133ff74f449771da177a2a482de5262",
+      "train": "a2e651545691c175973ad902274a874f4bf1c97ae81e87535da014ef9692cbe1",
+      "fewshot": "35f9219e0c8f029616a52981ee17ae7f4315816f5dcfdc2754d61fe6273e6706"
+    },
+    "never_opened": "raw GUIDE CSVs, hence also the 81 unused TP and their holdout",
+    "predictions": {
+      "qwen3": {
+        "model": "qwen3:8b",
+        "predictions": 1200,
+        "key_mismatches": 0,
+        "keys_in_cache": 1200,
+        "distinct_keys": 561,
+        "fallback": 0,
+        "sha256": "d8797d18a9a5e1b7b5f8d8ce8d5a2379a76efdb11f5e343d3292942dba7d9be9"
+      },
+      "qwen3_guide_prompt": {
+        "model": "qwen3:8b",
+        "predictions": 1200,
+        "key_mismatches": 0,
+        "keys_in_cache": 1200,
+        "distinct_keys": 561,
+        "fallback": 0,
+        "sha256": "ddf66d76d3dfd74e95058ec2f43cc81e89eaa4263a334020e2bcc791d098cac3"
+      },
+      "gemma3": {
+        "model": "gemma3:4b",
+        "predictions": 1200,
+        "key_mismatches": 0,
+        "keys_in_cache": 1200,
+        "distinct_keys": 561,
+        "fallback": 0,
+        "sha256": "99fad66f5b82b1096fd3a57711d50e8ce1b80f5cecc58c1f38e4147908282810"
+      },
+      "gemma3_guide_prompt": {
+        "model": "gemma3:4b",
+        "predictions": 1200,
+        "key_mismatches": 0,
+        "keys_in_cache": 1200,
+        "distinct_keys": 561,
+        "fallback": 0,
+        "sha256": "b8f4ad42e69deb04d4d39fc681c8853e7db7bf8741a12713367fb5be571b9ba5"
+      },
+      "svm_refit_mismatches": 0,
+      "incidents_with_text_in_svm_train": 846,
+      "incidents_from_svm_train_orgs": 1066
+    },
+    "overlap_with_fitting": {
+      "org_in_svm_train": {
+        "incidents": 1066,
+        "tp": 353,
+        "orgs": 357,
+        "tp_bearing_orgs": 132
+      },
+      "text_in_svm_train": {
+        "incidents": 846,
+        "tp": 305,
+        "orgs": 348,
+        "tp_bearing_orgs": 132
+      },
+      "org_in_fewshot_pool": {
+        "incidents": 537,
+        "tp": 200,
+        "orgs": 93,
+        "tp_bearing_orgs": 44
+      },
+      "org_in_prompt_examples": {
+        "incidents": 23,
+        "tp": 1,
+        "orgs": 3,
+        "tp_bearing_orgs": 1
+      },
+      "text_in_prompt_examples": {
+        "incidents": 10,
+        "tp": 3,
+        "orgs": 6,
+        "tp_bearing_orgs": 1
+      }
+    },
+    "tp_per_org": {
+      "orgs": 177,
+      "total": 400,
+      "largest": 21,
+      "orgs_with_one": 120,
+      "top1_share": 0.0525,
+      "top5_share": 0.205,
+      "top10_share": 0.3425,
+      "effective_orgs": 60.33182503770739
+    }
+  },
+  "arms": {
+    "primary": [
+      "svm",
+      "qwen3",
+      "gemma3"
+    ],
+    "secondary": [
+      "qwen3_guide_prompt",
+      "gemma3_guide_prompt"
+    ],
+    "scores": "higher = close first. SVM: -margin, only if margin < 0. LLM: confidence, only if a valid not-TP answer"
+  },
+  "allocation": {
+    "design": "5-fold cross-fitting; an organisation is in one fold; threshold for a fold is chosen on the other folds, so calibration and evaluation organisations are always disjoint",
+    "rule": "SHA-256('42|org') order, round-robin, separately for TP-bearing and zero-TP organisations",
+    "assignment_sha256": "b78f23b52dcc1e460d74e533eecd2dc967a498305e5ed1ae4a223b58568d585f",
+    "folds": [
+      {
+        "incidents": 222,
+        "tp": 61,
+        "orgs": 97,
+        "tp_bearing_orgs": 36
+      },
+      {
+        "incidents": 172,
+        "tp": 45,
+        "orgs": 97,
+        "tp_bearing_orgs": 36
+      },
+      {
+        "incidents": 297,
+        "tp": 87,
+        "orgs": 95,
+        "tp_bearing_orgs": 35
+      },
+      {
+        "incidents": 250,
+        "tp": 95,
+        "orgs": 95,
+        "tp_bearing_orgs": 35
+      },
+      {
+        "incidents": 259,
+        "tp": 112,
+        "orgs": 95,
+        "tp_bearing_orgs": 35
+      }
+    ],
+    "not_removed": "SVM fit overlap (see overlap_with_fitting) and texts shared by different organisations"
+  },
+  "schemes": {
+    "incident": "calibration risk = closed TP / TP; one vote per TP incident",
+    "org": "calibration risk = mean over TP-bearing organisations of closed TP / TP; one vote per organisation, split equally over its TP"
+  },
+  "rule": {
+    "budget": 0.05,
+    "threshold": "deepest score observed in calibration whose empirical risk <= budget; close if score >= threshold",
+    "ties": "incidents with the same score are closed or reviewed together; never split",
+    "sparse": "fewer than 20 voting units in calibration: always review",
+    "none": "no level within budget: always review; the budget is never relaxed",
+    "missing": "missing or fallback prediction: review, counted",
+    "zero_tp_orgs": "cast no calibration vote under either scheme and are not in any risk denominator; they count in coverage and as bootstrap clusters",
+    "meaning": "empirical target, not a guarantee"
+  },
+  "estimands": {
+    "risk_incident": "closed TP / 400 TP. All TP share one sampling weight (156.35), so this equal-incident risk is also the design-weighted risk for labelled TP incidents of GUIDE Test",
+    "risk_org": "mean over the sampled TP-bearing organisations. NOT design-weighted: incidents, not organisations, were sampled, so large organisations are over-represented relative to all TP-bearing organisations; correcting that needs population counts per organisation, which are deliberately not read",
+    "coverage_weighted": "closed / all incidents with grade sampling weights (population mix of TP/FP/BP)",
+    "coverage_sample": "closed / 1200, unweighted, descriptive"
+  },
+  "comparisons": {
+    "primary": "org scheme minus incident scheme, same incidents and predictions: 3 arms x ['risk_incident', 'risk_org', 'coverage_weighted']",
+    "family": 9,
+    "adjustment": "Bonferroni intervals",
+    "vacuous": "flagged when both schemes close nothing"
+  },
+  "intervals": {
+    "unit": "organisation, all organisations resampled, paired across schemes and arms",
+    "draws": 10000,
+    "seed": 42,
+    "primary": "threshold choice repeated in every draw (fold membership kept, copies stay together)",
+    "secondary": "thresholds held fixed",
+    "method": "percentile"
+  },
+  "sensitivity": [
+    "200 other hash allocations (seeds 1..200), 5 and 2 folds",
+    "leave one TP-bearing organisation out, full procedure",
+    "same decisions on subsets: organisations absent from SVM training, texts absent from SVM training, texts absent from the calibration folds, organisations absent from the few-shot pool"
+  ],
+  "code_sha256": {
+    "src/guide_orgvote.py": "76b4a9f4707b4779eba858801e4f5af5b2aca64522049a1a5ed707e50e3a7b65",
+    "src/guide_raid.py": "6848fcc7c4bfd994f6a3134cfd68aee380a3e6da115f47217038d694ef84630a"
+  }
+}

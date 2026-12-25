@@ -1,0 +1,1651 @@
+{
+  "status": "EXPLORATORY; opened benchmark; not pooled with GUIDE",
+  "protocol_sha256": "d1a0ddce15b6d52594e5525df451e0994fcaeefbfb1ea9390ecc636e2a138df3",
+  "llm": {
+    "test_full": {
+      "rows": 400,
+      "distinct_prompts": 296,
+      "valid": 400,
+      "valid_first": 400,
+      "fallback_to_review": 0,
+      "attempts": 400,
+      "rows_from_cache": 104,
+      "answers": {
+        "not_attack_0.7": 31,
+        "not_attack_0.8": 107,
+        "not_attack_0.9": 6,
+        "attack_0.7": 17,
+        "attack_0.8": 118,
+        "attack_0.9": 47,
+        "attack_0.95": 74
+      }
+    },
+    "test_no_attack_type": {
+      "rows": 400,
+      "distinct_prompts": 296,
+      "valid": 400,
+      "valid_first": 400,
+      "fallback_to_review": 0,
+      "attempts": 400,
+      "rows_from_cache": 104,
+      "answers": {
+        "not_attack_0.6": 2,
+        "not_attack_0.7": 50,
+        "not_attack_0.8": 78,
+        "attack_0.7": 13,
+        "attack_0.8": 169,
+        "attack_0.9": 18,
+        "attack_0.95": 70
+      }
+    },
+    "test_no_kill_chain": {
+      "rows": 400,
+      "distinct_prompts": 296,
+      "valid": 400,
+      "valid_first": 400,
+      "fallback_to_review": 0,
+      "attempts": 400,
+      "rows_from_cache": 104,
+      "answers": {
+        "not_attack_0.7": 6,
+        "not_attack_0.8": 171,
+        "not_attack_0.9": 8,
+        "attack_0.7": 8,
+        "attack_0.8": 85,
+        "attack_0.9": 41,
+        "attack_0.95": 81
+      }
+    },
+    "test_no_both": {
+      "rows": 400,
+      "distinct_prompts": 296,
+      "valid": 400,
+      "valid_first": 400,
+      "fallback_to_review": 0,
+      "attempts": 400,
+      "rows_from_cache": 104,
+      "answers": {
+        "not_attack_0.7": 16,
+        "not_attack_0.8": 147,
+        "not_attack_0.9": 4,
+        "attack_0.7": 27,
+        "attack_0.8": 117,
+        "attack_0.9": 15,
+        "attack_0.95": 74
+      }
+    },
+    "cal_full": {
+      "rows": 704,
+      "distinct_prompts": 272,
+      "valid": 704,
+      "valid_first": 704,
+      "fallback_to_review": 0,
+      "attempts": 704,
+      "rows_from_cache": 432,
+      "answers": {
+        "not_attack_0.7": 6,
+        "not_attack_0.8": 304,
+        "not_attack_0.9": 7,
+        "attack_0.8": 325,
+        "attack_0.9": 9,
+        "attack_0.95": 53
+      }
+    },
+    "cal_no_attack_type": {
+      "rows": 704,
+      "distinct_prompts": 272,
+      "valid": 704,
+      "valid_first": 704,
+      "fallback_to_review": 0,
+      "attempts": 704,
+      "rows_from_cache": 432,
+      "answers": {
+        "not_attack_0.6": 1,
+        "not_attack_0.7": 21,
+        "not_attack_0.8": 363,
+        "not_attack_0.9": 13,
+        "attack_0.8": 240,
+        "attack_0.9": 20,
+        "attack_0.95": 46
+      }
+    },
+    "cal_no_kill_chain": {
+      "rows": 704,
+      "distinct_prompts": 272,
+      "valid": 704,
+      "valid_first": 704,
+      "fallback_to_review": 0,
+      "attempts": 704,
+      "rows_from_cache": 432,
+      "answers": {
+        "not_attack_0.7": 3,
+        "not_attack_0.8": 275,
+        "not_attack_0.9": 68,
+        "attack_0.7": 2,
+        "attack_0.8": 279,
+        "attack_0.9": 20,
+        "attack_0.95": 57
+      }
+    },
+    "cal_no_both": {
+      "rows": 704,
+      "distinct_prompts": 272,
+      "valid": 704,
+      "valid_first": 704,
+      "fallback_to_review": 0,
+      "attempts": 704,
+      "rows_from_cache": 432,
+      "answers": {
+        "not_attack_0.7": 19,
+        "not_attack_0.8": 483,
+        "not_attack_0.9": 85,
+        "attack_0.7": 1,
+        "attack_0.8": 60,
+        "attack_0.9": 3,
+        "attack_0.95": 53
+      }
+    }
+  },
+  "timing": {
+    "model_calls_scored": 2272,
+    "rows": 4416,
+    "rows_from_cache": 2144,
+    "warm_ups": [
+      {
+        "at": 1798155675.3424115,
+        "event": "warm_up",
+        "wall_s": 26.398926064997795,
+        "load_s": 13.190491194,
+        "size_vram": 0,
+        "ollama": "0.40.17",
+        "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+        "details": {
+          "parent_model": "dhiltgen/gemma3:4b-it-q4_K_M-llamacpp",
+          "format": "gguf",
+          "family": "gemma3",
+          "families": [
+            "gemma3",
+            "clip"
+          ],
+          "parameter_size": "3.9B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 131072,
+          "embedding_length": 2560,
+          "runner": "llamacpp"
+        }
+      }
+    ],
+    "replays": 12,
+    "call_wall_s": {
+      "total": 19397.007183612892,
+      "median": 8.318648305998067,
+      "p95": 10.213325420702313,
+      "max": 20.608799314999487
+    },
+    "prompt_tokens_median": 446.0,
+    "completion_tokens_median": 57.0
+  },
+  "replay": [
+    {
+      "key": "fb7de85da36281529f79bd6297e3caf4f407596714925cb2aaff1e17dddf95a4",
+      "same_text": true,
+      "same_decision": true
+    },
+    {
+      "key": "7f032a2575154ad291a78cc7b383fa328ced6c2e04fc7ba99db2efe6d5f7c595",
+      "same_text": true,
+      "same_decision": true
+    },
+    {
+      "key": "a23d3effbe932949dceb86decd467cbcd7582c1578391d5ad2c25d1e0794a85f",
+      "same_text": true,
+      "same_decision": true
+    },
+    {
+      "key": "137164eabeb557570800d351c051219ef4a461c1c87fe5ca4e70de562c2a8a03",
+      "same_text": true,
+      "same_decision": true
+    },
+    {
+      "key": "2e004b285a84570ebcbacd4b9098f78467160cd5b926e17716ca58892af3ed42",
+      "same_text": true,
+      "same_decision": true
+    },
+    {
+      "key": "b47b993ff048bb993453bcb5041c801c961bc5e9fd8e59d93560677e6b65bd91",
+      "same_text": true,
+      "same_decision": true
+    },
+    {
+      "key": "e7e9620c3a64755011ad95b3c1129a5d59daf3b68ec6068a15e3c8f5bc01050b",
+      "same_text": true,
+      "same_decision": true
+    },
+    {
+      "key": "b47002a6077b13cf102abdb86d32f39a8568e0b2fa88ae84a28d5df679e6ccf4",
+      "same_text": true,
+      "same_decision": true
+    },
+    {
+      "key": "b9432e838cd809a24ceaa2cf9e34484a0353f8cf1ef76b81f411f3dc7c419f59",
+      "same_text": true,
+      "same_decision": true
+    },
+    {
+      "key": "ba63e83b276e8f6e2b69f348f07bf362adb3789d7e0c2cd9f8fae41b6eb81c24",
+      "same_text": true,
+      "same_decision": true
+    },
+    {
+      "key": "2cce3ea855c6b3bfceb260ea0b91178e9ba4f89b3d8649b985a9e2e1088ab3f9",
+      "same_text": true,
+      "same_decision": true
+    },
+    {
+      "key": "32435f2db4f86a1f32bb38c2cbb5ddda1ec69cd785e275cd2bb4fde4d1b4a14d",
+      "same_text": true,
+      "same_decision": true
+    }
+  ],
+  "calibration": {
+    "full": {
+      "threshold": -0.8500000000000001,
+      "always_review": false,
+      "n": 704,
+      "closed": 7,
+      "attacks": 445,
+      "attacks_closed": 0,
+      "attack_templates": 32,
+      "attack_templates_with_miss": 0,
+      "upper95_template_any_miss": 0.08936819898626479
+    },
+    "no_attack_type": {
+      "threshold": -0.8500000000000001,
+      "always_review": false,
+      "n": 704,
+      "closed": 13,
+      "attacks": 445,
+      "attacks_closed": 0,
+      "attack_templates": 32,
+      "attack_templates_with_miss": 0,
+      "upper95_template_any_miss": 0.08936819898626479
+    },
+    "no_kill_chain": {
+      "threshold": -0.8500000000000001,
+      "always_review": false,
+      "n": 704,
+      "closed": 68,
+      "attacks": 445,
+      "attacks_closed": 3,
+      "attack_templates": 32,
+      "attack_templates_with_miss": 1,
+      "upper95_template_any_miss": 0.13984946027422604
+    },
+    "no_both": {
+      "threshold": -0.8500000000000001,
+      "always_review": false,
+      "n": 704,
+      "closed": 85,
+      "attacks": 445,
+      "attacks_closed": 18,
+      "attack_templates": 32,
+      "attack_templates_with_miss": 3,
+      "upper95_template_any_miss": 0.2248161085892258
+    }
+  },
+  "calibration_arms": {
+    "gemma3_calibrated_full": {
+      "n": 704,
+      "closed": 7,
+      "coverage": 0.009943181818181818,
+      "reviewed": 697,
+      "attacks": 445,
+      "attacks_closed": 0,
+      "false_closure_rate": 0.0,
+      "attack_recall": 1.0,
+      "macro_f1": 0.41598303991151253,
+      "coverage_ci95": [
+        0.0,
+        0.0559
+      ],
+      "attack_recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.2151,
+        0.6681
+      ],
+      "attack_templates": 32,
+      "attack_templates_with_miss": 0,
+      "upper95_template_any_miss": 0.08936819898626479
+    },
+    "gemma3_default_full": {
+      "n": 704,
+      "closed": 317,
+      "coverage": 0.4502840909090909,
+      "reviewed": 387,
+      "attacks": 445,
+      "attacks_closed": 147,
+      "false_closure_rate": 0.3303370786516854,
+      "attack_recall": 0.6696629213483146,
+      "macro_f1": 0.6533119658119658,
+      "coverage_ci95": [
+        0.2022,
+        0.782
+      ],
+      "attack_recall_ci95": [
+        0.5035,
+        0.7955
+      ],
+      "macro_f1_ci95": [
+        0.3651,
+        0.8252
+      ],
+      "attack_templates": 32,
+      "attack_templates_with_miss": 13,
+      "upper95_template_any_miss": 0.5665126270105421
+    },
+    "gemma3_calibrated_no_attack_type": {
+      "n": 704,
+      "closed": 13,
+      "coverage": 0.018465909090909092,
+      "reviewed": 691,
+      "attacks": 445,
+      "attacks_closed": 0,
+      "false_closure_rate": 0.0,
+      "attack_recall": 1.0,
+      "macro_f1": 0.4395194697597349,
+      "coverage_ci95": [
+        0.0,
+        0.0326
+      ],
+      "attack_recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.2066,
+        0.7374
+      ],
+      "attack_templates": 32,
+      "attack_templates_with_miss": 0,
+      "upper95_template_any_miss": 0.08936819898626479
+    },
+    "gemma3_default_no_attack_type": {
+      "n": 704,
+      "closed": 398,
+      "coverage": 0.5653409090909091,
+      "reviewed": 306,
+      "attacks": 445,
+      "attacks_closed": 187,
+      "false_closure_rate": 0.4202247191011236,
+      "attack_recall": 0.5797752808988764,
+      "macro_f1": 0.6646987172861349,
+      "coverage_ci95": [
+        0.3968,
+        0.7925
+      ],
+      "attack_recall_ci95": [
+        0.4841,
+        0.746
+      ],
+      "macro_f1_ci95": [
+        0.4632,
+        0.8086
+      ],
+      "attack_templates": 32,
+      "attack_templates_with_miss": 16,
+      "upper95_template_any_miss": 0.6558514220577163
+    },
+    "gemma3_calibrated_no_kill_chain": {
+      "n": 704,
+      "closed": 68,
+      "coverage": 0.09659090909090909,
+      "reviewed": 636,
+      "attacks": 445,
+      "attacks_closed": 3,
+      "false_closure_rate": 0.006741573033707865,
+      "attack_recall": 0.9932584269662922,
+      "macro_f1": 0.6076574244597397,
+      "coverage_ci95": [
+        0.0,
+        0.3797
+      ],
+      "attack_recall_ci95": [
+        0.9505,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.2833,
+        0.942
+      ],
+      "attack_templates": 32,
+      "attack_templates_with_miss": 1,
+      "upper95_template_any_miss": 0.13984946027422604
+    },
+    "gemma3_default_no_kill_chain": {
+      "n": 704,
+      "closed": 346,
+      "coverage": 0.4914772727272727,
+      "reviewed": 358,
+      "attacks": 445,
+      "attacks_closed": 177,
+      "false_closure_rate": 0.39775280898876403,
+      "attack_recall": 0.6022471910112359,
+      "macro_f1": 0.613087286312691,
+      "coverage_ci95": [
+        0.1356,
+        0.7395
+      ],
+      "attack_recall_ci95": [
+        0.5299,
+        0.8973
+      ],
+      "macro_f1_ci95": [
+        0.3612,
+        0.8753
+      ],
+      "attack_templates": 32,
+      "attack_templates_with_miss": 10,
+      "upper95_template_any_miss": 0.4721404392976967
+    },
+    "gemma3_calibrated_no_both": {
+      "n": 704,
+      "closed": 85,
+      "coverage": 0.12073863636363637,
+      "reviewed": 619,
+      "attacks": 445,
+      "attacks_closed": 18,
+      "false_closure_rate": 0.04044943820224719,
+      "attack_recall": 0.9595505617977528,
+      "macro_f1": 0.5960832313341493,
+      "coverage_ci95": [
+        0.0118,
+        0.2741
+      ],
+      "attack_recall_ci95": [
+        0.9496,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.3399,
+        0.7986
+      ],
+      "attack_templates": 32,
+      "attack_templates_with_miss": 3,
+      "upper95_template_any_miss": 0.2248161085892258
+    },
+    "gemma3_default_no_both": {
+      "n": 704,
+      "closed": 587,
+      "coverage": 0.8338068181818182,
+      "reviewed": 117,
+      "attacks": 445,
+      "attacks_closed": 331,
+      "false_closure_rate": 0.7438202247191011,
+      "attack_recall": 0.25617977528089886,
+      "macro_f1": 0.5054474479022067,
+      "coverage_ci95": [
+        0.5884,
+        0.8901
+      ],
+      "attack_recall_ci95": [
+        0.1601,
+        0.6828
+      ],
+      "macro_f1_ci95": [
+        0.2684,
+        0.8479
+      ],
+      "attack_templates": 32,
+      "attack_templates_with_miss": 14,
+      "upper95_template_any_miss": 0.5968316155208788
+    }
+  },
+  "test_arms": {
+    "gemma3_default_full": {
+      "n": 400,
+      "closed": 144,
+      "coverage": 0.36,
+      "reviewed": 256,
+      "attacks": 209,
+      "attacks_closed": 60,
+      "false_closure_rate": 0.28708133971291866,
+      "attack_recall": 0.7129186602870814,
+      "macro_f1": 0.5711763761835982,
+      "coverage_ci95": [
+        0.2548,
+        0.4658
+      ],
+      "attack_recall_ci95": [
+        0.5909,
+        0.8229
+      ],
+      "macro_f1_ci95": [
+        0.4588,
+        0.6764
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 24,
+      "upper95_template_any_miss": 0.514350874264025
+    },
+    "gemma3_calibrated_full": {
+      "n": 400,
+      "closed": 6,
+      "coverage": 0.015,
+      "reviewed": 394,
+      "attacks": 209,
+      "attacks_closed": 0,
+      "false_closure_rate": 0.0,
+      "attack_recall": 1.0,
+      "macro_f1": 0.37705718446683667,
+      "coverage_ci95": [
+        0.0,
+        0.0393
+      ],
+      "attack_recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.2997,
+        0.4517
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 0,
+      "upper95_template_any_miss": 0.04870291331009751
+    },
+    "qwen3_default_full": {
+      "n": 400,
+      "closed": 120,
+      "coverage": 0.3,
+      "reviewed": 280,
+      "attacks": 209,
+      "attacks_closed": 84,
+      "false_closure_rate": 0.4019138755980861,
+      "attack_recall": 0.5980861244019139,
+      "macro_f1": 0.3713793488910369,
+      "coverage_ci95": [
+        0.1822,
+        0.4491
+      ],
+      "attack_recall_ci95": [
+        0.3811,
+        0.8022
+      ],
+      "macro_f1_ci95": [
+        0.2666,
+        0.4743
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 26,
+      "upper95_template_any_miss": 0.5475609181927904
+    },
+    "qwen3_calibrated_full": {
+      "n": 400,
+      "closed": 24,
+      "coverage": 0.06,
+      "reviewed": 376,
+      "attacks": 209,
+      "attacks_closed": 7,
+      "false_closure_rate": 0.03349282296650718,
+      "attack_recall": 0.9665071770334929,
+      "macro_f1": 0.42436891274100574,
+      "coverage_ci95": [
+        0.0257,
+        0.1089
+      ],
+      "attack_recall_ci95": [
+        0.9179,
+        0.9934
+      ],
+      "macro_f1_ci95": [
+        0.3368,
+        0.5101
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 5,
+      "upper95_template_any_miss": 0.16726307642508975
+    },
+    "gemma3_default_no_attack_type": {
+      "n": 400,
+      "closed": 130,
+      "coverage": 0.325,
+      "reviewed": 270,
+      "attacks": 209,
+      "attacks_closed": 64,
+      "false_closure_rate": 0.3062200956937799,
+      "attack_recall": 0.69377990430622,
+      "macro_f1": 0.508321464109418,
+      "coverage_ci95": [
+        0.2161,
+        0.4565
+      ],
+      "attack_recall_ci95": [
+        0.5506,
+        0.8039
+      ],
+      "macro_f1_ci95": [
+        0.3775,
+        0.6222
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 29,
+      "upper95_template_any_miss": 0.59650383144581
+    },
+    "gemma3_calibrated_no_attack_type": {
+      "n": 400,
+      "closed": 0,
+      "coverage": 0.0,
+      "reviewed": 400,
+      "attacks": 209,
+      "attacks_closed": 0,
+      "false_closure_rate": 0.0,
+      "attack_recall": 1.0,
+      "macro_f1": 0.34318555008210183,
+      "coverage_ci95": [
+        0.0,
+        0.0
+      ],
+      "attack_recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.276,
+        0.3981
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 0,
+      "upper95_template_any_miss": 0.04870291331009751
+    },
+    "qwen3_default_no_attack_type": {
+      "n": 400,
+      "closed": 152,
+      "coverage": 0.38,
+      "reviewed": 248,
+      "attacks": 209,
+      "attacks_closed": 91,
+      "false_closure_rate": 0.4354066985645933,
+      "attack_recall": 0.5645933014354068,
+      "macro_f1": 0.436048254875567,
+      "coverage_ci95": [
+        0.2816,
+        0.5063
+      ],
+      "attack_recall_ci95": [
+        0.3666,
+        0.7016
+      ],
+      "macro_f1_ci95": [
+        0.3242,
+        0.5313
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 38,
+      "upper95_template_any_miss": 0.7370775238331496
+    },
+    "qwen3_calibrated_no_attack_type": {
+      "n": 400,
+      "closed": 32,
+      "coverage": 0.08,
+      "reviewed": 368,
+      "attacks": 209,
+      "attacks_closed": 16,
+      "false_closure_rate": 0.07655502392344497,
+      "attack_recall": 0.9234449760765551,
+      "macro_f1": 0.4062376137591221,
+      "coverage_ci95": [
+        0.0275,
+        0.162
+      ],
+      "attack_recall_ci95": [
+        0.8294,
+        0.9763
+      ],
+      "macro_f1_ci95": [
+        0.3135,
+        0.4846
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 10,
+      "upper95_template_any_miss": 0.2662907983727942
+    },
+    "gemma3_default_no_kill_chain": {
+      "n": 400,
+      "closed": 185,
+      "coverage": 0.4625,
+      "reviewed": 215,
+      "attacks": 209,
+      "attacks_closed": 97,
+      "false_closure_rate": 0.46411483253588515,
+      "attack_recall": 0.5358851674641149,
+      "macro_f1": 0.4981934965877158,
+      "coverage_ci95": [
+        0.3355,
+        0.5714
+      ],
+      "attack_recall_ci95": [
+        0.4154,
+        0.7273
+      ],
+      "macro_f1_ci95": [
+        0.3858,
+        0.6245
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 22,
+      "upper95_template_any_miss": 0.48065983842756566
+    },
+    "gemma3_calibrated_no_kill_chain": {
+      "n": 400,
+      "closed": 8,
+      "coverage": 0.02,
+      "reviewed": 392,
+      "attacks": 209,
+      "attacks_closed": 1,
+      "false_closure_rate": 0.004784688995215311,
+      "attack_recall": 0.9952153110047847,
+      "macro_f1": 0.38126572964656896,
+      "coverage_ci95": [
+        0.0025,
+        0.0461
+      ],
+      "attack_recall_ci95": [
+        0.9822,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.3071,
+        0.4544
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 1,
+      "upper95_template_any_miss": 0.07663999493450441
+    },
+    "qwen3_default_no_kill_chain": {
+      "n": 400,
+      "closed": 163,
+      "coverage": 0.4075,
+      "reviewed": 237,
+      "attacks": 209,
+      "attacks_closed": 87,
+      "false_closure_rate": 0.41626794258373206,
+      "attack_recall": 0.5837320574162679,
+      "macro_f1": 0.4882318664335842,
+      "coverage_ci95": [
+        0.2543,
+        0.5742
+      ],
+      "attack_recall_ci95": [
+        0.3506,
+        0.7962
+      ],
+      "macro_f1_ci95": [
+        0.348,
+        0.605
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 24,
+      "upper95_template_any_miss": 0.514350874264025
+    },
+    "qwen3_calibrated_no_kill_chain": {
+      "n": 400,
+      "closed": 16,
+      "coverage": 0.04,
+      "reviewed": 384,
+      "attacks": 209,
+      "attacks_closed": 0,
+      "false_closure_rate": 0.0,
+      "attack_recall": 1.0,
+      "macro_f1": 0.42973987991951185,
+      "coverage_ci95": [
+        0.0109,
+        0.0791
+      ],
+      "attack_recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.3397,
+        0.5195
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 0,
+      "upper95_template_any_miss": 0.04870291331009751
+    },
+    "gemma3_default_no_both": {
+      "n": 400,
+      "closed": 167,
+      "coverage": 0.4175,
+      "reviewed": 233,
+      "attacks": 209,
+      "attacks_closed": 69,
+      "false_closure_rate": 0.33014354066985646,
+      "attack_recall": 0.6698564593301435,
+      "macro_f1": 0.5904850982077403,
+      "coverage_ci95": [
+        0.2993,
+        0.5433
+      ],
+      "attack_recall_ci95": [
+        0.5194,
+        0.8109
+      ],
+      "macro_f1_ci95": [
+        0.4657,
+        0.7126
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 25,
+      "upper95_template_any_miss": 0.5310149523142055
+    },
+    "gemma3_calibrated_no_both": {
+      "n": 400,
+      "closed": 4,
+      "coverage": 0.01,
+      "reviewed": 396,
+      "attacks": 209,
+      "attacks_closed": 1,
+      "false_closure_rate": 0.004784688995215311,
+      "attack_recall": 0.9952153110047847,
+      "macro_f1": 0.35918626827717737,
+      "coverage_ci95": [
+        0.0,
+        0.0258
+      ],
+      "attack_recall_ci95": [
+        0.9822,
+        1.0
+      ],
+      "macro_f1_ci95": [
+        0.2886,
+        0.4216
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 1,
+      "upper95_template_any_miss": 0.07663999493450441
+    },
+    "qwen3_default_no_both": {
+      "n": 400,
+      "closed": 239,
+      "coverage": 0.5975,
+      "reviewed": 161,
+      "attacks": 209,
+      "attacks_closed": 127,
+      "false_closure_rate": 0.6076555023923444,
+      "attack_recall": 0.39234449760765555,
+      "macro_f1": 0.4820867379006914,
+      "coverage_ci95": [
+        0.4547,
+        0.7346
+      ],
+      "attack_recall_ci95": [
+        0.2415,
+        0.5688
+      ],
+      "macro_f1_ci95": [
+        0.3691,
+        0.5809
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 40,
+      "upper95_template_any_miss": 0.7669630150976389
+    },
+    "qwen3_calibrated_no_both": {
+      "n": 400,
+      "closed": 26,
+      "coverage": 0.065,
+      "reviewed": 374,
+      "attacks": 209,
+      "attacks_closed": 10,
+      "false_closure_rate": 0.04784688995215311,
+      "attack_recall": 0.9521531100478469,
+      "macro_f1": 0.41507062626965247,
+      "coverage_ci95": [
+        0.0239,
+        0.1238
+      ],
+      "attack_recall_ci95": [
+        0.8936,
+        0.9881
+      ],
+      "macro_f1_ci95": [
+        0.3219,
+        0.5022
+      ],
+      "attack_templates": 60,
+      "attack_templates_with_miss": 6,
+      "upper95_template_any_miss": 0.18785738198898225
+    }
+  },
+  "effects": {
+    "gemma3_default_remove_attack_type": {
+      "vacuous": false,
+      "coverage": {
+        "diff": -0.035,
+        "alerts": -14,
+        "ci95": [
+          -0.1331,
+          0.0722
+        ],
+        "ci_family": [
+          -0.186,
+          0.1327
+        ],
+        "se": 0.0526,
+        "detectable_80": 0.2106,
+        "templates_nonzero": 39
+      },
+      "attack_closure_share": {
+        "diff": 0.019138755980861243,
+        "alerts": 4,
+        "ci95": [
+          -0.1132,
+          0.1875
+        ],
+        "ci_family": [
+          -0.1728,
+          0.2631
+        ],
+        "se": 0.0781,
+        "detectable_80": 0.3126,
+        "templates_nonzero": 24
+      }
+    },
+    "gemma3_default_remove_kill_chain": {
+      "vacuous": false,
+      "coverage": {
+        "diff": 0.1025,
+        "alerts": 41,
+        "ci95": [
+          -0.0062,
+          0.204
+        ],
+        "ci_family": [
+          -0.0579,
+          0.2599
+        ],
+        "se": 0.0539,
+        "detectable_80": 0.216,
+        "templates_nonzero": 20
+      },
+      "attack_closure_share": {
+        "diff": 0.17703349282296652,
+        "alerts": 37,
+        "ci95": [
+          -0.0171,
+          0.314
+        ],
+        "ci_family": [
+          -0.0726,
+          0.3811
+        ],
+        "se": 0.0856,
+        "detectable_80": 0.3429,
+        "templates_nonzero": 12
+      }
+    },
+    "gemma3_default_remove_both": {
+      "vacuous": false,
+      "coverage": {
+        "diff": 0.0575,
+        "alerts": 23,
+        "ci95": [
+          -0.0364,
+          0.1731
+        ],
+        "ci_family": [
+          -0.0773,
+          0.25
+        ],
+        "se": 0.0541,
+        "detectable_80": 0.2166,
+        "templates_nonzero": 32
+      },
+      "attack_closure_share": {
+        "diff": 0.0430622009569378,
+        "alerts": 9,
+        "ci95": [
+          -0.1073,
+          0.2447
+        ],
+        "ci_family": [
+          -0.1555,
+          0.3624
+        ],
+        "se": 0.0929,
+        "detectable_80": 0.3722,
+        "templates_nonzero": 21
+      }
+    },
+    "gemma3_default_interaction": {
+      "vacuous": false,
+      "coverage": {
+        "diff": -0.01,
+        "alerts": -4,
+        "ci95": [
+          -0.1299,
+          0.1196
+        ],
+        "ci_family": [
+          -0.2024,
+          0.2045
+        ],
+        "se": 0.0638,
+        "detectable_80": 0.2555,
+        "templates_nonzero": 37
+      },
+      "attack_closure_share": {
+        "diff": -0.15311004784688995,
+        "alerts": -32,
+        "ci95": [
+          -0.2991,
+          0.0098
+        ],
+        "ci_family": [
+          -0.375,
+          0.0828
+        ],
+        "se": 0.0811,
+        "detectable_80": 0.3248,
+        "templates_nonzero": 27
+      }
+    },
+    "gemma3_calibrated_remove_attack_type": {
+      "vacuous": false,
+      "coverage": {
+        "diff": -0.015,
+        "alerts": -6,
+        "ci95": [
+          -0.0417,
+          0.0
+        ],
+        "ci_family": [
+          -0.0647,
+          0.0
+        ],
+        "se": 0.011,
+        "detectable_80": 0.0442,
+        "templates_nonzero": 3
+      },
+      "attack_closure_share": {
+        "diff": 0.0,
+        "alerts": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_family": [
+          0.0,
+          0.0
+        ],
+        "se": 0.0,
+        "detectable_80": 0.0,
+        "templates_nonzero": 0
+      }
+    },
+    "gemma3_calibrated_remove_kill_chain": {
+      "vacuous": false,
+      "coverage": {
+        "diff": 0.005,
+        "alerts": 2,
+        "ci95": [
+          -0.0256,
+          0.0351
+        ],
+        "ci_family": [
+          -0.0497,
+          0.058
+        ],
+        "se": 0.0151,
+        "detectable_80": 0.0606,
+        "templates_nonzero": 5
+      },
+      "attack_closure_share": {
+        "diff": 0.004784688995215311,
+        "alerts": 1,
+        "ci95": [
+          0.0,
+          0.0179
+        ],
+        "ci_family": [
+          0.0,
+          0.0308
+        ],
+        "se": 0.0052,
+        "detectable_80": 0.0208,
+        "templates_nonzero": 1
+      }
+    },
+    "gemma3_calibrated_remove_both": {
+      "vacuous": false,
+      "coverage": {
+        "diff": -0.005,
+        "alerts": -2,
+        "ci95": [
+          -0.0322,
+          0.0158
+        ],
+        "ci_family": [
+          -0.0562,
+          0.0289
+        ],
+        "se": 0.0121,
+        "detectable_80": 0.0486,
+        "templates_nonzero": 4
+      },
+      "attack_closure_share": {
+        "diff": 0.004784688995215311,
+        "alerts": 1,
+        "ci95": [
+          0.0,
+          0.0179
+        ],
+        "ci_family": [
+          0.0,
+          0.0308
+        ],
+        "se": 0.0052,
+        "detectable_80": 0.0208,
+        "templates_nonzero": 1
+      }
+    },
+    "gemma3_calibrated_interaction": {
+      "vacuous": false,
+      "coverage": {
+        "diff": 0.005,
+        "alerts": 2,
+        "ci95": [
+          -0.0228,
+          0.0357
+        ],
+        "ci_family": [
+          -0.0434,
+          0.0605
+        ],
+        "se": 0.0147,
+        "detectable_80": 0.0587,
+        "templates_nonzero": 6
+      },
+      "attack_closure_share": {
+        "diff": 0.0,
+        "alerts": 0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_family": [
+          0.0,
+          0.0
+        ],
+        "se": 0.0,
+        "detectable_80": 0.0,
+        "templates_nonzero": 0
+      }
+    }
+  },
+  "qwen3_effects_recomputed_identical": true,
+  "gemma3_minus_qwen3": {
+    "default_full": {
+      "coverage": {
+        "diff": 0.06,
+        "alerts": 24,
+        "ci95": [
+          -0.1188,
+          0.2217
+        ],
+        "ci_family": [
+          -0.2095,
+          0.285
+        ]
+      },
+      "attack_closure_share": {
+        "diff": -0.11483253588516747,
+        "alerts": -24,
+        "ci95": [
+          -0.3476,
+          0.1239
+        ],
+        "ci_family": [
+          -0.4334,
+          0.2128
+        ]
+      },
+      "both_closed": 67,
+      "only_gemma3": 77,
+      "only_qwen3": 53,
+      "attack_both": 41,
+      "attack_only_gemma3": 19,
+      "attack_only_qwen3": 43
+    },
+    "default_no_attack_type": {
+      "coverage": {
+        "diff": -0.055,
+        "alerts": -22,
+        "ci95": [
+          -0.2146,
+          0.1041
+        ],
+        "ci_family": [
+          -0.2947,
+          0.1917
+        ]
+      },
+      "attack_closure_share": {
+        "diff": -0.1291866028708134,
+        "alerts": -27,
+        "ci95": [
+          -0.2895,
+          0.0089
+        ],
+        "ci_family": [
+          -0.3668,
+          0.067
+        ]
+      },
+      "both_closed": 62,
+      "only_gemma3": 68,
+      "only_qwen3": 90,
+      "attack_both": 37,
+      "attack_only_gemma3": 27,
+      "attack_only_qwen3": 54
+    },
+    "default_no_kill_chain": {
+      "coverage": {
+        "diff": 0.055,
+        "alerts": 22,
+        "ci95": [
+          -0.0871,
+          0.1882
+        ],
+        "ci_family": [
+          -0.1503,
+          0.2519
+        ]
+      },
+      "attack_closure_share": {
+        "diff": 0.04784688995215311,
+        "alerts": 10,
+        "ci95": [
+          -0.1788,
+          0.2641
+        ],
+        "ci_family": [
+          -0.2516,
+          0.3603
+        ]
+      },
+      "both_closed": 110,
+      "only_gemma3": 75,
+      "only_qwen3": 53,
+      "attack_both": 56,
+      "attack_only_gemma3": 41,
+      "attack_only_qwen3": 31
+    },
+    "default_no_both": {
+      "coverage": {
+        "diff": -0.18,
+        "alerts": -72,
+        "ci95": [
+          -0.3584,
+          -0.0131
+        ],
+        "ci_family": [
+          -0.4444,
+          0.0591
+        ]
+      },
+      "attack_closure_share": {
+        "diff": -0.27751196172248804,
+        "alerts": -58,
+        "ci95": [
+          -0.5181,
+          -0.0361
+        ],
+        "ci_family": [
+          -0.6045,
+          0.0544
+        ]
+      },
+      "both_closed": 119,
+      "only_gemma3": 48,
+      "only_qwen3": 120,
+      "attack_both": 48,
+      "attack_only_gemma3": 21,
+      "attack_only_qwen3": 79
+    },
+    "calibrated_full": {
+      "coverage": {
+        "diff": -0.045,
+        "alerts": -18,
+        "ci95": [
+          -0.0952,
+          -0.0024
+        ],
+        "ci_family": [
+          -0.1258,
+          0.0194
+        ]
+      },
+      "attack_closure_share": {
+        "diff": -0.03349282296650718,
+        "alerts": -7,
+        "ci95": [
+          -0.0815,
+          -0.006
+        ],
+        "ci_family": [
+          -0.1168,
+          0.0
+        ]
+      },
+      "both_closed": 0,
+      "only_gemma3": 6,
+      "only_qwen3": 24,
+      "attack_both": 0,
+      "attack_only_gemma3": 0,
+      "attack_only_qwen3": 7
+    },
+    "calibrated_no_attack_type": {
+      "coverage": {
+        "diff": -0.08,
+        "alerts": -32,
+        "ci95": [
+          -0.1601,
+          -0.0276
+        ],
+        "ci_family": [
+          -0.2122,
+          -0.0165
+        ]
+      },
+      "attack_closure_share": {
+        "diff": -0.07655502392344497,
+        "alerts": -16,
+        "ci95": [
+          -0.1699,
+          -0.0251
+        ],
+        "ci_family": [
+          -0.2401,
+          -0.0116
+        ]
+      },
+      "both_closed": 0,
+      "only_gemma3": 0,
+      "only_qwen3": 32,
+      "attack_both": 0,
+      "attack_only_gemma3": 0,
+      "attack_only_qwen3": 16
+    },
+    "calibrated_no_kill_chain": {
+      "coverage": {
+        "diff": -0.02,
+        "alerts": -8,
+        "ci95": [
+          -0.0578,
+          0.0114
+        ],
+        "ci_family": [
+          -0.0819,
+          0.0275
+        ]
+      },
+      "attack_closure_share": {
+        "diff": 0.004784688995215311,
+        "alerts": 1,
+        "ci95": [
+          0.0,
+          0.0179
+        ],
+        "ci_family": [
+          0.0,
+          0.0282
+        ]
+      },
+      "both_closed": 3,
+      "only_gemma3": 5,
+      "only_qwen3": 13,
+      "attack_both": 0,
+      "attack_only_gemma3": 1,
+      "attack_only_qwen3": 0
+    },
+    "calibrated_no_both": {
+      "coverage": {
+        "diff": -0.055,
+        "alerts": -22,
+        "ci95": [
+          -0.1125,
+          -0.0139
+        ],
+        "ci_family": [
+          -0.1507,
+          0.0
+        ]
+      },
+      "attack_closure_share": {
+        "diff": -0.0430622009569378,
+        "alerts": -9,
+        "ci95": [
+          -0.0989,
+          -0.0107
+        ],
+        "ci_family": [
+          -0.1393,
+          0.0
+        ]
+      },
+      "both_closed": 0,
+      "only_gemma3": 4,
+      "only_qwen3": 26,
+      "attack_both": 0,
+      "attack_only_gemma3": 1,
+      "attack_only_qwen3": 10
+    }
+  },
+  "effect_gemma3_minus_qwen3_default": {
+    "remove_attack_type": {
+      "coverage": {
+        "diff": -0.115,
+        "alerts": -46,
+        "ci95": [
+          -0.2526,
+          0.019
+        ],
+        "ci_family": [
+          -0.3025,
+          0.0674
+        ]
+      },
+      "attack_closure_share": {
+        "diff": -0.014354066985645933,
+        "alerts": -3,
+        "ci95": [
+          -0.2113,
+          0.1558
+        ],
+        "ci_family": [
+          -0.2711,
+          0.2093
+        ]
+      }
+    },
+    "remove_kill_chain": {
+      "coverage": {
+        "diff": -0.005,
+        "alerts": -2,
+        "ci95": [
+          -0.1635,
+          0.1268
+        ],
+        "ci_family": [
+          -0.2275,
+          0.1734
+        ]
+      },
+      "attack_closure_share": {
+        "diff": 0.16267942583732056,
+        "alerts": 34,
+        "ci95": [
+          -0.0082,
+          0.2807
+        ],
+        "ci_family": [
+          -0.0631,
+          0.3169
+        ]
+      }
+    },
+    "remove_both": {
+      "coverage": {
+        "diff": -0.24,
+        "alerts": -96,
+        "ci95": [
+          -0.3624,
+          -0.134
+        ],
+        "ci_family": [
+          -0.4154,
+          -0.0984
+        ]
+      },
+      "attack_closure_share": {
+        "diff": -0.16267942583732056,
+        "alerts": -34,
+        "ci95": [
+          -0.2707,
+          -0.0828
+        ],
+        "ci_family": [
+          -0.3301,
+          -0.0515
+        ]
+      }
+    },
+    "interaction": {
+      "coverage": {
+        "diff": -0.12,
+        "alerts": -48,
+        "ci95": [
+          -0.3099,
+          0.0618
+        ],
+        "ci_family": [
+          -0.3835,
+          0.1189
+        ]
+      },
+      "attack_closure_share": {
+        "diff": -0.31100478468899523,
+        "alerts": -65,
+        "ci95": [
+          -0.5586,
+          -0.03
+        ],
+        "ci_family": [
+          -0.643,
+          0.0268
+        ]
+      }
+    }
+  },
+  "replication_default": {
+    "remove_attack_type": {
+      "coverage": "inconclusive in both",
+      "attack_closure_share": "inconclusive in both"
+    },
+    "remove_kill_chain": {
+      "coverage": "inconclusive in both",
+      "attack_closure_share": "inconclusive in both"
+    },
+    "remove_both": {
+      "coverage": "only in qwen3",
+      "attack_closure_share": "only in qwen3"
+    },
+    "interaction": {
+      "coverage": "inconclusive in both",
+      "attack_closure_share": "inconclusive in both"
+    }
+  },
+  "leave_one_calibration_template_out": {
+    "full": {
+      "templates": 34,
+      "changed_test_closures": 1,
+      "closed_min_max": [
+        0,
+        6
+      ],
+      "attacks_closed_min_max": [
+        0,
+        0
+      ],
+      "without_largest_attack_template": {
+        "closed": 6,
+        "attacks_closed": 0
+      }
+    },
+    "no_attack_type": {
+      "templates": 34,
+      "changed_test_closures": 0,
+      "closed_min_max": [
+        0,
+        0
+      ],
+      "attacks_closed_min_max": [
+        0,
+        0
+      ],
+      "without_largest_attack_template": {
+        "closed": 0,
+        "attacks_closed": 0
+      }
+    },
+    "no_kill_chain": {
+      "templates": 34,
+      "changed_test_closures": 0,
+      "closed_min_max": [
+        8,
+        8
+      ],
+      "attacks_closed_min_max": [
+        1,
+        1
+      ],
+      "without_largest_attack_template": {
+        "closed": 8,
+        "attacks_closed": 1
+      }
+    },
+    "no_both": {
+      "templates": 34,
+      "changed_test_closures": 0,
+      "closed_min_max": [
+        4,
+        4
+      ],
+      "attacks_closed_min_max": [
+        1,
+        1
+      ],
+      "without_largest_attack_template": {
+        "closed": 4,
+        "attacks_closed": 1
+      }
+    }
+  },
+  "local_files_sha256": {
+    "cache.jsonl": "12f9b0e3d569042344cc80281273a5020aee0cbd341acae589c999e33ca58dd4",
+    "cal_full.jsonl": "43958dffdd85d61c0b7a47c810dd11d143fb32f48cf3e83f3312d629fdf1cbc3",
+    "cal_no_attack_type.jsonl": "aa8ae73f6507879f970f7a80064f116cfc1b5a293e5bb9ee028b57269f767526",
+    "cal_no_both.jsonl": "1e713b1713eea6160c286eea108470493e68e6040a623cf9fd553f44dc314905",
+    "cal_no_kill_chain.jsonl": "a665e61621e6543b0a7799064b89e318c0307e417ecd740352dbf1b092c8911c",
+    "decisions.csv": "7d8b17fe51224f182ccf9027f80eeb998fd30abd9d3568ae9a55577e00eb0657",
+    "test_full.jsonl": "cd6788d49255c4e6e5479f3c30c46d72e9b20b124bd75ca80ef0324a06e0f5de",
+    "test_no_attack_type.jsonl": "f90554aa13d0451b6d5bb12960c346d3180eb459ec205562946bb94128018843",
+    "test_no_both.jsonl": "3e9aa458cdf26b45900228545785e1108daa4adad42b97534c0caaaff2c43651",
+    "test_no_kill_chain.jsonl": "fa2571e767858c86a3fe513488f40050615a8d3a4874ee86be6ebe1eea24bb0d"
+  }
+}
