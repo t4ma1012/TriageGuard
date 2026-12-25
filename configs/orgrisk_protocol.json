@@ -1,0 +1,84 @@
+{
+ "title": "Transfer of missed-TP budgets for incident auto-closure to unseen organisations (GUIDE)",
+ "status": "Locked by commit before any confirm-part score, threshold or risk was computed. NOT a preregistration on unseen data: GUIDE was opened by earlier studies in this repository, label counts over all organisations were known, and an exploratory study on 1,200 incidents had suggested the direction. No earlier model, threshold or sample is reused.",
+ "question": "Does a threshold calibrated to auto-close at most alpha of true-positive (TP) incidents keep that budget on organisations absent from calibration; why not; what restores it?",
+ "data": "Union of GUIDE_Train and GUIDE_Test, labelled incidents, unit (OrgId, IncidentId). TP vs BP+FP. Evidence within 1 h of the first alert (proxy: GUIDE has no triage time).",
+ "excluded_fields": "IncidentGrade, ActionGrouped, ActionGranular, LastVerdict, SuspicionLevel, EvidenceRole, every identifier",
+ "partition": "Organisations hashed: 30% dev (all choices), 70% confirm. Confirm split per seed by organisation hash: fit <0.4, calibration <0.7, test >=0.7.",
+ "arms": {
+  "same_org": "same fitted model; pool = non-fit organisations; calibration/test incidents random halves of the pool",
+  "new_org": "same fitted model; calibration/test are disjoint organisations of the pool",
+  "same_org_later": "same model; calibration evidence complete before, test after the pool's median time. The shared model may have seen later incidents of other organisations: isolates the calibration-to-test gap, not a forecast",
+  "new_org_later": "both changes (about half the calibration size)",
+  "random": "everything split 40/30/30 by incident, model refitted (the usual evaluation)",
+  "temporal": "everything in time order (fit 40%, calibration 30%, test 30%, evidence complete before each cut), all stages refitted, random 80% of organisations per seed"
+ },
+ "models": [
+  "svm",
+  "lr",
+  "xgb"
+ ],
+ "alphas": [
+  0.01,
+  0.02,
+  0.05,
+  0.1
+ ],
+ "delta": 0.1,
+ "alpha_note": "No SOC chose these levels. 5% is the headline level, the others are a sweep.",
+ "methods": {
+  "point_inc / point_org": "largest threshold whose observed calibration risk is <= alpha; promises nothing",
+  "crc_inc": "conformal risk control, unit = TP incident: E[risk] <= alpha if TPs are exchangeable",
+  "rcps_inc": "exact binomial fixed sequence (RCPS/LTT): P(TP-weighted risk > alpha) <= delta if TPs are i.i.d.",
+  "robust_inc": "TP-weighted ratio with organisation-clustered standard error and t quantile; asymptotic in organisations",
+  "crc_org": "conformal risk control, unit = organisation, loss = its missed share (equals HCP weighting): E[organisation-mean risk] <= alpha if organisations are exchangeable",
+  "rcps_org_hb / rcps_org_wsr": "Hoeffding-Bentkus / betting bound on the organisation-mean risk",
+  "crc_cap / rcps_cap_wsr": "same with organisation weight min(#TP, cap)"
+ },
+ "cap": 30,
+ "cap_reason": "about the 75th percentile of TPs per organisation; a choice of promise, fixed on dev",
+ "ties": "equal scores close together; thresholds restricted to a grid of up to 500 score quantiles of unlabelled dev incidents; fixed sequence stops at the first failure; no feasible level = close nothing, coverage 0",
+ "fix": {
+  "org_balanced": 0.5,
+  "days": 3,
+  "label_delay_days": 1,
+  "mode": "replace",
+  "method": "crc_org",
+  "description": "Transferred organisation-level threshold (CRC, unit = organisation; training weight n_org^-0.5). A new organisation is fully reviewed for 3 days from its first incident; afterwards an organisation with >= 1/alpha - 1 own TPs from the first 2 days (labels need 1 day) uses conformal risk control on them instead.",
+  "chosen_by": "dev, 60 splits, durations 2/3/5/7 days: 2 and 3 days gave the highest total coverage with all three mean risks <= alpha; 3 taken for its lower TP-weighted risk (.033 vs .038) at .100 vs .110 total coverage",
+  "baseline": "crc_org, unweighted training, no local step, on the same post-shadow incidents; its coverage when active from day 0 is also reported",
+  "promise": "local step: E[missed share of the organisation's next TP] <= alpha if its TPs are exchangeable over time; no joint finite-sample statement for the combination"
+ },
+ "splits": 200,
+ "seeds": "0..199",
+ "sensitivity_splits": 100,
+ "audit_fits": 20,
+ "audit_draws": 300,
+ "jackknife_groups": 20,
+ "primary_family": {
+  "level": 0.05,
+  "P1": "mean TP-weighted test risk of rcps_inc: new_org minus same_org",
+  "P3": "mean TP-weighted risk after shadow: fix minus baseline",
+  "P4": "mean post-shadow coverage: fix minus baseline",
+  "P5": "absolute: upper limit of the fix's mean TP-weighted risk compared with alpha = 5%",
+  "size": "4 quantities x 3 models = 12; Bonferroni simultaneous 95% intervals",
+  "descriptive_not_tested": "share of splits with test risk > alpha (non-smooth; jackknife intervals are only indicative); total coverage against the baseline from day 0"
+ },
+ "uncertainty": "Splits overlap and are never treated as independent. Intervals: delete-a-group jackknife over 20 hashed organisation groups, all stages including fitting repeated, t with 19 df. Split-to-split quantiles are described as spread, not as intervals.",
+ "promise_check": "A method is only said to miss its promise on the quantity, frequency notion and sampling assumption it states. The audit draws calibration organisations (or incidents) with replacement from a finite population with exactly known risk, so exceedance is free of test noise.",
+ "causes": {
+  "dependence": "permute scores across all organisations keeping sizes; and only within size strata (ranks 1-10, 11-30, 31-100, 101-300, rest), which keeps the size-risk relation",
+  "concentration": "cap organisations at 20 TPs vs random thinning to the same total with every organisation kept; drop the 10 largest",
+  "duplicates": "one TP per organisation and identical feature row vs random thinning to the same per-organisation counts",
+  "novel_types": "missed share among TPs whose first detector:title pair is unseen vs seen in fit+calibration",
+  "tp_rate / size": "oracle control: organisations matched in pairs on TP rate or on size, against unmatched halves of the same organisations",
+  "time": "the *_later arms"
+ },
+ "stopping": "Every stage runs once. Failures before output are fixed and logged in docs/PROGRESS.md; no stage is rerun for its result. Null and adverse results are reported.",
+ "shadow_days": [
+  2,
+  3,
+  7
+ ],
+ "review": "Codex gpt-6.3-astra (high) reviewed protocol and code before the lock; 11 points, all adopted (stable row hash, P2 made descriptive, absolute P5, temporal arm, per-organisation shadow with label delay, dev grid, thinning, strata, pairing, day-0 coverage, narrower impossibility claim)."
+}

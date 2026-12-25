@@ -1,0 +1,33 @@
+# RAID: rà soát tài liệu và điểm khác biệt (bước 1, 2026-12-25)
+
+**Kết luận.** Góc đề xuất còn trống, nhưng hẹp hơn dự kiến. Ngưỡng tự đóng có bảo đảm bỏ sót cho triage **đã có người làm**; tách tổ chức trên GUIDE **đã có người làm**; coi cụm là đơn vị trao đổi được **đã có trong thống kê**. Chưa thấy bài nào đo ngưỡng đó khi mang sang tổ chức mới trên dữ liệu an ninh nhiều tổ chức.
+
+**Bài này thêm gì (một câu).** *Trên dữ liệu triage thật của 5.719 tổ chức, chúng tôi đo mức bỏ sót TP của các ngưỡng tự đóng đã hiệu chỉnh khi mang sang tổ chức chưa thấy, tách riêng phần do đổi tổ chức bằng đối chứng giữ nguyên mô hình, chỉ ra điều kiện về mức tập trung TP mà một bảo đảm "theo TP" cho tổ chức mới cần có để vừa hợp lệ vừa đóng được ca nào, và đo chi phí coverage của các bảo đảm thay thế theo tổ chức.*
+
+## Bảng so sánh
+
+| Bài | Dữ liệu | Đơn vị / cách chia | Bảo đảm | Tổ chức mới? | Đã lấy mất gì |
+|---|---|---|---|---|---|
+| [soc-autoclose-risk-control](https://github.com/cvdoancyber/soc-autoclose-risk-control) (mã luận văn, commit d7f5263) | GUIDE + tổng hợp | incident; theo thời gian, giữ lại 20% tổ chức (E5) | P(FNR ≤ β) ≥ 1−δ, giả định incident i.i.d. trong window (A1) | Có thiết kế E5 (nhóm khối lượng + 1 nhóm tenant mới, ngưỡng bảo thủ nhất). **Repo không công bố kết quả nào** | FNR + RCPS + fixed-sequence cho auto-close trên GUIDE; nhãn chọn lọc |
+| Şahin & Mert, [10.3390/electronics15184084](https://doi.org/10.3390/electronics15184084) | CIC-IDS2017/2018, UNSW-NB15 (SOC mô phỏng) | flow; chia ngẫu nhiên, theo seed huấn luyện, liên dataset | Split conformal theo lớp: Pr(đóng \| threat) ≤ β, cần trao đổi được trong lớp | Không. §9 chỉ nêu "a particular customer's traffic" là hạn chế | Ngưỡng bỏ sót hữu hạn mẫu cho triage; tần suất vượt khi hết trao đổi được (Bảng 5) |
+| Li, [2608.12444](https://arxiv.org/abs/2608.12444) | CIC-IDS-2018, HIKARI, RT-IoT | 200 mẫu hiệu chỉnh, 5 seed | P(tự động và sai) ≤ α | Không | "Không làm gì cũng đạt bảo đảm" nên phải báo coverage |
+| SEF-DG, [2612.01660](https://arxiv.org/abs/2612.01660) | GUIDE, 1.043 tổ chức giữ lại | rời tổ chức | Không hiệu chỉnh ngưỡng | Có (xếp hạng) | Đánh giá rời tổ chức trên GUIDE |
+| AIP, [2607.16963](https://arxiv.org/abs/2607.16963) | GUIDE, 499 hàng đợi | theo tổ chức | Không | Xếp hạng | Nhãn ưu tiên chuyên gia |
+| GUIDE, [2407.09017](https://arxiv.org/abs/2407.09017) | GUIDE | phân tầng theo grade, OrgId, detector | Ngưỡng precision 0,9, không có cận | Không | — |
+| Alert-Bench [2612.08243](https://arxiv.org/abs/2612.08243), AIDA [2610.10608](https://arxiv.org/abs/2610.10608) | AIT-ADS | kịch bản | Không | Không | — |
+| L2DHF [2506.18462](https://arxiv.org/abs/2506.18462) | UNSW-NB15, CICIDS2017 | ngẫu nhiên | Không | Không | — |
+| Shahid, [2606.20115](https://arxiv.org/abs/2606.20115) | FeTS-2022, 20 bệnh viện | mỗi viện có dữ liệu hiệu chỉnh riêng | CRC gộp; vi phạm ở 8/20 viện | Không (viện đã có dữ liệu hiệu chỉnh) | **"Trọng số gộp quyết định ai được bảo vệ"** (theo ca / theo viện) |
+| ConformalEDA, [2612.23665](https://arxiv.org/abs/2612.23665) | thiết kế chip | cụm trùng, họ thiết kế | CRC theo cụm; họ mới ≤ K/(K+1) | Có, K = 4–5 họ | **Cụm là đơn vị CRC**, tác hại của bản trùng |
+| Dunn và cs. [1809.07441](https://arxiv.org/abs/1809.07441); Lee, Barber, Willett [2306.06342](https://arxiv.org/abs/2306.06342) | — | nhóm trao đổi được | Coverage cận biên cho điểm thuộc nhóm mới (HCP) | Có (lý thuyết) | **Phương pháp hiệu chỉnh theo cụm** |
+| CRC [2208.02814](https://arxiv.org/abs/2208.02814), RCPS [2101.02703](https://arxiv.org/abs/2101.02703), LTT [2110.01052](https://arxiv.org/abs/2110.01052) | — | đơn vị trao đổi được / i.i.d. | Kỳ vọng ≤ α / xác suất ≥ 1−δ | Chỉ khi tổ chức là đơn vị | Nền |
+
+## Không được tuyên bố
+- "Đầu tiên" cho ngưỡng conformal trong triage, cho đánh giá rời tổ chức trên GUIDE, hay cho CRC theo cụm.
+- CRC/HCP theo tổ chức là phương pháp mới của nhóm: đó là áp dụng thẳng CRC với đơn vị là tổ chức.
+- "Bảo đảm bị phá": phương pháp mức incident không hứa gì khi tổ chức đổi. Đúng phải nói "giả định không thỏa, và đây là hậu quả đo được".
+
+## Phạm vi tìm và phần chưa đọc
+- Đọc toàn văn (subagent, phiên này kiểm lại trích dẫn chính của GUIDE và Bảng 5 của Şahin & Mert): 8 bài SOC, Dunn, Lee, CRC, RCPS, LTT, [1904.06019](https://arxiv.org/abs/1904.06019), [2202.13415](https://arxiv.org/abs/2202.13415). Phiên này đọc: toàn bộ docs của repo luận văn, 2606.20115; các đoạn về cụm của 2612.23665.
+- Chỉ tìm từ khóa trong toàn văn, không thấy phần nhóm mới: [2611.10472](https://arxiv.org/abs/2611.10472), [2610.35035](https://arxiv.org/abs/2610.35035), [2607.24562](https://arxiv.org/abs/2607.24562), [2601.02998](https://arxiv.org/abs/2601.02998), [2612.31686](https://arxiv.org/abs/2612.31686), [2609.19241](https://arxiv.org/abs/2609.19241).
+- Không mở được: bản preprint 202607.1357 (preprints.org trả 403; đã đọc bản MDPI chính thức); Springer 10.1007/s44564-026-00033-y (503), nên không trích.
+- Tìm bằng khoảng 11 truy vấn web, không phải tổng quan hệ thống. "Chưa thấy" không có nghĩa là không tồn tại.
