@@ -1,0 +1,123 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Transfer to new organisations}
+
+At the 5\% budget, per-TP RCPS missed a mean of \IncNewOrg{}\% of TPs on new organisations and \IncSameOrg{}\% on the same organisations. Both means were close to budget. The test share exceeded 5\% in \ExcSameOrg{}\% of same-organisation splits and \ExcNewOrg{}\% of new-organisation splits with the same fitted models. The new-minus-same mean differences (P1) were \PASVM{}, \PALR{} and \PAXGB{} percentage points for SVM, LR and XGB, respectively (Table~\ref{tab:primary}). Table~\ref{tab:arms} and Fig.~\ref{fig:arms} show the wider spread when calibration and test organisations were disjoint.
+
+\begin{table}[!htbp]
+\caption{Per-TP RCPS at a 5\% budget by evaluation arm and model. Missed TPs is the mean TP-weighted risk. The 10th to 90th percentile range describes variation across splits. Splits \(>5\%\) counts exceedance of TP-weighted risk. Mean organisation risk gives each TP-bearing organisation equal weight. Closed is the share of all test incidents closed. All entries are percentages.}
+\label{tab:arms}
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tables/arms}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.73\linewidth]{figures/arms.pdf}
+\caption{Mean missed-TP share (markers) and 10th to 90th percentile range (lines) over test splits for per-TP RCPS. The dashed line marks the 5\% budget.}
+\label{fig:arms}
+\end{figure}
+
+Random incident splits closed \CovRandom{}\% of all incidents, compared with \CovNewOrg{}\% on new organisations. The paired same-organisation arm, which also fit on separate organisations, closed \CovSameOrg{}\%. In the exploratory ranking check, ROC AUC was \AUCRandom{} under random splitting and \AUCNew{} on new organisations, across model-specific means.
+
+Ordering all stages by time in a common organisation pool gave \ExcTemporal{}\% exceedance, \CovTemporal{}\% closure and ROC AUC of \AUCTemporal{}. In the fixed-fit time comparison, adding a calibration-to-test time gap gave \ExcSameOrgLater{}\% exceedance and \CovSameOrgLater{}\% closure with the same organisations, compared with \ExcNewOrgLater{}\% exceedance and \CovNewOrgLater{}\% closure with new ones.
+
+\begin{table}[!htbp]
+\caption{Locked primary quantities at the 5\% budget, in percentage points, by model. The row blocks are P1, P3, P4 and P5. Largest jump is the largest absolute change after deleting an organisation group. Interval and jump entries are provisional pending completion of the jackknife. % CI-CHECK
+}
+\label{tab:primary}
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tables/primary}}
+\end{table}
+
+\subsection{Audit of the calibration promises}
+
+Table~\ref{tab:audit} evaluates each threshold against its exact population risk. Every method with a finite-sample promise met its criterion under the matching sampling design in this audit. Under i.i.d. TP draws, per-TP CRC kept the mean within budget and per-TP RCPS kept the frequency of over-budget selections within \(\delta\). Under i.i.d. organisation draws, the organisation and capped variants met the same criteria for their respective targets. The exceedance column for CRC is descriptive because CRC controls only the mean.
+
+\begin{table}[!htbp]
+\caption{Exact-risk audit at the 5\% budget. Mean gives the average population risk of selected thresholds. Draws \(>5\%\) gives the frequency with which the selected threshold's population risk exceeds budget. The column Promised risk identifies the target, including for the asymptotic comparator. Values are percentages averaged over draws, fits and models.}
+\label{tab:audit}
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tables/audit}}
+\end{table}
+
+With whole-organisation draws, the pooled TPs fail the per-TP RCPS sampling assumption. Incident-level RCPS makes no promise for these draws and frequently selected thresholds over budget even without test noise. The cluster-robust comparator reduced exceedance, with a frequency still above \(\delta\). Its justification is asymptotic.
+
+In the GUIDE splits (Table~\ref{tab:methods}), the organisation-mean bounds reduced exceedance for their target and closed less than per-TP RCPS. Organisation-mean CRC kept the mean across organisations within budget while mean TP-weighted risk on new organisations was above budget. The capped betting rule closed less and had lower TP-weighted exceedance than per-TP RCPS. The per-TP columns compare all rules on the same outcome. Each promise refers to the target used for calibration.
+
+\begin{table}[!htbp]
+\caption{Calibration methods at the 5\% budget, averaged over models. Left to right, the paired column groups are Missed TPs, Splits \(>5\%\) for TP-weighted risk, and Mean organisation risk. Each pair gives same and new organisations. The last two columns give the share of new-organisation splits where organisation-mean risk exceeds 5\% and the share of all new-organisation test incidents closed, respectively. All entries are percentages.}
+\label{tab:methods}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\input{tables/methods}
+\end{table}
+
+\paragraph{What the bound permits at GUIDE scale.}
+At GUIDE scale, Proposition~\ref{prop:closing} uses \ConfJ{} TP-bearing calibration organisations, \ConfMean{} TPs per organisation on average and the largest observed confirm count of \ConfLargest{} TPs as the admissible maximum. At \(\alpha=5\%\) and \(\delta=10\%\), a rule valid for that size can select an operating level in at most \BoundFive{}\% of calibrations. At the same mean and maximum, near-certainty of selecting a level would require about \JNeeded{} calibration organisations, a necessary condition. Figure~\ref{fig:bound} varies the admissible maximum. Future customers may exceed the observed maximum.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.73\linewidth]{figures/bound.pdf}
+\caption{Proposition~\ref{prop:closing} at GUIDE calibration scale. Curves show the upper bound on the probability of selecting an operating level at different budgets as the admissible maximum TP count varies. The vertical line marks the largest observed confirm organisation by TP count.}
+\label{fig:bound}
+\end{figure}
+
+\subsection{Organisation-dependent scores and TP concentration}
+
+In the exact-risk audit (Table~\ref{tab:causes}), per-TP RCPS exceeded budget in \causeReal{}\% of draws with real scores. Permuting scores across organisations at fixed sizes reduced this share to \causeScoresPermuted{}\%. Permuting within TP-count strata, which preserves the score distribution within each size band, reduced it to \causeScoresPermutedInSizeStrata{}\%. This supports a role for organisation-dependent scores beyond differences between size bands.
+
+\begin{table}[!htbp]
+\caption{Exact-risk controls with organisation sampling at a 5\% budget. Eff. orgs is the inverse sum of squared population TP shares. Mean risk is for per-TP RCPS. The last two columns give the percentages of draws with TP-weighted risk above budget for per-TP RCPS and CRC. Counts and risks are averaged over fits and models.}
+\label{tab:causes}
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tables/causes}}
+\end{table}
+
+The ten largest TP-bearing organisations supplied \ConfTopTen{}\% of confirm TPs. Capping each audit organisation at 20 TPs gave \causeSizeCap{}\% exceedance. Random thinning to the same total while retaining every organisation gave \causeSizeCapControl{}\%. The contrast supports a role for TP concentration alongside organisation-dependent scores.
+
+Deduplicating identical TP feature rows within organisations gave \causeDedup{}\% exceedance, close to \causeDedupControl{}\% for random thinning to the same per-organisation counts. Pairing organisations on TP rate gave \ExcMatchRate{}\% exceedance, close to \ExcHalves{}\% in unmatched halves of the same set. Matching on TP count gave \ExcMatchSize{}\%. Dropping the ten largest organisations by TP count left \ExcDropTen{}\% exceedance.
+
+First-alert detector--title pairs absent from fitting and calibration accounted for \NovelTP{}\% of test TPs and \NovelMiss{}\% of missed TPs. The missed shares were \RiskNovel{}\% for TPs with novel pairs and \RiskSeen{}\% for those with seen pairs. This association can reflect differences between organisations and alert types.
+
+\subsection{The development-selected repair did not carry over}
+
+On development organisations, the selected repair reduced the mean missed-TP share from 7.1\% to 3.3\%. This gain did not reproduce on confirm organisations. The repair missed \FixInc{}\% of post-onboarding TPs versus \BaseInc{}\% for the baseline, and exceeded budget in \FixExc{}\% of splits versus \BaseExc{}\%.
+
+For SVM, LR and XGB, respectively, P3 was \PCSVM{}, \PCLR{} and \PCXGB{} percentage points, and P5 was \PESVM{}\%, \PELR{}\% and \PEXGB{}\% (Table~\ref{tab:primary}). Post-onboarding closure was \FixCov{}\% with the repair versus \BaseCov{}\% with the baseline, with P4 differences of \PDSVM{}, \PDLR{} and \PDXGB{} percentage points. Across the full period, the repair closed \FixTotal{}\% of incidents. The day-zero baseline closed \BaseDayZero{}\%.
+
+In a post-hoc comparison, organisation-balanced training alone missed \WeightedInc{}\% of TPs and exceeded budget in \WeightedExc{}\% of splits. It closed \WeightedCov{}\% of post-onboarding incidents, below both the baseline and repair. The local step alone missed \LocalOnlyInc{}\% of TPs and exceeded budget in \LocalOnlyExc{}\% of splits. In the repair, eligible organisations supplied \AbleTP{}\% of post-onboarding TPs.
+
+\subsection{Sensitivity checks and exploratory sources}
+
+Table~\ref{tab:sensitivity} repeats the paired comparison with alternative label definitions, evidence windows and simulated missing TP labels. For the missing-label checks, we perturb fit and calibration grades and evaluate with the original test grades. Mean risk remained near budget, with more frequent exceedance on new organisations. With missing labels concentrated by organisation, same-organisation exceedance also rises relative to the main definition. The all-evidence setting includes information that could arrive after the closure decision.
+
+\begin{table}[!htbp]
+\caption{Sensitivity checks for per-TP RCPS at a 5\% budget, averaged over models. The three column pairs give Missed TPs, Splits \(>5\%\), and Closed, each for same and new organisations in that order. Closed is the share of all test incidents closed. All entries are percentages.}
+\label{tab:sensitivity}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/sensitivity}
+\end{table}
+
+SecAlertBench has human attack labels and no organisation identifiers, so we use detection rules as clusters~\cite{secalertbench}. Per-alert RCPS exceeded budget more often on new rules (Table~\ref{tab:second}). For AIT-ADS, labels are inferred from attack windows and clusters are scenarios~\cite{landauer2024aitads}. Per-alert RCPS showed little exceedance under either split. The organisation-level CRC construction closed nothing with three calibration clusters in the new-cluster arm. Its correction alone exceeds budget at that sample size, even with zero observed misses.
+
+\begin{table}[!htbp]
+\caption{Exploratory sources at a 5\% budget, averaged over models. The three column pairs give Missed TPs, Splits \(>5\%\), and Closed, each for same and new clusters in that order. Missed TPs and its exceedance use the positive-alert denominator. Closed is the share of all test incidents closed, with alerts as the decision units in these sources. All entries are percentages.}
+\label{tab:second}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/second}
+\end{table}
+
+In an exploratory leakage probe, we added last verdict, suspicion level and evidence role back to the feature set for LR and XGB, separately and together. The largest change in mean new-organisation ROC AUC was \LeakMax{} at the reported precision. The main analysis keeps all three fields excluded.
+
+% LLM-PARAGRAPH
