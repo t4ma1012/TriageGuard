@@ -86,4 +86,4 @@ def test_closing_bound_is_what_contamination_forces():
         size = np.where(bad, big, rng.choice(n, j))
         hits += o.calibrate((bad * size)[:, None], size, alpha, 5, delta)["rcps_inc"] == 0
     assert hits / 4000 > delta  # closes far more often than the bound allows, so it exceeds alpha more often than delta
-    assert o.closing_bound(5000, 3, 5, alpha, delta) == 1
+    assert o.closing_bound(15_000, 1, 1, alpha, delta) == 1

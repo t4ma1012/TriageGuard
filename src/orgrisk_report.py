@@ -38,6 +38,20 @@ def primary(d):
     return out
 
 
+def bound():
+    """Proposition 1 at the scale of the new_org calibration sets (30% of the confirm organisations, the largest admitted)."""
+    d = o.Data()
+    n = np.bincount(d.org[d.y], minlength=d.n_org)
+    n = n[n > 0]
+    j, mu = round(.3 * len(n)), float(n.mean())
+    out = dict(j=j, mean_tp=mu, tp_orgs=len(n), tp=int(n.sum()), incidents=len(d.y), organisations=d.n_org, largest=int(n.max()),
+               top10=float(np.sort(n)[-10:].sum() / n.sum()), effective=float(n.sum() ** 2 / (n ** 2).sum()))
+    out["rows"] = [dict(alpha=a, biggest=int(b), bound=o.closing_bound(j, mu, b, a, o.DELTA),
+                        j_needed=float(np.log(1 / o.DELTA) / np.log1p(a * mu / ((1 - a) * b))))
+                   for a in o.ALPHAS for b in (500, 1000, 2000, 5000, n.max())]
+    return out
+
+
 def records(g):
     return json.loads(g.round(5).reset_index().to_json(orient="records"))
 
@@ -74,7 +88,7 @@ def main():
         x["exceed_inc"], x["setting"] = x.inc > .05 + o.EPS, tag
         se.append(x)
     se = pd.concat(se).groupby(["setting", "noise", "arm", "model", "method"])[["inc", "org", "cap", "coverage", "exceed_inc"]].mean()
-    res = dict(primary=est, main=records(table), shadow=records(sh), audit=records(au), causes=records(no), sensitivity=records(se))
+    res = dict(primary=est, main=records(table), shadow=records(sh), audit=records(au), causes=records(no), sensitivity=records(se), bound=bound())
     (o.OUT / "results.json").write_text(json.dumps(res, indent=0) + "\n")
     print(pd.DataFrame(est).round(4).to_string())
 

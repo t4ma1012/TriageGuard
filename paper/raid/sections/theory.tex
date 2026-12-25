@@ -1,0 +1,31 @@
+\section{When can a per-TP promise be both valid and useful?}
+\label{sec:theory}
+
+Before measuring, we ask what a rule could promise at all. The scoring model and the nested threshold levels $k\in\{-1,0,1,\dots\}$ are fixed before calibration; level $-1$ closes nothing. Organisations with at least one TP incident are drawn i.i.d.\ from a distribution $P$. Organisation $j$ has $N_j \ge 1$ TP incidents, of which $M_j(k)$ would be closed at level $k$. The per-TP risk of level $k$ on new organisations is $R_P(k)=\mathbb{E}_P[M(k)]/\mathbb{E}_P[N]$, with $R_P(-1)=0$. A rule, possibly randomised, maps the scored TPs of $J$ calibration organisations to a level $\hat k$. For $0<\alpha,\delta<1$, we call it \emph{valid for size} $B$ if $\Pr_Q(R_Q(\hat k)>\alpha)\le\delta$ for every distribution $Q$ over organisations with at most $B$ TPs. This class contains organisations with $B$ TPs that all fall in the closed set of level $0$: nothing in the score range rules out a customer whose attacks all look benign to the model. Such a rule makes no assumption about how risk varies between organisations; it only knows how large one can be.
+
+\begin{proposition}
+\label{prop:closing}
+Let a rule be valid for size $B$ at $(\alpha,\delta)$, let $P$ be any distribution over organisations with at most $B$ TPs, and let $\mu=\mathbb{E}_P[N]$. Then, on $J$ calibration organisations drawn from $P$,
+\begin{equation}
+\Pr\nolimits_P(\hat k\ge 0)\;\le\;\delta\left(1+\frac{\alpha\,\mu}{(1-\alpha)\,B}\right)^{J}.
+\label{eq:bound}
+\end{equation}
+Hence choosing an operating level with probability at least $1-\eta$, where $1-\eta>\delta$, requires
+\begin{equation}
+\frac{B}{J\mu}\;\le\;\frac{\alpha}{(1-\alpha)\,\ln\!\big((1-\eta)/\delta\big)} .
+\label{eq:need}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $\varepsilon\in(0,1)$ let $Q_\varepsilon=(1-\varepsilon)P+\varepsilon\,\Delta$, where $\Delta$ puts all its mass on an organisation with $B$ TPs that are all closed at level $0$, and hence at every level $k\ge0$. For every $k\ge0$,
+\[
+R_{Q_\varepsilon}(k)\;\ge\;\frac{\varepsilon B}{(1-\varepsilon)\mu+\varepsilon B},
+\]
+which exceeds $\alpha$ whenever $\varepsilon/(1-\varepsilon)>\alpha\mu/((1-\alpha)B)$. For such $\varepsilon$ every $\hat k\ge0$ is a violation, so validity gives $\Pr_{Q_\varepsilon}(\hat k\ge0)\le\delta$. With probability $(1-\varepsilon)^J$ none of the $J$ calibration organisations comes from $\Delta$, and conditionally on this the sample is distributed as under $P$. Therefore $(1-\varepsilon)^J\Pr_P(\hat k\ge0)\le\delta$. Letting $\varepsilon/(1-\varepsilon)$ decrease to $\alpha\mu/((1-\alpha)B)$, for which $1/(1-\varepsilon)=1+\alpha\mu/((1-\alpha)B)$, gives \eqref{eq:bound}. Taking logarithms with $\ln(1+x)\le x$ gives \eqref{eq:need}.
+\qed
+\end{proof}
+
+This is a contamination argument in the spirit of Bahadur and Savage~\cite{bahadur1956nonexistence}; what matters here is its size on real data. The ratio $B/(J\mu)$ compares the largest admissible organisation with the expected number of calibration TPs. At $\alpha=5\%$, $\delta=10\%$ and $\eta\to0$ it may be at most $2.3\%$.
+
+The proposition does not say that per-TP control is impossible. A rule may assume that risk varies little between organisations, as incident-level methods implicitly do, or bound $B$. It says that the promise cannot come from the calibration data alone. Two promises avoid the obstacle by bounding what one organisation can contribute. With risk $\mathbb{E}[wM/N]/\mathbb{E}[w]$, the same proof applies with $w$ in place of $N$: averaging over organisations ($w=1$) gives $B=\mu=1$, and capped weights $w=\min(N,c)$ replace $B$ by $c$ and $\mu$ by $\mathbb{E}[\min(N,c)]$. Both change what is promised: one missed TP then counts for less in a large organisation than in a small one.

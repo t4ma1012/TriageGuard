@@ -124,3 +124,18 @@
 | 12-25 13:29 | claude | cat > src/orgrisk_second.py <<'E' """The same transfer question on two other sources, with the engine of src/… |  |
 | 12-25 13:33 | claude | sed -i 's/a.signature.astype(str))/a.signature.astype(object).fillna("").astype(str))/; s/a.rule_desc.astype(… |  |
 | 12-25 13:35 | claude | sed -i 's/print(s.loc\[(slice(None), .05)\].round(3).to_string())/print(s.reset_index().query("alpha == .05")… |  |
+| 12-25 13:37 | claude | head -c 700 /tmp/claude-1000/-home-t4ma-orca-workspaces-PPHM-raid-org-risk/91a74942-a9b7-49bb-81ed-ed3d3cbe71… |  |
+| 12-25 13:49 | claude | cat > src/orgrisk_leak.py <<'E' """What the three excluded triage-side fields would add: the same new-organis… |  |
+| 12-25 13:50 | claude | pkill -f "src.orgrisk_leak" ; cat data/interim/orgrisk/leak.log /home/t4ma/projects/PPHM/.venv/bin/python - <… |  |
+| 12-25 13:50 | claude | cat data/interim/orgrisk/leak.log /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import pandas as pd from … |  |
+| 12-25 13:50 | claude | grep -n "Vấn đề\/Phản biện\/P[1-5]" docs/critiques/* 2>/dev/null / head -5; ls docs/critiques ~/.claude/skill… |  |
+| 12-25 13:51 | claude | mkdir -p data/interim/dl/llncs paper/raid && cd data/interim/dl && (curl -sL -m 60 -o llncs.zip https://mirro… |  |
+| 12-25 13:51 | claude | cat data/interim/orgrisk/run.log; grep -rhi "secalertbench" docs/RAID_DATASET_SCREEN.md / head -5 cat > /tmp/… |  |
+| 12-25 13:53 | claude | cat >> src/orgrisk.py <<'E' def closing_bound(j, mean_n, biggest, alpha, delta): """Proposition 1 (paper/raid… |  |
+| 12-25 13:53 | claude | git add src/orgrisk.py src/orgrisk_leak.py scripts/recheck_orgrisk.py tests/test_orgrisk.py results/orgrisk/l… |  |
+| 12-25 13:54 | claude | curl -s -m 10 http://127.0.0.1:11434/api/tags / head -c 900; tr '\0' '\n' < /proc/33928/environ 2>/dev/null /… |  |
+| 12-25 13:55 | GPT:codex | -m gpt-6.3-astra -c model_reasoning_effort=high -s read-only "$(cat /tmp/claude-1000/s/885342829466/scratchpa… |  |
+| 12-25 13:55 | claude | cat > src/orgrisk_auc.py <<'E' """Ranking quality per arm (exploratory, not in the locked protocol): does the… |  |
+| 12-25 13:56 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import pandas as pd from src import orgrisk as o pd.set_opt… |  |
+| 12-25 13:57 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' p='src/orgrisk.py'; s=open(p).read() s=s.replace(" return m… |  |
+| 12-25 13:57 | claude | cat >> paper/raid/refs.bib <<'E' @article{bahadur1956nonexistence, title={The Nonexistence of Certain Statist… |  |

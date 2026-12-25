@@ -236,4 +236,4 @@ def closing_bound(j, mean_n, biggest, alpha, delta):
     """Proposition 1 (paper/raid): a rule that keeps P(TP-weighted risk > alpha) <= delta for every distribution over
     organisations with at most `biggest` TPs closes anything with probability at most this, when calibrated on `j`
     i.i.d. organisations averaging `mean_n` TPs."""
-    return min(1., delta * (1 + alpha * mean_n / ((1 - alpha) * biggest)) ** j)
+    return float(np.exp(min(0., np.log(delta) + j * np.log1p(alpha * mean_n / ((1 - alpha) * biggest)))))
