@@ -290,3 +290,4 @@
 | 12-26 05:09 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; export OPENBL… |  |
 | 12-26 05:31 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; S=/tmp/claude… |  |
 | 12-26 05:31 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; grep -c Conve… |  |
+| 12-26 05:31 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; pdftotext -layout -f 21 -l 21 paper/raid/main.pdf - / sed -… |  |
