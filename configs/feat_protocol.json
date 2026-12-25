@@ -1,0 +1,78 @@
+{
+ "title": "Which GUIDE columns still inform triage at organisations not seen before, and does that explain over-budget closure thresholds?",
+ "status": "LOCKED by the commit that adds this file, before any run on the confirm organisations with this code. NOT a preregistration on unseen data.",
+ "seen_before_lock": [
+  "GUIDE was opened by earlier studies of this repository. The paper's models, all reading detector, title, category, technique and entity type, were already scored on the confirm organisations (AUC 0.88 random split, 0.67 new organisations; over budget 39% against 4%).",
+  "A quick look at the first 2.5 million rows of GUIDE_Train.csv, which holds confirm organisations too, gave single-column AUCs (random / new organisations): OrgId .96/.50, AlertTitle .82/.60, DetectorId .80/.62, AccountUpn .65/.50, Category .64/.62. These numbers are not used or reported as results.",
+  "A public audit (github.com/moh1984/soc-triage-audit, 24 Nov 2026) reports single-column scores on the released split and organisation hold-out for column sets, on all of GUIDE.",
+  "Label-free column descriptions over all rows (results/feat/card.json).",
+  "Everything on the 30% development organisations, including the scan, its jackknife and all column sets. There, permuting TP scores across organisations lowered over-budget frequency at new organisations from 26-47% to 0-6% for every column set, and identical model inputs carried a different grade in 3% of comparisons inside an organisation and 27% across organisations. Both are repeated on the confirm part as descriptions, not tests."
+ ],
+ "partition": "Same hash as configs/orgrisk_protocol.json: 30% development, 70% confirm organisations.",
+ "incident_values": "Distinct values of a column over evidence stamped within 1 h of the incident's first alert. Blank = empty field or the column's placeholder code (the largest code; see card). An incident with any real value is filled. MitreTechniques is split into techniques; Timestamp is reduced to hour of day (UTC, with the noise GUIDE added).",
+ "encoder": "value score = (TP + 10 r) / (n + 10), r = TP rate of filled training incidents; blank incident = TP rate b of blank training incidents; r and b each include one pseudo-incident at the overall training rate. An unseen value scores r. Incident score = mean over its values; an incident whose values are all unseen scores exactly r. 10 was chosen on development organisations among 1, 10, 100.",
+ "crossover": "Per seed: organisations halved by hash; incidents halved by hash of their alert-sharing group, so no alert sits on both sides. One encoder per organisation half from one incident half. Both encoders are tested on the other incident half of those organisations that contributed training incidents to their own encoder. known = the encoder met this organisation, new = it did not; so both use the same encoders, training sizes and test incidents. Averages over the two directions and 10 seeds. The usual split by single incidents is reported next to it.",
+ "family_columns": {
+  "columns": [
+   "DetectorId",
+   "AlertTitle",
+   "Category",
+   "MitreTechniques",
+   "EntityType"
+  ],
+  "why": "the columns the paper's models read",
+  "value": "AUC at new organisations minus the AUC there of knowing only whether the column is filled. The values themselves carry over if this is above zero and the AUC at new organisations is above 0.5.",
+  "loss": "AUC at known minus AUC at new organisations.",
+  "size": 10
+ },
+ "family_threshold": {
+  "sets": "chosen set against the paper's full set, mean of SVM, LR, XGB",
+  "over": "frequency of test shares above 5% missed TPs at new organisations (chosen minus full)",
+  "gap": "(new minus same organisations, incident split) of that frequency (chosen minus full)",
+  "closed": "share of incidents closed at new organisations (chosen minus full)",
+  "auc": "ROC AUC on organisations outside the fit (chosen minus full)",
+  "margins": {
+   "over": 0.1,
+   "gap": 0.1,
+   "closed": 0.03,
+   "auc": 0.03
+  },
+  "size": 4,
+  "margins_reason": "10 points of over-budget frequency is about a quarter of the 35-point gap the paper reports; 3 points of closure is a fifth of the 15% closed at new organisations; .03 AUC is about a seventh of the .21 gap between random and new organisations. Conventions of this study, not of any SOC. The development intervals are wider than the margins, so a finding of no practical change is unlikely."
+ },
+ "intervals": "Delete-a-group jackknife over the 20 organisation groups of the GUIDE study, everything refitted, t with 19 degrees of freedom. Each family gets half of the 5% error (Bonferroni inside a family), so all 14 intervals are simultaneous at 95% as far as the jackknife is accurate. AUC and frequencies pooled over few large organisations are not smooth enough to guarantee that.",
+ "verdicts": "above / below: the interval excludes zero; otherwise inconclusive. Separately, within_margin says whether the whole interval lies inside the margin (no change of practical size).",
+ "chosen_set": {
+  "rule": "highest mean AUC (raw scores) on unseen development organisations over 40 fits and three models, among: no rule codes; no detector; only title; title, technique, entity type; values shared by at least 2, 5, 10 or 20 fit organisations. The first four remove columns that lost most between known and new organisations or keep those whose values seemed to carry over on development data; the others remove values that cannot be shared. All other sets were also seen on development data and are reported.",
+  "name": "no detector",
+  "development_result": "No subset beat the paper's full set. Mean AUC at unseen development organisations: full .623; no detector .615; title, technique, entity type .606; only title .588; no rule codes .586; shared by 20 / 10 / 2 / 5: .580 / .578 / .574 / .573. Over budget at new organisations: full 42%, no detector 42%, all sets 26% to 47%."
+ },
+ "threshold_study": "Fit on organisations with hash < 0.4 (seeds 0..59). Per-TP RCPS at 5%, delta 10%. 10 calibration/test halvings per fit of the remaining organisations: by incident (same), by alert-sharing group (group), by organisation (new). random: refit on 40% of incidents of all organisations. Grid from development incidents. shuffled: like new, with threshold levels permuted among the TPs outside the fit, so that scores no longer cluster by organisation. miss10: TPs among the lowest-scored 10% of incidents outside the fit, a comparison at equal closure.",
+ "fits": 60,
+ "scan_seeds": 10,
+ "expected_precision": "Development jackknife standard errors (742 organisations with TPs or fewer; the confirm part has about 2.3 times as many organisations, so roughly 0.65 times these): value .04 to .08 and loss .03 to .07 in AUC; chosen minus full: over .038, gap .052, closed .013, auc .015. With t = 3.1 to 3.5, differences in AUC below about .10 per column and in over-budget frequency below about 8 to 10 points are likely to stay inconclusive.",
+ "secondary": [
+  "all other columns: the same quantities with pointwise 95% jackknife intervals",
+  "AUC at new organisations and mean AUC inside new organisations (organisations with 5 incidents of each class), pointwise intervals; known / new after a time cut; share of filled incidents whose values are all unseen",
+  "naming the organisation from a column (top-1, half of each organisation's incidents known)",
+  "incidents with identical model input but different grades, inside and across organisations; ceilings computed in-sample are optimistic by construction",
+  "all other column sets of src/feat_sets.py, point estimates only"
+ ],
+ "reading": "A column set that lowers over-budget frequency would show association under these models, not that the columns cause it. In the paper's same and new arms the model has seen none of the tested organisations, so remembering an organisation in the fit cannot by itself separate those two arms.",
+ "stopping": "Each stage runs once. Repairs of crashes are logged in docs/PROGRESS.md. Null and adverse results are reported.",
+ "availability": {
+  "at alert time by description": "all columns not named below. GUIDE does not say when an entity field was filled in.",
+  "cannot be verified, excluded from the paper's models and from every column set": [
+   "EvidenceRole",
+   "SuspicionLevel",
+   "LastVerdict"
+  ],
+  "written after the decision, shown only as a leakage check": [
+   "ActionGrouped",
+   "ActionGranular",
+   "IncidentGrade"
+  ],
+  "note": "No column of the last two groups can be called usable at new organisations, whatever its AUC."
+ },
+ "review": "Codex gpt-6.3-astra (high) reviewed protocol and code before the lock: docs/critiques/feat-protocol-astra.md, 12 points. All adopted except: a decomposition of the excess by unseen values and calibration-test differences (replaced by the shuffled arm and miss10). All development runs were repeated with the corrected code."
+}

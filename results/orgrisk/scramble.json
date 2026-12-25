@@ -5,5 +5,28 @@
  "true": 0.2966666666666667,
  "scrambled_mean": 0.30333333333333334,
  "scrambled_min": 0.29333333333333333,
- "scrambled_max": 0.31666666666666665
+ "scrambled_max": 0.31666666666666665,
+ "by_model": {
+  "lr": {
+   "scrambled": 0.32052631578947366,
+   "single": 0.09,
+   "true": 0.31
+  },
+  "svm": {
+   "scrambled": 0.32526315789473687,
+   "single": 0.04,
+   "true": 0.32
+  },
+  "xgb": {
+   "scrambled": 0.26421052631578945,
+   "single": 0.02,
+   "true": 0.26
+  }
+ },
+ "paired": {
+  "only_grouped": 86,
+  "only_single": 12,
+  "both": 3,
+  "fits": 300
+ }
 }

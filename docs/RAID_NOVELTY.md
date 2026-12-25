@@ -31,3 +31,18 @@
 - Chỉ tìm từ khóa trong toàn văn, không thấy phần nhóm mới: [2611.10472](https://arxiv.org/abs/2611.10472), [2610.35035](https://arxiv.org/abs/2610.35035), [2607.24562](https://arxiv.org/abs/2607.24562), [2601.02998](https://arxiv.org/abs/2601.02998), [2612.31686](https://arxiv.org/abs/2612.31686), [2609.19241](https://arxiv.org/abs/2609.19241).
 - Không mở được: bản preprint 202607.1357 (preprints.org trả 403; đã đọc bản MDPI chính thức); Springer 10.1007/s44564-026-00033-y (503), nên không trích.
 - Tìm bằng khoảng 11 truy vấn web, không phải tổng quan hệ thống. "Chưa thấy" không có nghĩa là không tồn tại.
+
+## Bổ sung đợt 3: soi feature của GUIDE (2026-12-26)
+
+**Bài gốc GUIDE** ([2407.09017](https://arxiv.org/abs/2407.09017), đọc phụ lục A–C) mô tả mỗi cột bằng một cụm từ (Bảng 4). Ẩn danh: băm SHA1, rồi thay bằng "randomly generated IDs", và thêm nhiễu vào thời gian. Chia 70/30 phân tầng theo nhãn, OrgId, DetectorId. Hệ thống gốc của họ dùng OrgId làm feature (bước T3, "SOC-specific tendencies"). Bài và trang Kaggle **không nói** ô trống được mã hóa thế nào.
+
+| Đã có người làm | Nguồn | Còn lại cho mình |
+|---|---|---|
+| Chấm từng cột trên cách chia có sẵn (OrgId ROC 0,986 theo dòng), giá trị dùng chung giữa tổ chức, giữ riêng tổ chức cho 4 **bộ** cột (nội dung 0,82 → 0,60), 75% số dòng thuộc tổ chức chấm gần như một chiều | [soc-triage-audit](https://github.com/moh1984/soc-triage-audit), 24/11/2026, mã và log của "What Do SOC Triage Models Learn?"; chưa tìm được bài | Từng cột **ở tổ chức mới**, trên cùng ca kiểm tra, theo ca, có khoảng tin cậy theo tổ chức; tách phần "có giá trị hay không" khỏi phần giá trị |
+| Mã thay ô trống của 3 cột (98799, 425863, 360606), tìm bằng quy tắc giá trị hay gặp | SEF-DG [2612.01660](https://arxiv.org/abs/2612.01660), phụ lục C.2 | Đủ 23 cột, kiểm chéo bằng loại entity |
+| Tra nhãn theo detector: macro-F1 0,68 → 0,43 khi giữ riêng tổ chức | [triagelens](https://github.com/jessem8/triagelens), 12/2026 | — |
+| Hiệu chỉnh trên GUIDE rời tổ chức với ngân sách báo động sai (không phải bỏ sót TP) | [EA-OSA](https://github.com/estigeralynhbettin-eng/ea-osa-r1-s1), 16/12/2026 | Bỏ sót TP của ngưỡng tự đóng |
+| Xếp hạng ưu tiên theo tổ chức, không soi feature | AIP [2607.16963](https://arxiv.org/abs/2607.16963) | — |
+| Nhãn định danh (IP, cổng) làm mô hình phát hiện xâm nhập học tắt | [2406.07578](https://arxiv.org/abs/2406.07578), [2609.28725](https://arxiv.org/abs/2609.28725) (đọc tóm tắt) | — |
+
+**Được nói là mới (theo 5 truy vấn web, không phải tổng quan hệ thống):** đo từng cột ở tổ chức mới với đối chứng cùng ca kiểm tra; tỉ lệ nhãn lệch của cùng một đầu vào trong và ngoài tổ chức; nối lựa chọn feature với tần suất vượt ngân sách bỏ sót. **Không được nói là mới:** OrgId gần như quyết định nhãn, điểm giảm khi giữ riêng tổ chức, có mã thay ô trống.

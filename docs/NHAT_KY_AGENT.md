@@ -209,3 +209,43 @@
 | 12-25 23:55 | GPT:codex | -m gpt-6.2-sol -c model_reasoning_effort=high -s read-only -o docs/critiques/linked-paper-sol-v2.md - < $S/re… |  |
 | 12-25 23:59 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat > /tmp/claude-1000/s/043272498157/scratchpad/fix2.py <<… |  |
 | 12-26 00:00 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' p='docs/RAID_KET_QUA.md';s=open(p).read() d… |  |
+| 12-26 00:00 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; sed -i 's/Đối chứng xáo trộn cho thấy khối lớn của một tổ c… |  |
+| 12-26 00:00 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/043272498157/scratchpad; mkdir -p $S/s… |  |
+| 12-26 01:16 | claude | cat src/orgrisk_leak.py; echo "######"; ls -la src/ results/orgrisk configs paper paper/raid tests / head -20… |  |
+| 12-26 01:16 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat src/orgrisk_scramble.py src/linked_report.py src/linked… |  |
+| 12-26 01:16 | claude | WebSearch: Kaggle Microsoft Security Incident Prediction GUIDE dataset missing values sentinel code DeviceId … |  |
+| 12-26 01:16 | claude | WebSearch: Microsoft GUIDE dataset incident grade feature importance analysis OrgId DetectorId leakage unseen… |  |
+| 12-26 01:16 | claude | WebSearch: "GUIDE" Microsoft security incident prediction dataset cross-tenant OR cross-organization OR "leav… |  |
+| 12-26 01:16 | claude | WebSearch: organization-disjoint evaluation GUIDE dataset Microsoft incident triage "unseen organizations" OR… |  |
+| 12-26 01:16 | claude | WebSearch: feature generalization cross-dataset network intrusion detection identifiers IP port shortcut lear… |  |
+| 12-26 01:17 | claude | WebSearch: "What Do SOC Triage Models Learn?" Leakage, Sampling Bias, Organization Identity and Protocol Effe… |  |
+| 12-26 01:20 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; mkdir -p data/interim/feat results/feat cat > src/feat_data… |  |
+| 12-26 01:20 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; rm .venv; PY=/home/t4ma/projects/PPHM/.venv/bin/python $PY … |  |
+| 12-26 01:21 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python (time $PY -m s… |  |
+| 12-26 01:23 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; ls -la data/i… |  |
+| 12-26 01:24 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python $PY - <<'E' p=… |  |
+| 12-26 01:26 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python $PY -m src.fea… |  |
+| 12-26 01:27 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python cat > src/feat… |  |
+| 12-26 01:28 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python rm data/interi… |  |
+| 12-26 01:28 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python cat > tests/te… |  |
+| 12-26 01:30 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python sed -i 's/"plu… |  |
+| 12-26 01:31 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python sleep 55; wc -… |  |
+| 12-26 01:33 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python until [ $(ls d… |  |
+| 12-26 01:33 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python cat > configs/… |  |
+| 12-26 01:34 | claude | cd /tmp/claude-1000/s/551625815839/scratchpad/lit; curl -sL -m 30 -A "Mozilla/5.0" "https://www.kaggle.com/ap… |  |
+| 12-26 01:34 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python wc -l < data/i… |  |
+| 12-26 01:34 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python cat > src/feat… |  |
+| 12-26 01:35 | GPT:codex | -m gpt-6.3-astra -c model_reasoning_effort=high -s read-only "$(cat /tmp/claude-1000/s/551625815839/scratchpa… |  |
+| 12-26 01:36 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; ls data/interim/feat/sets_dev_*.parquet / wc -l; /home/t4ma… |  |
+| 12-26 01:37 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python -m src.feat_sets … |  |
+| 12-26 01:45 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; ls data/interim/feat/setsjack_dev*.parquet / wc -l; sed -i … |  |
+| 12-26 01:46 | GPT:codex | -m gpt-6.3-astra" ; S=/tmp/claude-1000/s/551625815839/scratchpad echo "Kết quả phần phát triển đã tổng hợp ở … |  |
+| 12-26 01:46 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import js… |  |
+| 12-26 01:46 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python cat > src/link… |  |
+| 12-26 01:48 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python sed -i 's/asse… |  |
+| 12-26 01:48 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python $PY - <<'E' im… |  |
+| 12-26 01:49 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python $PY - <<'E' de… |  |
+| 12-26 01:49 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python sed -i 's/ and… |  |
+| 12-26 01:49 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import js… |  |
+| 12-26 02:07 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; sed -i 's/side = inc.org.map(org_draw(f"feat-org{seed}", in… |  |
+| 12-26 02:07 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; $PY -m src.fe… |  |

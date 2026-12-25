@@ -1,5 +1,7 @@
 """Per-split rows of src/linked.py -> results/linked/results.json with the locked contrasts and verdicts. Fits nothing."""
+import hashlib
 import json
+from itertools import product
 
 import numpy as np
 import pandas as pd
@@ -14,6 +16,13 @@ CONTRASTS = {"link": ("same_group", "same_split"), "org": ("new_org", "same_grou
 SOURCES = ("cred", "h1")
 
 
+def domain(kind, fits):
+    m = ("svm", "lr", "xgb")
+    if kind == "scramble":
+        return range(fits), m, range(P["scrambles"] + 1)
+    return range(fits), range(P["described_resplits"]), m, ("same_split", "same_group", "new_org"), P["alphas"], ("rcps_inc", "crc_inc", "crc_org")
+
+
 def load(source, name, fits):
     d = pd.read_parquet(WORK / f"{name}.parquet")
     assert set(d.lock) == {fingerprint(source)}, f"{name}: made with other code, protocol or data"
@@ -23,7 +32,7 @@ def load(source, name, fits):
         for kind, key, n in (("detail", ["seed", "resplit", "model", "arm", "alpha", "method"], 9 * len(P["alphas"]) * 3 * P["described_resplits"]), ("scramble", ["seed", "model", "scramble"], 3 * (P["scrambles"] + 1))):
             q = d[d.kind == kind]
             assert len(q) == (n * fits if name.startswith("main_") else 0) and not q.duplicated(key).any(), (name, kind)
-            assert set(q.model) <= {"svm", "lr", "xgb"} and set(q.seed) <= set(range(fits)), (name, kind)
+            assert not len(q) or set(map(tuple, q[key].to_numpy())) == set(product(*domain(kind, fits))), (name, kind)  # exactly the planned keys
     else:
         assert len(d) == 9 * P["audit_fits"] and not d.duplicated(["seed", "model", "unit"]).any(), name
     return d
@@ -70,6 +79,8 @@ def main():
     for s in SOURCES:
         d = load(s, f"main_{s}", P["fits"])
         res["fingerprint"][s] = fingerprint(s)
+        if s == "cred":  # input of the no_scope runs; not in their fingerprint, recorded afterwards
+            res["scope_file"] = hashlib.sha256((WORK / "scope_cred.npy").read_bytes()).hexdigest()[:16]
         res["primary_arms"] += d[d.kind == "primary"].groupby(["arm", "model"]).exceed.mean().reset_index().assign(source=s).to_dict("records")
         res["contrasts"] += contrasts(s, d)
         res["permutation"][s] = permutation(d)
