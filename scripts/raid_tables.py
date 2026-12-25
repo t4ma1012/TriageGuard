@@ -139,7 +139,7 @@ for nm, k in dict(Base=("crc_org", 0., "none"), Fix=("crc_org", .5, "replace"), 
 put("AbleTP", pct(sh.loc[("crc_org", .5, "replace")].able_tp, 0))
 auc = pd.DataFrame(J["auc"]["rows"]).groupby("arm")["mean"].agg(["min", "max"])
 for a, nm in (("new_org", "New"), ("random", "Random"), ("temporal", "Temporal")):
-    put(f"AUC{nm}", f"{auc.loc[a, 'min']:.2f}--{auc.loc[a, 'max']:.2f}")
+    put(f"AUC{nm}", "--".join(dict.fromkeys(f"{v:.2f}" for v in auc.loc[a])))
 lk = pd.DataFrame(J["leak"]["models"]).set_index(["fields", "model"]).auc_mean
 put("LeakMax", f"{max(lk['all three', m] - lk['excluded', m] for m in ('lr', 'xgb')):.3f}")
 if "llm" in J:
