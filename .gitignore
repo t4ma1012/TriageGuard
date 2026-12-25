@@ -17,3 +17,5 @@ __pycache__/
 /logs/
 !/results/llm/ait/*_items*.parquet
 !/results/machine2/llm/ait/*_items*.parquet
+/paper/raid/main.*
+!/paper/raid/main.tex

@@ -20,7 +20,7 @@ At the 5\% budget, per-TP RCPS missed a mean of \IncNewOrg{}\% of TPs on new org
 \label{fig:arms}
 \end{figure}
 
-Random incident splits closed \CovRandom{}\% of all incidents, compared with \CovNewOrg{}\% on new organisations. The paired same-organisation arm, which also fit on separate organisations, closed \CovSameOrg{}\%. In the exploratory ranking check, ROC AUC was \AUCRandom{} under random splitting and \AUCNew{} on new organisations, across model-specific means.
+Random incident splits closed \CovRandom{}\% of all incidents, compared with \CovNewOrg{}\% on new organisations. The paired same-organisation arm, which also fit on separate organisations, closed \CovSameOrg{}\%. In the exploratory ranking check, ROC AUC, computed on the threshold levels, was \AUCRandom{} under random splitting and \AUCNew{} on new organisations, across model-specific means.
 
 Ordering all stages by time in a common organisation pool gave \ExcTemporal{}\% exceedance, \CovTemporal{}\% closure and ROC AUC of \AUCTemporal{}. In the fixed-fit time comparison, adding a calibration-to-test time gap gave \ExcSameOrgLater{}\% exceedance and \CovSameOrgLater{}\% closure with the same organisations, compared with \ExcNewOrgLater{}\% exceedance and \CovNewOrgLater{}\% closure with new ones.
 
@@ -35,7 +35,7 @@ Ordering all stages by time in a common organisation pool gave \ExcTemporal{}\% 
 
 \subsection{Audit of the calibration promises}
 
-Table~\ref{tab:audit} evaluates each threshold against its exact population risk. Every method with a finite-sample promise met its criterion under the matching sampling design in this audit. Under i.i.d. TP draws, per-TP CRC kept the mean within budget and per-TP RCPS kept the frequency of over-budget selections within \(\delta\). Under i.i.d. organisation draws, the organisation and capped variants met the same criteria for their respective targets. The exceedance column for CRC is descriptive because CRC controls only the mean.
+Table~\ref{tab:audit} evaluates each threshold against its exact population risk. Averaged over fits and models, every method with a finite-sample promise met its criterion under the matching sampling design. Single fits scatter around these averages: \AuditOver{} of the \AuditFits{} fits put per-TP RCPS under i.i.d.\ TP draws above \(\delta\), at no more than \AuditMax{}\%. Under i.i.d. TP draws, per-TP CRC kept the mean within budget and per-TP RCPS kept the frequency of over-budget selections within \(\delta\). Under i.i.d. organisation draws, the organisation and capped variants met the same criteria for their respective targets. The exceedance column for CRC is descriptive because CRC controls only the mean.
 
 \begin{table}[!htbp]
 \caption{Exact-risk audit at the 5\% budget. Mean gives the average population risk of selected thresholds. Draws \(>5\%\) gives the frequency with which the selected threshold's population risk exceeds budget. The column Promised risk identifies the target, including for the asymptotic comparator. Values are percentages averaged over draws, fits and models.}
@@ -59,7 +59,7 @@ In the GUIDE splits (Table~\ref{tab:methods}), the organisation-mean bounds redu
 \end{table}
 
 \paragraph{What the bound permits at GUIDE scale.}
-At GUIDE scale, Proposition~\ref{prop:closing} uses \ConfJ{} TP-bearing calibration organisations, \ConfMean{} TPs per organisation on average and the largest observed confirm count of \ConfLargest{} TPs as the admissible maximum. At \(\alpha=5\%\) and \(\delta=10\%\), a rule valid for that size can select an operating level in at most \BoundFive{}\% of calibrations. At the same mean and maximum, near-certainty of selecting a level would require about \JNeeded{} calibration organisations, a necessary condition. Figure~\ref{fig:bound} varies the admissible maximum. Future customers may exceed the observed maximum.
+At GUIDE scale, Proposition~\ref{prop:closing} uses \ConfJ{} TP-bearing calibration organisations, \ConfMean{} TPs per organisation on average and the largest observed confirm count of \ConfLargest{} TPs as the admissible maximum. At \(\alpha=5\%\) and \(\delta=10\%\), a rule valid for that size can select an operating level in at most \BoundFive{}\% of calibrations. At the same mean and maximum, near-certainty of selecting a level would require about \JNeeded{} calibration organisations, a necessary condition. Figure~\ref{fig:bound} varies the admissible maximum. Future customers may exceed the observed maximum. The bound concerns rules that promise per-TP control for every mix of organisations up to that size. Per-TP RCPS makes no such promise. It assumes i.i.d.\ TPs, selects an operating level in most calibrations, and pays with the exceedance seen under organisation sampling. A rule valid for the size would instead refuse to close. The organisation-mean and capped rules avoid both outcomes by promising something else.
 
 \begin{figure}[!htbp]
 \centering
@@ -82,7 +82,7 @@ In the exact-risk audit (Table~\ref{tab:causes}), per-TP RCPS exceeded budget in
 
 The ten largest TP-bearing organisations supplied \ConfTopTen{}\% of confirm TPs. Capping each audit organisation at 20 TPs gave \causeSizeCap{}\% exceedance. Random thinning to the same total while retaining every organisation gave \causeSizeCapControl{}\%. The contrast supports a role for TP concentration alongside organisation-dependent scores.
 
-Deduplicating identical TP feature rows within organisations gave \causeDedup{}\% exceedance, close to \causeDedupControl{}\% for random thinning to the same per-organisation counts. Pairing organisations on TP rate gave \ExcMatchRate{}\% exceedance, close to \ExcHalves{}\% in unmatched halves of the same set. Matching on TP count gave \ExcMatchSize{}\%. Dropping the ten largest organisations by TP count left \ExcDropTen{}\% exceedance.
+Deduplicating identical TP feature rows within organisations gave \causeDedup{}\% exceedance, close to \causeDedupControl{}\% for random thinning to the same per-organisation counts. Pairing organisations on TP rate gave \ExcMatchRate{}\% exceedance, close to \ExcHalves{}\% in unmatched halves of the same set. Matching on TP count gave \ExcMatchSize{}\%. Dropping the ten largest organisations of each split's non-fit pool left \ExcDropTen{}\% exceedance.
 
 First-alert detector--title pairs absent from fitting and calibration accounted for \NovelTP{}\% of test TPs and \NovelMiss{}\% of missed TPs. The missed shares were \RiskNovel{}\% for TPs with novel pairs and \RiskSeen{}\% for those with seen pairs. This association can reflect differences between organisations and alert types.
 
@@ -90,7 +90,7 @@ First-alert detector--title pairs absent from fitting and calibration accounted 
 
 On development organisations, the selected repair reduced the mean missed-TP share from 7.1\% to 3.3\%. This gain did not reproduce on confirm organisations. The repair missed \FixInc{}\% of post-onboarding TPs versus \BaseInc{}\% for the baseline, and exceeded budget in \FixExc{}\% of splits versus \BaseExc{}\%.
 
-For SVM, LR and XGB, respectively, P3 was \PCSVM{}, \PCLR{} and \PCXGB{} percentage points, and P5 was \PESVM{}\%, \PELR{}\% and \PEXGB{}\% (Table~\ref{tab:primary}). Post-onboarding closure was \FixCov{}\% with the repair versus \BaseCov{}\% with the baseline, with P4 differences of \PDSVM{}, \PDLR{} and \PDXGB{} percentage points. Across the full period, the repair closed \FixTotal{}\% of incidents. The day-zero baseline closed \BaseDayZero{}\%.
+For SVM, LR and XGB, respectively, the effect was not uniform across models: P3 was \PCSVM{}, \PCLR{} and \PCXGB{} percentage points, and P5 was \PESVM{}\%, \PELR{}\% and \PEXGB{}\% (Table~\ref{tab:primary}). Post-onboarding closure was \FixCov{}\% with the repair versus \BaseCov{}\% with the baseline, with P4 differences of \PDSVM{}, \PDLR{} and \PDXGB{} percentage points. Across the full period, the repair closed \FixTotal{}\% of incidents. The day-zero baseline closed \BaseDayZero{}\%.
 
 In a post-hoc comparison, organisation-balanced training alone missed \WeightedInc{}\% of TPs and exceeded budget in \WeightedExc{}\% of splits. It closed \WeightedCov{}\% of post-onboarding incidents, below both the baseline and repair. The local step alone missed \LocalOnlyInc{}\% of TPs and exceeded budget in \LocalOnlyExc{}\% of splits. In the repair, eligible organisations supplied \AbleTP{}\% of post-onboarding TPs.
 
@@ -107,7 +107,7 @@ Table~\ref{tab:sensitivity} repeats the paired comparison with alternative label
 \input{tables/sensitivity}
 \end{table}
 
-SecAlertBench has human attack labels and no organisation identifiers, so we use detection rules as clusters~\cite{secalertbench}. Per-alert RCPS exceeded budget more often on new rules (Table~\ref{tab:second}). For AIT-ADS, labels are inferred from attack windows and clusters are scenarios~\cite{landauer2024aitads}. Per-alert RCPS showed little exceedance under either split. The organisation-level CRC construction closed nothing with three calibration clusters in the new-cluster arm. Its correction alone exceeds budget at that sample size, even with zero observed misses.
+SecAlertBench has human attack labels and no organisation identifiers, so we use detection rules as clusters~\cite{secalertbench}. Text features for both sources were weighted using all rows, without labels, so these comparisons are transductive. Per-alert RCPS exceeded budget more often on new rules (Table~\ref{tab:second}). For AIT-ADS, labels are inferred from attack windows and clusters are scenarios~\cite{landauer2024aitads}. Per-alert RCPS showed little exceedance under either split. The organisation-level CRC construction closed nothing with three calibration clusters in the new-cluster arm. Its correction alone exceeds budget at that sample size, even with zero observed misses.
 
 \begin{table}[!htbp]
 \caption{Exploratory sources at a 5\% budget, averaged over models. The three column pairs give Missed TPs, Splits \(>5\%\), and Closed, each for same and new clusters in that order. Missed TPs and its exceedance use the positive-alert denominator. Closed is the share of all test incidents closed, with alerts as the decision units in these sources. All entries are percentages.}

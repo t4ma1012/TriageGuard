@@ -62,7 +62,7 @@ def evaluate():
     d = o.Data()
     key, _ = describe(d)
     v = key.map(s).to_numpy(float)[d.text]
-    grid = np.unique(v[~np.isnan(v)])
+    grid = np.unique([x for x in s.values() if x is not None])  # fixed before any confirm incident is read
     lev = np.where(np.isnan(v), len(grid), np.searchsorted(grid, np.nan_to_num(v)))
     out = []
     for seed in range(200):

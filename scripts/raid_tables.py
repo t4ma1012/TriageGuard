@@ -119,8 +119,8 @@ for k, v in dict(AllInc=f"{d1['incidents']:,}", AllOrgs=f"{d1['organisations']:,
                  ConfTopTen=pct(b["top10"], 0), ConfEff=f"{b['effective']:.0f}", ConfLargest=f"{b['largest']:,}", ConfJ=b["j"], ConfMean=f"{b['mean_tp']:.1f}").items():
     put(k, v)
 br = pd.DataFrame(b["rows"]).set_index(["alpha", "biggest"])
-put("BoundFive", pct(br.loc[(.05, b["largest"])].bound, 0))
-put("BoundTen", pct(br.loc[(.10, b["largest"])].bound, 0))
+for nm, a in (("Five", .05), ("Ten", .10)):  # upper bounds are rounded up
+    put("Bound" + nm, pct(np.ceil(1000 * br.loc[(a, b["largest"])].bound) / 1000))
 put("JNeeded", f"{br.loc[(.05, b['largest'])].j_needed:,.0f}")
 for a in ARMS:
     r, nm = avg.loc[(a, "rcps_inc")], "".join(w.capitalize() for w in a.split("_"))
@@ -141,7 +141,15 @@ auc = pd.DataFrame(J["auc"]["rows"]).groupby("arm")["mean"].agg(["min", "max"])
 for a, nm in (("new_org", "New"), ("random", "Random"), ("temporal", "Temporal")):
     put(f"AUC{nm}", "--".join(dict.fromkeys(f"{v:.2f}" for v in auc.loc[a])))
 lk = pd.DataFrame(J["leak"]["models"]).set_index(["fields", "model"]).auc_mean
-put("LeakMax", f"{max(lk['all three', m] - lk['excluded', m] for m in ('lr', 'xgb')):.3f}")
+put("LeakMax", f"{max(abs(lk[f, m] - lk['excluded', m]) for f, m in lk.index):.3f}")
+fits = pd.read_parquet(o.WORK / "audit.parquet").query("pop == 'real' and design == 'incidents' and alpha == .05 and method == 'rcps_inc' and target == 'inc'").exceed
+put("AuditFits", len(fits)), put("AuditOver", int((fits > o.DELTA).sum())), put("AuditMax", pct(fits.max(), 0))
+ck = pd.DataFrame(J["checks"]["rows"]).set_index(["arm", "unit"])
+put("SharedAll", pct(J["checks"]["info"]["in_shared"]))
+for a, u, nm in (("same_org", "incident", "Same"), ("same_org", "alert group", "SameGroup"), ("new_org", "incident", "New"), ("random", "incident", "Random"), ("random", "alert group", "RandomGroup")):
+    r = ck.loc[(a, u)]
+    put(f"Ck{nm}Exc", pct(r.exceed, 0)), put(f"Ck{nm}Cov", pct(r.coverage)), put(f"Ck{nm}Inc", pct(r.inc)), put(f"Ck{nm}Shared", pct(r.shared)), put(f"Ck{nm}Nothing", pct(r.closes_nothing, 0))
+    put(f"Ck{nm}TP", f"{r.tp_q50:,.0f}"), put(f"Ck{nm}TPRange", f"{r.tp_q10:,.0f}--{r.tp_q90:,.0f}")
 if "llm" in J:
     lm, li = pd.DataFrame(J["llm"]["rows"]), J["llm"]["info"]
     lm = lm[(lm.alpha == .05) & (lm.method == "rcps_inc")].set_index("arm")
