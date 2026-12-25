@@ -14,3 +14,9 @@
 9. **HackerOne theo Điều khoản dịch vụ.** Brief ghi trang dữ liệu không nêu giấy phép, nhưng thẻ dữ liệu có ghi "available under HackerOne's Terms of Service". Phần điều khoản đã đọc không nói về nghiên cứu hay phát tán lại. *Đề xuất:* chỉ công bố số gộp như hiện tại; trước khi nộp, bạn tự quyết có cần hỏi HackerOne không.
 10. **Cursor hết hạn mức tuần** (có lại sau 6 ngày, khoảng 31/12). *Đề xuất:* nhờ Cursor chấm lại bản này khi có hạn mức, vì đợt 2 mới có một bên review bản thảo.
 11. **Dọn thư mục tạm.** File gốc của CredData (có bí mật thật từ repo công khai) và file HackerOne (có tên người báo cáo) còn trong thư mục tạm của phiên. Một vòng chờ cũ cũng còn chạy, vô hại. Lệnh có `rm`/`kill` của tôi bị từ chối một lần nên tôi không tự dọn. *Đề xuất:* bạn chạy lệnh ở cuối báo cáo của phiên này.
+
+## Đợt 3 (2026-12-26)
+
+12. **File gốc CredData và HackerOne giữ đến bao giờ?** Bài đang ghi "mọi file cục bộ nằm trên một máy, chỉ tác giả đọc được" kèm chỗ trống **[Authors: confirm access and give the deletion date]**. *Đề xuất:* xóa file gốc ngay khi bài được nhận hoặc bị từ chối, rồi điền ngày. Tôi chưa xóa gì (xem câu 11).
+13. **Có người đã soi feature của GUIDE trước một tháng.** Kho `soc-triage-audit` (24/11/2026) đã chấm từng cột trên cách chia có sẵn và giữ riêng tổ chức cho 4 bộ cột; tên bài có trong kho nhưng tôi chưa tìm được bài. *Đề xuất:* giữ trích dẫn như hiện tại, tìm lại bài đó ngay trước khi nộp để so phần trùng.
+14. **Phần chính vừa đúng 20 trang nhờ chuyển bảng phụ xuống phụ lục.** *Đề xuất:* khi RAID 2027 ra thông báo, kiểm lại phụ lục có tính vào giới hạn trang không.

@@ -39,7 +39,7 @@
 | Đã có người làm | Nguồn | Còn lại cho mình |
 |---|---|---|
 | Chấm từng cột trên cách chia có sẵn (OrgId ROC 0,986 theo dòng), giá trị dùng chung giữa tổ chức, giữ riêng tổ chức cho 4 **bộ** cột (nội dung 0,82 → 0,60), 75% số dòng thuộc tổ chức chấm gần như một chiều | [soc-triage-audit](https://github.com/moh1984/soc-triage-audit), 24/11/2026, mã và log của "What Do SOC Triage Models Learn?"; chưa tìm được bài | Từng cột **ở tổ chức mới**, trên cùng ca kiểm tra, theo ca, có khoảng tin cậy theo tổ chức; tách phần "có giá trị hay không" khỏi phần giá trị |
-| Mã thay ô trống của 3 cột (98799, 425863, 360606), tìm bằng quy tắc giá trị hay gặp | SEF-DG [2612.01660](https://arxiv.org/abs/2612.01660), phụ lục C.2 | Đủ 23 cột, kiểm chéo bằng loại entity |
+| Mã thay ô trống của 3 cột (98799, 425863, 360606), tìm bằng quy tắc giá trị hay gặp | SEF-DG [2612.01660](https://arxiv.org/abs/2612.01660), phụ lục C.2 | Đủ 24 cột, kiểm chéo bằng loại entity |
 | Tra nhãn theo detector: macro-F1 0,68 → 0,43 khi giữ riêng tổ chức | [triagelens](https://github.com/jessem8/triagelens), 12/2026 | — |
 | Hiệu chỉnh trên GUIDE rời tổ chức với ngân sách báo động sai (không phải bỏ sót TP) | [EA-OSA](https://github.com/estigeralynhbettin-eng/ea-osa-r1-s1), 16/12/2026 | Bỏ sót TP của ngưỡng tự đóng |
 | Xếp hạng ưu tiên theo tổ chức, không soi feature | AIP [2607.16963](https://arxiv.org/abs/2607.16963) | — |

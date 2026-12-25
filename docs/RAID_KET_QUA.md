@@ -1,8 +1,26 @@
-# RAID-paper: kết quả (cập nhật đợt 2, 2026-12-25)
+# RAID-paper: kết quả (cập nhật đợt 3, 2026-12-26)
 
 **Kết luận.** Chia ngẫu nhiên theo từng mục làm ngưỡng tự đóng trông an toàn hơn thực tế ở cả ba nguồn: tần suất vượt mức bỏ sót 5% tăng từ 4% lên 39% trên GUIDE, 13% lên 45% trên CredData, 8% lên 23% trên HackerOne khi chuyển sang tổ chức mới. Giả thuyết "do các mục liên quan bị tách" chỉ lặp lại ở CredData, không lặp lại ở HackerOne. Đối chứng xáo trộn cho thấy trên GUIDE và CredData, chỉ cần *cả khối lớn của một tổ chức nằm về một phía* là tần suất đã tăng gần như vậy, không cần liên kết thật. Điều này sửa lại cách giải thích của đợt 1.
 
 Bản thảo: `paper/raid/main.tex` (tiếng Anh, LNCS, ẩn danh).
+
+## Đợt 3: soi feature của GUIDE
+Kế hoạch `configs/feat_protocol.json`, khóa ở commit `fc7cac9` trước khi chạy trên 70% tổ chức xác nhận (GUIDE đã mở từ trước, nên không phải đăng ký trước trên dữ liệu mới). Số ở `results/feat/results.json`; tính lại độc lập 0 chỗ lệch. Giải thích và hỏi đáp: `docs/GIAI_THICH/2026-12-26-raid-feature-guide.md`.
+
+| Cột (AUC) | Tổ chức đã gặp | Tổ chức mới | Mất đi | Giá trị thêm ở tổ chức mới, so với chỉ biết có/trống |
+|---|---|---|---|---|
+| AlertTitle | 0,84 | 0,55 | **0,29** [0,13; 0,46] | 0,05 [−0,09; 0,20] |
+| DetectorId | 0,82 | 0,57 | **0,25** [0,04; 0,46] | 0,07 [−0,13; 0,28] |
+| EntityType | 0,70 | 0,57 | 0,13 [−0,001; 0,27] | 0,07 [−0,08; 0,22] |
+| Category | 0,68 | 0,59 | 0,09 [−0,05; 0,23] | 0,09 [−0,09; 0,28] |
+| MitreTechniques | 0,59 | 0,56 | 0,03 [−0,04; 0,10] | 0,05 [−0,14; 0,24] |
+
+- **Cùng đầu vào, khác nhãn:** 5,3% khi so trong cùng tổ chức, 31,6% khi so với tổ chức khác (trên 56% số ca so được cả hai phía).
+- **Bỏ detector (phép so ngưỡng duy nhất được kiểm định): không kết luận được.** Vượt ngân sách +0,3 điểm [−10,9; 11,5], đóng ca +1,3 điểm [−1,4; 4,0], AUC +0,006 [−0,019; 0,030].
+- **Đủ 18 bộ cột:** tổ chức mới vượt ngân sách ở 22–44% số lần chia, tổ chức cũ cao nhất 8%. Xáo điểm TP giữa các tổ chức thì ở tổ chức mới còn 1–6%.
+- **Thêm OrgId:** đóng ca 44% → 69% khi chia ngẫu nhiên, nhưng vẫn khoảng 15% ở tổ chức mới.
+- **Phiếu cột:** 24 cột có mã thay ô trống (suy luận từ dữ liệu, tác giả GUIDE không ghi). Mã số xếp theo độ phổ biến.
+- **HackerOne:** câu chữ định nghĩa liên kết đã khóa không ghi bộ lọc từ mà mã dùng; bộ lọc đó chỉ đổi nhóm của 16 trong 9.255 báo cáo (`results/linked/h1_definition.json`). Bài đã nói rõ.
 
 ## Đợt 2: kiểm định khóa trước trên hai nguồn mới
 Giao thức `configs/linked_protocol.json`, khóa ở commit `218dd72` trước khi chấm. Số ở `results/linked/results.json`; tính lại độc lập không lệch chỗ nào.
@@ -70,13 +88,13 @@ Chênh lệch tần suất vượt mức khoảng 34–36 điểm, khoảng tin 
 `qwen3:8b` chạy cục bộ, 600 mô tả phổ biến nhất, phủ 82% incident. AUC 0,44, kém hơn ngẫu nhiên, nên không dùng để đóng ca được (GUIDE che tên detector và tiêu đề alert). Khoảng cách vẫn lặp lại: vượt mức 2% ở cùng tổ chức, 41% ở tổ chức mới. Nguồn `llm.json`.
 
 ## Đạt chuẩn nộp chưa?
-**Chưa cho hạng A.** Codex Sol chấm 5/10 (nghiêng về từ chối) ở cả hai vòng của đợt 2. Các ý của vòng 2 đã xử lý phần lớn nhưng chưa chấm lại lần ba. Cursor không chấm được vì hết hạn mức tuần, nên đợt này chỉ có một bên review bản thảo. Điểm 4/10 của Cursor ở đợt 1 là người chấm khác, không so trực tiếp được.
+**Chưa cho hạng A.** Codex Sol chấm 6/10, nghiêng về từ chối, sau khi có mục feature (hai vòng của đợt 2 là 5/10). Các ý đã được sửa nhưng chưa chấm lại. Cursor hết hạn mức tuần, nên vẫn chỉ có một bên review bản thảo.
 
 Còn thiếu:
 1. Dữ liệu SOC có nhiều khách hàng ngoài GUIDE. Đây là điểm yếu lớn nhất, và không tìm được bộ công khai nào.
 2. Nhóm kiểm định chính của GUIDE (trung bình, cách sửa) vẫn không kết luận được.
 3. Nhãn của cả ba nguồn do người khác gán, nhóm không kiểm lại.
-4. Nội dung chính vừa đủ 20 trang, nhưng phần khai báo tràn sang trang 21. Cần cắt khoảng 8 dòng nếu RAID 2027 giữ giới hạn cũ.
+4. Nội dung chính vừa 20 trang, nhờ chuyển bảng phụ xuống phụ lục. Cần kiểm xem RAID 2027 có tính phụ lục vào giới hạn không.
 5. Tác giả tự điền: tên, đơn vị, tài trợ, xung đột lợi ích, khai báo dùng AI.
 
 *Đề xuất:* nhắm Computers & Security. Bài giờ có một thông điệp rõ và kiểm được: phải để riêng cả tổ chức khi đánh giá ngưỡng, gom nhóm liên quan không thay thế được.

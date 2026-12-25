@@ -249,3 +249,44 @@
 | 12-26 01:49 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import js… |  |
 | 12-26 02:07 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; sed -i 's/side = inc.org.map(org_draw(f"feat-org{seed}", in… |  |
 | 12-26 02:07 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; $PY -m src.fe… |  |
+| 12-26 02:17 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python $PY - <<'E' im… |  |
+| 12-26 02:18 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat > scripts/raid_tables_feat.py <<'E' """results/feat/{ca… |  |
+| 12-26 02:18 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; sed -i 's/Đủ 23 cột/Đủ 24 cột/' docs/RAID_NOVELTY.md cat > … |  |
+| 12-26 02:19 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import re… |  |
+| 12-26 02:34 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; tail -1 data/interim/feat/confirm.log / cut -c1-80; /home/t… |  |
+| 12-26 02:34 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import pa… |  |
+| 12-26 02:34 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat > paper/raid/sections/columns.tex <<'E' \section{Which … |  |
+| 12-26 02:50 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; grep -rniE "holdout/held/org-dis/group" /tmp/claude-1000/s/… |  |
+| 12-26 03:05 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import js… |  |
+| 12-26 03:06 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat > docs/GIAI_THICH/2026-12-26-raid-feature-guide.md <<'E… |  |
+| 12-26 03:21 | claude | cd /tmp/claude-1000/s/551625815839/scratchpad; date +%H:%M; ls /home/t4ma/orca/workspaces/PPHM/raid-org-risk/… |  |
+| 12-26 03:23 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python pgrep -f "feat… |  |
+| 12-26 03:23 | GPT:codex | -m gpt-6.2-sol -c model_reasoning_effort=high -s read-only "$(cat $S/solcode.txt)" < /dev/null > docs/critiqu… |  |
+| 12-26 03:38 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat > scripts/recheck_feat_inputs.py <<'E' """Do the weakne… |  |
+| 12-26 03:39 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' def sub(p… |  |
+| 12-26 03:39 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; sed -i 's/Id="Row key, repeated"/Id="Organisation and incid… |  |
+| 12-26 03:54 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat > /tmp/claude-1000/s/551625815839/scratchpad/move.py <<… |  |
+| 12-26 04:10 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import pa… |  |
+| 12-26 04:10 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' def sub(p… |  |
+| 12-26 04:10 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import re… |  |
+| 12-26 04:10 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' def sub(p… |  |
+| 12-26 04:18 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; time timeout 600 /home/t4ma/projects/PPHM/.venv/bin/python … |  |
+| 12-26 04:29 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/551625815839/scratchpad; sed -i 's/d.s… |  |
+| 12-26 04:30 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; ps -o pid,arg… |  |
+| 12-26 04:30 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/551625815839/scratchpad/t; tail -30 $S… |  |
+| 12-26 04:30 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; S=/tmp/claude… |  |
+| 12-26 04:30 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; S=/tmp/claude… |  |
+| 12-26 04:31 | GPT:codex | -m gpt-6.2-sol -c model_reasoning_effort=high -s read-only "$(cat $S/solpaper.txt)" < /dev/null > docs/critiq… |  |
+| 12-26 04:31 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' p='docs/C… |  |
+| 12-26 04:35 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; find /tmp/claude-1000 -maxdepth 5 -name "hackerone_raw" 2>/… |  |
+| 12-26 04:36 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat > scripts/h1_link_definition.py <<'E' """Does the text … |  |
+| 12-26 04:37 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' def sub(p… |  |
+| 12-26 04:37 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' def sub(p… |  |
+| 12-26 04:37 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; sed -n 55,60p paper/raid/sections/appendix.tex / cut -c1-30… |  |
+| 12-26 04:37 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; grep -B6 -A5 "Overfull" paper/raid/main.log / cut -c1-150; … |  |
+| 12-26 04:38 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' def sub(p… |  |
+| 12-26 04:38 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' def sub(p… |  |
+| 12-26 05:09 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; pkill -f "data/interim/feat/last.sh"; pkill -f "feat_sets s… |  |
+| 12-26 05:09 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; export OPENBL… |  |
+| 12-26 05:31 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; S=/tmp/claude… |  |
+| 12-26 05:31 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; grep -c Conve… |  |

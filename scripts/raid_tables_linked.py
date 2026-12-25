@@ -51,7 +51,7 @@ for s, (nm, label) in SRC.items():
     put(nm + "ScrTrue", pct(p["true"], 0)), put(nm + "ScrMean", pct(p["permuted_mean"], 0)), put(nm + "ScrMax", pct(p["permuted_max"], 0)), put(nm + "ScrP", f"{p['p_holm']:.3f}")
     for u, un in (("item", "Item"), ("group", "Group"), ("organisation", "Org")):
         put(f"{nm}Aud{un}", pct(aud.loc[(s, u)].exceed, 0)), put(f"{nm}Aud{un}SD", pct(aud.loc[(s, u)].sd))
-table("linked", ["Source", "Contrast in over-budget frequency", "Estimate", "Simultaneous 95\\%", "SVM", "LR", "XGB", "Verdict"], rows, "llrrrrrl")
+table("linked", ["Source", "Contrast in over-budget frequency", "Estimate", "Approx. simultaneous 95\\%", "SVM", "LR", "XGB", "Verdict"], rows, "llrrrrrl")
 
 # levels of each arm: primary statistic (20 re-splits) and one described split per fit
 prim = pd.DataFrame(res["primary_arms"]).groupby(["source", "arm"]).exceed.mean()
@@ -61,9 +61,9 @@ rows = []
 for s, (nm, label) in SRC.items():
     for a, (an, al) in ARM.items():
         r = a5.loc[(s, a)]
-        rows.append([label if a == "same_split" else "", al, pct(prim[s][a], 0), pct(r.inc), f"{pct(r.inc_q10)}--{pct(r.inc_q90)}", pct(r.coverage), pct(r.shared_org, 0), pct(r.shared_group, 0)])
+        rows.append([label if a == "same_split" else "", al, pct(prim[s][a], 0), pct(r.inc), f"{pct(r.inc_q10)}--{pct(r.inc_q90)}", pct(r.coverage), pct(r.shared_org, 0), pct(r.shared_group, 0), f"{r.cal_pos:,.0f}/{r.test_pos:,.0f}"])
         put(f"{nm}{an}CalPos", f"{r.cal_pos:,.0f}"), put(f"{nm}{an}Exc", pct(prim[s][a], 0)), put(f"{nm}{an}Inc", pct(r.inc)), put(f"{nm}{an}Cov", pct(r.coverage)), put(f"{nm}{an}SharedOrg", pct(r.shared_org, 0)), put(f"{nm}{an}SharedGroup", pct(r.shared_group, 0))
-table("linked_arms", ["Source", "Calibration and test", "Splits $>5\\%$", "Missed", "10--90\\%", "Closed", "Shared org.", "Shared link"], rows, "llrrrrrr")
+table("linked_arms", ["Source", "Calibration and test", "Splits $>5\\%$", "Missed", "10--90\\%", "Closed", "Shared org.", "Shared link", "Positives cal./test"], rows, "llrrrrrrr")
 
 T = {("cred", "x_dropped"): "CredData, test values and placeholders dropped", ("cred", "file_links_only"): "CredData, links by file only", ("cred", "repo_as_org"): "CredData, repository as organisation",
      ("cred", "no_scope"): "CredData, no path words", ("cred", "without_largest_org"): "CredData, without the largest owner", ("h1", "informative_dropped"): "HackerOne, informative dropped",
@@ -77,6 +77,11 @@ for s, (nm, _) in SRC.items():
     like = [r for r in pw[s] if (r["rho_org"], r["rho_group"]) in ((.02, .5), (.05, .3))]
     for c, cn in (("link", "Link"), ("org", "Org")):
         put(f"{nm}{cn}Power", "--".join(dict.fromkeys(f"{100 * v:.0f}" for v in sorted(r[f"above0_{c}"] for r in like))))
+h1 = json.loads((R / "h1_definition.json").read_text())
+put("HoneDefDiffer", h1["items_in_differing_groups"]), put("HoneDropDup", h1["dropped_duplicate"]), put("HoneDropEmpty", f"{h1['dropped_empty']:,}")
+draws = json.loads((R / "same_draws.json").read_text())
+for s, (nm, _) in SRC.items():
+    put(nm + "ScrItem", pct(draws[s]["item"], 0))
 sim = [100 * r["se_org"] for r in pw["h1"] if (r["rho_org"], r["rho_group"]) in ((.02, .5), (.05, .3))]
 q = (con.loc[("h1", "org", "mean")].hi - con.loc[("h1", "org", "mean")].estimate) / con.loc[("h1", "org", "mean")].se
 put("HoneOrgSE", pct(con.loc[("h1", "org", "mean")].se))

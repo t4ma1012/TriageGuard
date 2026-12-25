@@ -1,0 +1,22 @@
+{
+ "all": 12618,
+ "states": {
+  "resolved": 11012,
+  "informative": 995,
+  "not-applicable": 313,
+  "duplicate": 271,
+  "spam": 27
+ },
+ "dropped_duplicate": 271,
+ "dropped_empty": 3092,
+ "kept": 9255,
+ "kept_states": {
+  "resolved": 8055,
+  "informative": 880,
+  "not-applicable": 293,
+  "spam": 27
+ },
+ "groups_used": 5605,
+ "groups_locked_wording": 5606,
+ "items_in_differing_groups": 16
+}

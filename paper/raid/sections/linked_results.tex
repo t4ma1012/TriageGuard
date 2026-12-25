@@ -10,7 +10,7 @@ Table~\ref{tab:linked} gives the four verdicts. On CredData, keeping linked find
 \end{table}
 
 \begin{table}[!htbp]
-\caption{Arms of the prospective test, per-TP RCPS at a 5\% budget, averaged over models. Splits $>5\%$ uses all 20 splits per fit, the other columns one split per fit. Shared org.\ and Shared link give the share of test positives whose organisation or link group also has positives in calibration. All entries are percentages.}
+\caption{Arms of the prospective test, per-TP RCPS at a 5\% budget, averaged over models. Splits $>5\%$ uses all 20 splits per fit, the other columns one split per fit. Shared org.\ and Shared link give the share of test positives whose organisation or link group also has positives in calibration. Entries are percentages, except for the mean numbers of positives.}
 \label{tab:linkedarms}
 \centering
 \setlength{\tabcolsep}{4pt}
@@ -18,16 +18,7 @@ Table~\ref{tab:linked} gives the four verdicts. On CredData, keeping linked find
 \end{table}
 
 \paragraph{Blocks and links.}
-On CredData the permuted links reproduced almost the whole effect: \CredScrMean{}\% of splits over budget on average, against \CredScrTrue{}\% with the real links. On HackerOne the figures were \HoneScrMean{}\% and \HoneScrTrue{}\%. The real links exceeded all 199 permutations in both sources (Holm-adjusted $p=\CredScrP{}$ each), so real links do add exceedance, by \CredScrGain{} and \HoneScrGain{} points. This $p$-value assumes that, under the null, scores are exchangeable among the positives of an organisation. Item-level splits gave \CredSplitExc{}\% and \HoneSplitExc{}\% (over 20 splits per fit instead of the 5 used here). On CredData most of the rise therefore appears without real links. On HackerOne, where the rise is small, much of it does not. The larger rise occurred in the source with the larger blocks: the effective number of link groups is \CredEffGroups{} on CredData and \HoneEffGroups{} on HackerOne. The exact-risk audit varies the sampling unit instead of the split and shows the same pattern. Drawing single items, link groups or organisations gave \CredAudItem{}\%, \CredAudGroup{}\% and \CredAudOrg{}\% exceedance on CredData, and \HoneAudItem{}\%, \HoneAudGroup{}\% and \HoneAudOrg{}\% on HackerOne.
-
-\begin{table}[!htbp]
-\caption{Share of test shares above 5\% (in \%) in the sensitivity settings of the prospective test, 100 fits with 20 splits each, averaged over models.}
-\label{tab:linkedsens}
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\resizebox{\linewidth}{!}{\input{tables/linked_sens}}
-\end{table}
+On CredData the permuted links reproduced almost the whole effect: \CredScrMean{}\% of splits over budget on average, against \CredScrTrue{}\% with the real links. On HackerOne the figures were \HoneScrMean{}\% and \HoneScrTrue{}\%. The real links exceeded all 199 permutations in both sources (Holm-adjusted $p=\CredScrP{}$ each), so the observed links gave higher exceedance than permuted ones, by \CredScrGain{} and \HoneScrGain{} points. This $p$-value assumes that, under the null, scores are exchangeable among the positives of an organisation. Item-level splits on the same draws gave \CredScrItem{}\% and \HoneScrItem{}\%. On CredData most of the rise therefore appears without real links. On HackerOne, where the rise is small, much of it does not. The two sources also differ in block size, among other things: the effective number of link groups is \CredEffGroups{} on CredData and \HoneEffGroups{} on HackerOne. The exact-risk audit answers a different question, because it varies the unit drawn for calibration and not the split. Its ordering is the same. Drawing single items, link groups or organisations gave \CredAudItem{}\%, \CredAudGroup{}\% and \CredAudOrg{}\% exceedance on CredData, and \HoneAudItem{}\%, \HoneAudGroup{}\% and \HoneAudOrg{}\% on HackerOne.
 
 \paragraph{From item-level splits to new organisations.}
 The sum of the two contrasts is a post-hoc quantity. It was \CredTotal{} points on CredData and \HoneTotal{} on HackerOne, with pointwise 95\% intervals \CredTotalCI{} and \HoneTotalCI{}. The ordering of the three arms was the same in all eight sensitivity settings, which vary the negative class, the links, the organisation unit and the features and drop the largest organisation (Table~\ref{tab:linkedsens}). The mean behaves differently across sources. New owners raised the mean missed share on CredData to \CredNewInc{}\%, above budget, while it stayed at \HoneNewInc{}\% on HackerOne. Neither source supports a claim about useful automation. On HackerOne a rule at this budget closes only \HoneNewCov{}\% of reports.
