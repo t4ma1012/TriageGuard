@@ -2,7 +2,7 @@
 
 ## Tóm tắt (3 dòng)
 - Đã làm: thí nghiệm trên toàn bộ GUIDE, một mệnh đề, hai nguồn dữ liệu khác, bản thảo LNCS.
-- Kết quả: trung bình gần đúng mức, tần suất vượt mức thì không; phần lớn do incident dùng chung alert. Số và nguồn: `docs/RAID_KET_QUA.md`.
+- Kết quả: trung bình gần đúng mức, tần suất vượt mức thì không; phần lớn chênh lệch biến mất khi giữ incident dùng chung alert về một phía. Khoảng tin cậy chính quá rộng để kết luận. Số và nguồn: `docs/RAID_KET_QUA.md`.
 - Bạn cần làm: đọc bản thảo, điền tác giả và các khai báo, quyết định có nộp không.
 
 ## Đã làm gì, từng bước
@@ -11,7 +11,8 @@
 3. Chạy 200 lần chia với 3 mô hình, rồi tính khoảng tin cậy bằng cách bỏ lần lượt từng nhóm trong 20 nhóm tổ chức. WSL tắt lúc 14:04 nên phần này chạy lại từ đầu, các phần trước còn nguyên.
 4. Chứng minh Mệnh đề 1 (Claude viết). Codex Astra tìm ra phản ví dụ cho bản đầu, do thiếu một giả thiết; đã thêm.
 5. Codex Sol viết các phần văn. Claude viết phần lý thuyết và mọi đoạn về nhóm dùng chung alert.
-6. Review chéo: Codex Sol chỉ ra 12 điểm, trong đó có incident dùng chung alert ở hai phía. Claude đo thêm và viết lại luận điểm. Cursor chấm hai vòng, 5/10 rồi 4/10.
+6. Review chéo: Codex Sol chỉ ra 12 điểm, trong đó có incident dùng chung alert ở hai phía. Claude đo thêm và viết lại luận điểm. Codex Sol chấm lần hai, 7 điểm cần sửa, đã sửa. Cursor chấm hai vòng, 5/10 rồi 4/10.
+7. Chấm 600 mô tả bằng qwen3:8b cục bộ: xếp hạng kém hơn ngẫu nhiên, khoảng cách vẫn lặp lại.
 
 ## Vì sao làm vậy
 - Đổi cả luận điểm sau khi đã có kết quả chính: nếu giữ câu "đổi tổ chức làm vượt mức từ 4% lên 39%" thì người đọc hiểu sai nguyên nhân. Bài ghi rõ phần này là hậu kiểm.

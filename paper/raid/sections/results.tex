@@ -132,4 +132,7 @@ SecAlertBench has human attack labels and no organisation identifiers, so we use
 
 In an exploratory leakage probe, we added last verdict, suspicion level and evidence role back to the feature set for LR and XGB, separately and together. The largest change in mean new-organisation ROC AUC was \LeakMax{} at the reported precision. The main analysis keeps all three fields excluded.
 
-% LLM-PARAGRAPH
+\paragraph{Zero-shot language model.}
+As a side study we replaced the fitted scores by one that never saw a GUIDE grade. A local 8-billion-parameter model (\texttt{qwen3:8b}, 4-bit, no sampling) read the alert categories, techniques and entity types of an incident, and we used the relative probability of the answer ``yes'' to whether it is a true positive. Detector and title are anonymised integers in GUIDE, so the model did not receive them. We scored the 600 most frequent descriptions among development organisations. All other incidents went to review. The design was fixed after the main results were known and before any model score met a grade.
+
+The scored descriptions cover \LLMShare{}\% of confirm incidents. Among them the ROC AUC was \LLMAUC{}, worse than chance, so this score has no practical value for closing incidents, and we draw no conclusion about language models given richer evidence. The contrast between arms nevertheless recurred. Per-TP RCPS exceeded budget in \LLMExcSame{}\% of splits on the same organisations and \LLMExcNew{}\% on new ones, with mean missed shares of \LLMIncSame{}\% and \LLMIncNew{}\%, and closed \LLMCovSame{}\% and \LLMCovNew{}\% of incidents. The difference between the arms therefore does not require a model trained on GUIDE.

@@ -162,3 +162,5 @@
 | 12-25 16:26 | claude | ls data/interim/orgrisk/jack_*/wc -l; export OMP_NUM_THREADS=1; PY=/home/t4ma/projects/PPHM/.venv/bin/python … |  |
 | 12-25 16:26 | claude | grep -n "CI-CHECK" paper/raid/sections/*.tex / cut -c1-140 /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' … |  |
 | 12-25 16:26 | GPT:codex | -m gpt-6.2-sol -c model_reasoning_effort=high -s read-only "$R" </dev/null > docs/critiques/orgrisk-groups-so… |  |
+| 12-25 16:39 | claude | cat > scripts/orgrisk_dev_fix.py <<'E' """Recompute the development-part numbers behind the repair (they chos… |  |
+| 12-25 17:36 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' def ed(p,*rs): s=open(p).read() for a,b in rs: assert s.cou… |  |

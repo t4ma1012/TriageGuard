@@ -1,3 +1,4 @@
+2026-12-25 17:40 | RAID-paper bước 2–5: kết quả, bản thảo, báo cáo | Claude Opus 5.6 + Codex:Sol/high (viết, 2 lượt review) + Codex:Astra/high (chứng minh) + Cursor (2 lượt chấm) | Xong bản thảo; nhóm kiểm định chính không kết luận được; tính lại độc lập khớp | docs/RAID_KET_QUA.md
 2026-12-25 13:40 | RAID-paper bước 4 (một phần): nguồn thứ hai, thăm dò | Claude Opus 5.6 (chưa review chéo) | SecAlertBench: RCPS vượt 5% ở 25–31% lần chia khi rule mới, 5–11% khi cùng rule; AIT-ADS vẫn giữ; WitFoo bị loại; LLM chưa chạy | results/orgrisk/second.json
 2026-12-25 13:26 | RAID-paper bước 2–3: khóa giao thức, bắt đầu chạy | Claude Opus 5.6 (review Codex:Astra/high, nhận 11/11 ý) | Đang chạy nền, chưa có kết quả xác nhận | configs/orgrisk_protocol.json
 2026-12-25 13:15 | RAID-paper bước 1: rà soát tài liệu | Claude Opus 5.6 + 2 subagent (Sonnet, tra-cuu) | Góc còn trống nhưng hẹp hơn; 11 truy vấn, không phải tổng quan hệ thống | docs/RAID_NOVELTY.md
