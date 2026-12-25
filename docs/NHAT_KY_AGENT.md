@@ -82,3 +82,45 @@
 | 12-25 13:08 | claude | export PYTHONDONTWRITEBYTECODE=1; PY=/home/t4ma/projects/PPHM/.venv/bin/python; ls tests/*.py / wc -l ls test… |  |
 | 12-25 13:08 | GPT:codex | -m gpt-6-luna -c model_reasoning_effort=low --skip-git-repo-check -s read-only "reply with one word: ok" </de… |  |
 | 12-25 13:08 | claude | git status --short; python3 - <<'E' import json,glob,subprocess fs=subprocess.run("git ls-files -o --exclude-… |  |
+| 12-25 13:08 | claude | git add configs/guide_orgvote_protocol.json configs/secbench_*protocol.json docs/GIAI_THICH docs/RAID_BRIEF_2… |  |
+| 12-25 13:09 | subagent:general-purpose | Đọc toàn văn bài SOC liên quan |  |
+| 12-25 13:09 | subagent:tra-cuu | Tìm tài liệu conformal theo cụm |  |
+| 12-25 13:09 | tra-cuu | WebSearch: Dunn Wasserman Ramdas distribution-free prediction sets two-layer hierarchical models arXiv |  |
+| 12-25 13:09 | tra-cuu | WebSearch: conformal risk control clustered grouped data new group guarantee arXiv 2025 |  |
+| 12-25 13:09 | tra-cuu | WebSearch: Lee Barber Willett distribution-free inference with hierarchical data arXiv |  |
+| 12-25 13:09 | tra-cuu | WebSearch: conformal prediction intrusion detection alert triage security operations center selective classif… |  |
+| 12-25 13:09 | tra-cuu | WebFetch: https://arxiv.org/abs/1809.07441 |  |
+| 12-25 13:09 | tra-cuu | WebFetch: https://arxiv.org/abs/2306.06342 |  |
+| 12-25 13:09 | tra-cuu | WebFetch: https://arxiv.org/abs/2110.01052 |  |
+| 12-25 13:09 | tra-cuu | WebFetch: https://arxiv.org/abs/2208.02814 |  |
+| 12-25 13:09 | tra-cuu | WebFetch: https://arxiv.org/abs/2101.02703 |  |
+| 12-25 13:09 | tra-cuu | WebFetch: https://arxiv.org/abs/2611.10472 |  |
+| 12-25 13:10 | tra-cuu | WebSearch: conformal prediction multiple environments generalization new environment guarantee arXiv |  |
+| 12-25 13:10 | tra-cuu | WebSearch: Transcend conformal malware detection selective classification deployment drift Transcending |  |
+| 12-25 13:10 | tra-cuu | WebSearch: conformal prediction cross-site hospital transfer new site guarantee clustered patients multi-cent… |  |
+| 12-25 13:10 | tra-cuu | WebFetch: https://link.springer.com/article/10.1007/s44564-026-00033-y |  |
+| 12-25 13:10 | tra-cuu | WebFetch: https://arxiv.org/abs/2010.03856 |  |
+| 12-25 13:10 | tra-cuu | WebFetch: https://www.mdpi.com/2079-9292/15/18/4084 |  |
+| 12-25 13:10 | tra-cuu | WebFetch: https://arxiv.org/abs/2601.01223 |  |
+| 12-25 13:11 | claude | mkdir -p data/interim/orgrisk results/orgrisk cat > src/orgrisk_data.py <<'E' """All labelled GUIDE incidents… |  |
+| 12-25 13:12 | claude | PY=/home/t4ma/projects/PPHM/.venv/bin/python; time timeout 580 $PY -m src.orgrisk_data table 1h 0 all; ls -la… |  |
+| 12-25 13:12 | claude | WebSearch: alert triage model cross-organization generalization new customer tenants security operations cent… |  |
+| 12-25 13:12 | claude | WebSearch: conformal risk control new cluster hierarchical data cluster-level calibration unseen site false n… |  |
+| 12-25 13:12 | claude | WebSearch: sepsis OR clinical prediction threshold sensitivity guarantee new hospital external validation clu… |  |
+| 12-25 13:12 | claude | WebSearch: SOC alert auto-close threshold calibration unseen tenant organization conformal false negative gua… |  |
+| 12-25 13:12 | claude | cat > /tmp/claude-1000/s/822353308384/scratchpad/bench.py <<'E' import time,numpy as np,pandas as pd from sci… |  |
+| 12-25 13:13 | claude | S=/tmp/claude-1000/s/822353308384/scratchpad; sed -i 's/xv=x\[inv\]/xv=x[np.flatnonzero(va)[inv]]/' $S/bench.… |  |
+| 12-25 13:15 | claude | cat > docs/RAID_NOVELTY.md <<'E' # RAID: rà soát tài liệu và điểm khác biệt (bước 1, 2026-12-25) **Kết luận.*… |  |
+| 12-25 13:18 | claude | cat > /tmp/claude-1000/s/822353308384/scratchpad/dev.py <<'E' import sys,numpy as np,pandas as pd;from multip… |  |
+| 12-25 13:19 | claude | cat >> src/orgrisk.py <<'E' def shadow(data, lev, n_lev, test, k_global, alpha, share, mode): """Shadow perio… |  |
+| 12-25 13:21 | claude | cat > src/orgrisk_run.py <<'E' """Confirmatory runs on the 70% of GUIDE organisations not used for any choice… |  |
+| 12-25 13:21 | GPT:codex | -m gpt-6.3-astra -c model_reasoning_effort=high -s read-only "$(cat $S/rev1.txt)" </dev/null > $S/rev1.out 2>… |  |
+| 12-25 13:21 | claude | cd /tmp/claude-1000/s/822353308384/scratchpad; mkdir -p wf; for u in "https://huggingface.co/api/datasets/wit… |  |
+| 12-25 13:21 | claude | WebSearch: public dataset security alerts incidents multiple organizations customers analyst labels true posi… |  |
+| 12-25 13:21 | claude | PY=/home/t4ma/projects/PPHM/.venv/bin/python; $PY - <<'E' import json,pandas as pd,numpy as np d=pd.DataFrame… |  |
+| 12-25 13:24 | claude | python3 - <<'E' import re p='src/orgrisk.py';s=open(p).read() s=s.replace('''class Data: ''','''def unit_rows… |  |
+| 12-25 13:26 | claude | python3 - <<'E' import json p='configs/orgrisk_protocol.json';P=json.load(open(p)) P["arms"].update(same_org_… |  |
+| 12-25 13:27 | claude | curl -s localhost:11434/api/tags / python3 -c " import json,sys for m in json.load(sys.stdin)['models']: prin… |  |
+| 12-25 13:29 | claude | cat > src/orgrisk_second.py <<'E' """The same transfer question on two other sources, with the engine of src/… |  |
+| 12-25 13:33 | claude | sed -i 's/a.signature.astype(str))/a.signature.astype(object).fillna("").astype(str))/; s/a.rule_desc.astype(… |  |
+| 12-25 13:35 | claude | sed -i 's/print(s.loc\[(slice(None), .05)\].round(3).to_string())/print(s.reset_index().query("alpha == .05")… |  |
