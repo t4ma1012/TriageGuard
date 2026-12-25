@@ -203,3 +203,9 @@
 | 12-25 23:49 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; OMP_NUM_THREADS=1 /home/t4ma/projects/PPHM/.venv/bin/python… |  |
 | 12-25 23:50 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python python3 - <<'E… |  |
 | 12-25 23:51 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat results/orgrisk/scramble.json; python3 -c " import json… |  |
+| 12-25 23:52 | Cursor | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' p='paper/raid/sections/abstract.tex';s=open… |  |
+| 12-25 23:53 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' p='docs/RAID_KET_QUA.md';s=open(p).read() i… |  |
+| 12-25 23:55 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat /tmp/claude-1000/s/043272498157/scratchpad/cur.log / ta… |  |
+| 12-25 23:55 | GPT:codex | -m gpt-6.2-sol -c model_reasoning_effort=high -s read-only -o docs/critiques/linked-paper-sol-v2.md - < $S/re… |  |
+| 12-25 23:59 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat > /tmp/claude-1000/s/043272498157/scratchpad/fix2.py <<… |  |
+| 12-26 00:00 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' p='docs/RAID_KET_QUA.md';s=open(p).read() d… |  |

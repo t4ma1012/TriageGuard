@@ -17,7 +17,8 @@ SCR = LIM = None
 
 def init(g):
     global SCR, LIM
-    o.MIN_DF = 20  # src.linked lowers it for its own sources
+    o.MIN_DF, o.THREADS = 20, 1  # src.linked changes both for its own sources
+    assert k.P["alpha"] == .05 and o.DELTA == .10  # the GUIDE protocol's levels, reused through src.linked
     c.init(g)
     SCR, LIM = k.scrambles(c.D, SCRAMBLES), k.limits(int(c.D.y.sum()))
 

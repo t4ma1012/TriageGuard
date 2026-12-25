@@ -20,6 +20,12 @@ def load(source, name, fits):
     if "kind" in d:
         p = d[d.kind == "primary"]
         assert len(p) == 9 * fits and len(p[["seed", "model", "arm"]].drop_duplicates()) == len(p) and set(p.seed) == set(range(fits)), name
+        for kind, key, n in (("detail", ["seed", "resplit", "model", "arm", "alpha", "method"], 9 * len(P["alphas"]) * 3 * P["described_resplits"]), ("scramble", ["seed", "model", "scramble"], 3 * (P["scrambles"] + 1))):
+            q = d[d.kind == kind]
+            assert len(q) == (n * fits if name.startswith("main_") else 0) and not q.duplicated(key).any(), (name, kind)
+            assert set(q.model) <= {"svm", "lr", "xgb"} and set(q.seed) <= set(range(fits)), (name, kind)
+    else:
+        assert len(d) == 9 * P["audit_fits"] and not d.duplicated(["seed", "model", "unit"]).any(), name
     return d
 
 
@@ -60,9 +66,11 @@ def permutation(full):
 
 
 def main():
-    res = dict(contrasts=[], permutation={}, arms=[], sensitivity=[], audit=[])
+    res = dict(fingerprint={}, primary_arms=[], contrasts=[], permutation={}, arms=[], sensitivity=[], audit=[])
     for s in SOURCES:
         d = load(s, f"main_{s}", P["fits"])
+        res["fingerprint"][s] = fingerprint(s)
+        res["primary_arms"] += d[d.kind == "primary"].groupby(["arm", "model"]).exceed.mean().reset_index().assign(source=s).to_dict("records")
         res["contrasts"] += contrasts(s, d)
         res["permutation"][s] = permutation(d)
         g = d[d.kind == "detail"].groupby(["arm", "model", "alpha", "method"])

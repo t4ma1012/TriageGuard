@@ -54,16 +54,15 @@ for s, (nm, label) in SRC.items():
 table("linked", ["Source", "Contrast in over-budget frequency", "Estimate", "Simultaneous 95\\%", "SVM", "LR", "XGB", "Verdict"], rows, "llrrrrrl")
 
 # levels of each arm: primary statistic (20 re-splits) and one described split per fit
-prim = {}
-for f in ("cred", "h1"):
-    d = pd.read_parquet(f"data/interim/linked/main_{f}.parquet")
-    prim[f] = d[d.kind == "primary"].groupby("arm").exceed.mean()
+prim = pd.DataFrame(res["primary_arms"]).groupby(["source", "arm"]).exceed.mean()
+for s, (nm, _) in SRC.items():
+    put(nm + "ScrGain", pct(res["permutation"][s]["true"] - res["permutation"][s]["permuted_mean"]))
 rows = []
 for s, (nm, label) in SRC.items():
     for a, (an, al) in ARM.items():
         r = a5.loc[(s, a)]
         rows.append([label if a == "same_split" else "", al, pct(prim[s][a], 0), pct(r.inc), f"{pct(r.inc_q10)}--{pct(r.inc_q90)}", pct(r.coverage), pct(r.shared_org, 0), pct(r.shared_group, 0)])
-        put(f"{nm}{an}Exc", pct(prim[s][a], 0)), put(f"{nm}{an}Inc", pct(r.inc)), put(f"{nm}{an}Cov", pct(r.coverage)), put(f"{nm}{an}SharedOrg", pct(r.shared_org, 0)), put(f"{nm}{an}SharedGroup", pct(r.shared_group, 0))
+        put(f"{nm}{an}CalPos", f"{r.cal_pos:,.0f}"), put(f"{nm}{an}Exc", pct(prim[s][a], 0)), put(f"{nm}{an}Inc", pct(r.inc)), put(f"{nm}{an}Cov", pct(r.coverage)), put(f"{nm}{an}SharedOrg", pct(r.shared_org, 0)), put(f"{nm}{an}SharedGroup", pct(r.shared_group, 0))
 table("linked_arms", ["Source", "Calibration and test", "Splits $>5\\%$", "Missed", "10--90\\%", "Closed", "Shared org.", "Shared link"], rows, "llrrrrrr")
 
 T = {("cred", "x_dropped"): "CredData, test values and placeholders dropped", ("cred", "file_links_only"): "CredData, links by file only", ("cred", "repo_as_org"): "CredData, repository as organisation",

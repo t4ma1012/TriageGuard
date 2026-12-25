@@ -113,6 +113,8 @@ for s, sl in (("secbench", "SecAlertBench (rules)"), ("ait", "AIT-ADS (scenarios
     for k in ("crc_inc", "rcps_inc", "crc_org"):
         x, y = sec.loc[(s, k, "same_cluster")], sec.loc[(s, k, "new_cluster")]
         rows.append([sl if k == "crc_inc" else "", METHOD[k].replace("org.", "cluster"), pct(x.inc), pct(y.inc), pct(x.exceed, 0), pct(y.exceed, 0), pct(x.coverage), pct(y.coverage)])
+for s, nm in (("secbench", "Sec"), ("ait", "Ait")):
+    put(nm + "Same", pct(sec.loc[(s, "rcps_inc", "same_cluster")].exceed, 0)), put(nm + "New", pct(sec.loc[(s, "rcps_inc", "new_cluster")].exceed, 0))
 table("second", ["Source (cluster)", "Method, unit", "same", "new", "same", "new", "same", "new"], rows, "llrrrrrr")
 
 # macros

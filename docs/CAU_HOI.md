@@ -7,3 +7,10 @@
 5. **Codex hết hạn mức lúc 15:29, có lại 16:32** (25/12). Đã chạy lại lúc 16:33 và xử lý xong, không cần quyết gì.
 6. **Phát hiện hậu kiểm làm đổi luận điểm chính.** 36% incident GUIDE dùng chung alert, nên đối chứng "cùng tổ chức" đã khóa bị lạc quan. *Đề xuất:* giữ số đã khóa, trình bày kiểm tra hậu kiểm ngay cạnh, ghi rõ là hậu kiểm (đã làm).
 7. **Nộp ở đâu?** Nhóm kiểm định chính không kết luận được. *Đề xuất:* nhắm Computers & Security, hoặc tìm bộ dữ liệu có mã tổ chức trước khi nộp RAID 2027.
+
+## Đợt 2 (2026-12-25)
+
+8. **Nộp ở đâu (thay câu 7)?** Kiểm định khóa trước đã có, nhưng trên dữ liệu không phải SOC, và điểm chấm vẫn 5/10. *Đề xuất:* Computers & Security.
+9. **HackerOne theo Điều khoản dịch vụ.** Brief ghi trang dữ liệu không nêu giấy phép, nhưng thẻ dữ liệu có ghi "available under HackerOne's Terms of Service". Phần điều khoản đã đọc không nói về nghiên cứu hay phát tán lại. *Đề xuất:* chỉ công bố số gộp như hiện tại; trước khi nộp, bạn tự quyết có cần hỏi HackerOne không.
+10. **Cursor hết hạn mức tuần** (có lại sau 6 ngày, khoảng 31/12). *Đề xuất:* nhờ Cursor chấm lại bản này khi có hạn mức, vì đợt 2 mới có một bên review bản thảo.
+11. **Dọn thư mục tạm.** File gốc của CredData (có bí mật thật từ repo công khai) và file HackerOne (có tên người báo cáo) còn trong thư mục tạm của phiên. Một vòng chờ cũ cũng còn chạy, vô hại. Lệnh có `rm`/`kill` của tôi bị từ chối một lần nên tôi không tự dọn. *Đề xuất:* bạn chạy lệnh ở cuối báo cáo của phiên này.
