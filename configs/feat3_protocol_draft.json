@@ -1,0 +1,205 @@
+{
+ "title": "After k graded incidents of its own, how well do GUIDE's five columns rank the later incidents of an organisation that the models have never seen, and how much of that is only knowing the organisation's TP rate?",
+ "status": "NOT LOCKED AND NOT RUN on the confirm organisations. The feasibility gate below failed for one of the four quantities, and the brief of round 5 forbids loosening the design to get numbers. The text is the protocol as it would have been locked; it waits for a decision of the user (docs/CAU_HOI.md, question 21). If it is run, it is the FIFTH study of this repository that uses these organisations, not a preregistration on unseen data.",
+ "seen_before_lock": [
+  "Joint shares and AUC at known and new organisations on the confirm part (results/feat2/results.json), including that shuffling grades inside organisations keeps .852 of .879. So it is expected, not a discovery, that an organisation's TP rate raises the pooled AUC a lot.",
+  "Everything on the 30% development organisations with this code.",
+  "On the confirm part only the loading of the tables was run, to measure memory. No count, fit or score of this design was looked at there."
+ ],
+ "partition": "Same hash as configs/orgrisk_protocol.json: 30% development, 70% confirm organisations.",
+ "design": "Per seed, organisations are halved by the hash of round 4. The models are fitted on all incidents of one half and applied to the other half, in both directions, so every tested organisation is new to its model. Of a tested organisation the first k incidents by first alert count as graded, k = 0, 5, 10, 20, 50. ONE set of organisations and ONE set of test incidents for every k: organisations with more than 50 graded incidents; incidents that start more than one hour after the 50th and share no alert, directly or through others, with the first 50. The grades of the first k are used once; nothing is updated during the test.",
+ "assumptions": [
+  "GUIDE does not say when a grade was given. We assume that the first k grades are available at the start of the test. For k < 50 the test starts later than that anyway; for k = 50 it starts one hour later. The check `day` asks for one more day. This assumption is stated next to the result.",
+  "First means first in the release window of about three weeks, not first after onboarding.",
+  "With small k the grades are also older. The curve mixes amount and age.",
+  "The fitted models use incidents of other organisations from the whole window, also later ones. So this is a retrospective comparison of arms with the same fitted model, not the performance of a deployment after two days."
+ ],
+ "selection": "The tested organisations are large by design. On the development part they are 26% of the organisations, and their test incidents are 82% of all development incidents (204,774 of 250,273); their median size is 171 against 8 for all. Nothing is claimed for organisations with 50 incidents or fewer. The check `smaller` repeats k = 5, 10, 20 for organisations with more than 20.",
+ "models": "SVM, LR and XGB of src/orgrisk.py, unchanged, refitted for each of the 31 subsets of the five columns; feature blocks of round 4. SVM margins become logits by a logistic fit on the training incidents.",
+ "use_of_local_grades": "Logit of the global model plus a correction for the organisation: one intercept with prior variance v0 and one deviation per value of the columns in use with prior variance v1, fitted by the mode of the penalised logistic likelihood on the k local incidents (a random-effects logistic regression with the global model as offset). One pair of variances per arm for all k, subsets, models: the best mean of pooled AUC and mean AUC inside organisations on the development part (results/feat3/tune.json).",
+ "arms": {
+  "full": "intercept and values",
+  "level": "intercept only. Its mode depends on the k grades only through their number of TPs (and on the model's scores of the k incidents). The operational control: what a customer's TP rate gives",
+  "rate": "full, after every one of the k grades was replaced by their mean. Same machinery and priors as full, and it still sees which values occur, but not which of them were TPs. full minus rate is the information in the pairing of grades and values",
+  "shuffled": "full, after the k grades were permuted among the k incidents of the organisation (one draw per seed). Noisier than `rate`",
+  "local": "full without anything from other organisations: offset 0, only the k local grades, all five columns",
+  "last_t": "no model: the grade of the latest of the k incidents with a title of this incident, otherwise the smoothed local TP rate (TPs + .5) / (k + 1), which lies between the two grades",
+  "last_d": "the same with the detector"
+ },
+ "measures": {
+  "auc": "pooled ROC AUC over the test incidents of one organisation half, mean over models, directions, five seeds. It rises when organisations with many TPs are recognised. Such a rise is called KNOWING THE ORGANISATION'S TP RATE and never recovery of a feature.",
+  "within": "mean AUC inside organisations with at least five test incidents of each class. The TP rate cannot change it; only this measure and the comparison with `level` speak about values."
+ },
+ "averaging": "Every number is a plain mean over the runs (three models, two directions, five seeds); the AUC inside organisations is a plain mean over the organisations of one direction, then over runs.",
+ "shapley": "Exact Shapley values of the five columns. (a) Of the value full(S) minus level(S) over the subsets S, with 0 for the empty set: the five parts add up exactly to what the values add to the local TP rate. These parts answer which column helps. (b) Of the AUC at each k, where the empty set is worth the AUC of the local TP rate alone. (b) falls for most columns when k grows, because the rate takes over what they said about the organisation; it is reported in the results file and not used to explain (a).",
+ "seeds": 5,
+ "family": {
+  "main_k": 20,
+  "why_20": "chosen on the development part before the lock: the median tested organisation has 20 incidents after about two days; 50 take more than five",
+  "quantities": [
+   "pooled AUC, level minus k = 0: what the TP rate alone buys",
+   "pooled AUC, full minus level: what the values add to it",
+   "pooled AUC, full minus rate: what the pairing of grades and values adds",
+   "AUC inside organisations, full at k = 20 minus k = 0 (= full minus level there): what the values buy inside an organisation"
+  ],
+  "interval": "Delete-a-group jackknife over the 20 organisation groups of the GUIDE study, everything refitted (prior variances fixed), t with 19 degrees of freedom, Bonferroni over four. The smallest and largest estimate with one group deleted are reported; a conclusion whose estimate changes its sign when one group is deleted is called fragile.",
+  "verdict": "above / below: the interval excludes zero; otherwise inconclusive"
+ },
+ "feasibility_gate": {
+  "rule": "Set before any interval of this design was computed: the confirm run happens only if the expected simultaneous half-width of all four quantities is at most .05 AUC, about a quarter of the gap between known and new organisations in round 4 (.221). Otherwise this part stops.",
+  "how": "half-width = development jackknife error times .65 times the t quantile; .65 because the confirm part has about 2.3 times as many organisations, as in round 4. Power is given for true effects of .02, .05 and .10 besides the development estimate.",
+  "passed": false,
+  "expected": [
+   {
+    "measure": "auc",
+    "contrast": "level",
+    "shrink": 0.65,
+    "half_width": 0.13,
+    "power_0.02": 0.019,
+    "power_0.05": 0.065,
+    "power_0.1": 0.298,
+    "power_development": 0.999,
+    "development": 0.284
+   },
+   {
+    "measure": "auc",
+    "contrast": "values",
+    "shrink": 0.65,
+    "half_width": 0.036,
+    "power_0.02": 0.137,
+    "power_0.05": 0.84,
+    "power_0.1": 1.0,
+    "power_development": 0.747,
+    "development": 0.045
+   },
+   {
+    "measure": "auc",
+    "contrast": "over_rate",
+    "shrink": 0.65,
+    "half_width": 0.031,
+    "power_0.02": 0.195,
+    "power_0.05": 0.944,
+    "power_0.1": 1.0,
+    "power_development": 0.857,
+    "development": 0.044
+   },
+   {
+    "measure": "within",
+    "contrast": "values",
+    "shrink": 0.65,
+    "half_width": 0.024,
+    "power_0.02": 0.352,
+    "power_0.05": 0.997,
+    "power_0.1": 1.0,
+    "power_development": 1.0,
+    "development": 0.099
+   }
+  ]
+ },
+ "negative_results": [
+  "An interval that contains zero is reported as `no added value shown`, with its upper limit. It is never read as equivalence or as proof that a simpler rule is enough.",
+  "An interval below zero is reported as harm.",
+  "Comparisons with local, last_t and last_d are descriptive: where full does not beat them we say that its advantage was not shown."
+ ],
+ "secondary": "Pointwise 95% intervals, no multiplicity correction, called descriptive: all other k, all Shapley parts, full against shuffled, local, last_t and last_d, single models. Which column carries most of the added value at k = 20: ranks that pairwise intervals leave possible (a family of its own: Bonferroni over 20 = ten pairs, pooled and inside). A rank at k = 20 says nothing about which column helps first; the parts at every k are shown instead.",
+ "checks": "src/feat3_checks.py, point estimates: `day`, `smaller`, and `ceiling` (each organisation scored by the TP rate of its own test incidents).",
+ "wording": "Important means that the models rely on a column to guess the customer's grade, not that it causes or proves an attack.",
+ "stopping": "Every stage runs once on the confirm part. Crash repairs are logged in docs/PROGRESS.md. The design does not change after the lock. Null and adverse results are reported.",
+ "second_implementation": "scripts/recheck_feat3.py: from the raw rows, other tables, one organisation at a time, primal instead of dual solution, scikit-learn AUCs. It refits all runs without deletion, all runs with one deleted group, and the runs with all five columns for all 20 deletions, from which it computes the intervals and verdicts of the family again. The other intervals are checked from the stored deletions. Shared by design: the hash draws, the permutations of `shuffled`, the prior variances, scikit-learn and XGBoost. Tolerances: 1e-4 for one AUC of boosted trees, .02 (.04 inside organisations) for one linear fit, .002 for averages, .001 for the family. The largest gaps are reported. On the development part 4 of 26,310 comparisons of single fits exceeded a first tolerance of .01, all SVM at k = 0 (largest .013). The cause was checked: with the default stopping tolerance the same SVM gives .668 or .679 depending on the order of the columns, with a tight one .668 for both. The default is kept because the models are those of the earlier studies.",
+ "prior_variances": {
+  "full": [
+   10.0,
+   10.0
+  ],
+  "level": [
+   30.0,
+   0.0
+  ],
+  "local": [
+   3.0,
+   30.0
+  ]
+ },
+ "feasibility_development": {
+  "kmax": 50,
+  "organisations": 1797,
+  "tested": 460,
+  "test_incidents": 204774,
+  "test_tp": 37982,
+  "incidents": 250273,
+  "tp": 49042,
+  "both_classes": 309,
+  "five_of_each": 227,
+  "effective_tp_organisations": 20.3512503084501,
+  "largest_tp_share": 0.1550734558475067,
+  "five_largest_tp_share": 0.39887315043968197,
+  "median_size_tested": 171.0,
+  "median_size_all": 8.0,
+  "tp_rate_tested": 0.1854825319620655,
+  "days_to_kmax": [
+   2.26,
+   5.44,
+   9.04
+  ]
+ },
+ "development_result": [
+  {
+   "measure": "auc",
+   "k": 20,
+   "contrast": "level",
+   "estimate": 0.2837,
+   "se": 0.0724,
+   "lo": 0.084,
+   "hi": 0.4834,
+   "one_group_deleted": [
+    0.24497462046595686,
+    0.32045835149967494
+   ],
+   "verdict": "above"
+  },
+  {
+   "measure": "auc",
+   "k": 20,
+   "contrast": "values",
+   "estimate": 0.0451,
+   "se": 0.0202,
+   "lo": -0.0106,
+   "hi": 0.1008,
+   "one_group_deleted": [
+    0.030113869484938216,
+    0.05251721779230045
+   ],
+   "verdict": "inconclusive"
+  },
+  {
+   "measure": "auc",
+   "k": 20,
+   "contrast": "over_rate",
+   "estimate": 0.0439,
+   "se": 0.0173,
+   "lo": -0.0039,
+   "hi": 0.0916,
+   "one_group_deleted": [
+    0.03186332110287082,
+    0.05136720803251171
+   ],
+   "verdict": "inconclusive"
+  },
+  {
+   "measure": "within",
+   "k": 20,
+   "contrast": "values",
+   "estimate": 0.0985,
+   "se": 0.0134,
+   "lo": 0.0616,
+   "hi": 0.1355,
+   "one_group_deleted": [
+    0.09474116402605737,
+    0.10708371345601286
+   ],
+   "verdict": "above"
+  }
+ ],
+ "gate_outcome": "Failed. Expected half-widths on the confirm part: .130 for what the TP rate buys, .036, .031 and .024 for the other three. The rule looked at the width only. The first quantity is estimated at .284, so the expected chance of a conclusive interval is above .99 although its size would stay vague. A rule on power would have passed. We noticed this after seeing the widths, and therefore did not change the rule.",
+ "review": "Codex gpt-6.3-astra (high) reviewed the draft and the code: docs/critiques/feat3-protocol-astra.md, 12 points, answers at its end. The development runs were repeated with the corrected code."
+}

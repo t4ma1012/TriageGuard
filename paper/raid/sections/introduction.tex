@@ -7,13 +7,14 @@ The last question matters because a vendor serves many customers, and a feature 
 
 GUIDE~\cite{freitas2024guide}, a public collection of incidents graded by thousands of organisations, lets us separate the two. We score the same incidents twice: by models that were trained on other incidents of the same organisation, and by models trained on other organisations only. We refit three model families on every subset of the five alert columns that they read. This gives each column a share of the ranking quality when all are read together, for known and for new organisations, with intervals that respect how incidents cluster in organisations.
 
-Two results stand out. The alert title has the largest estimated share at known organisations and is the only column with a detectable loss at new ones. The type of the entities involved is the only column with a detectable share at new organisations. The order of the columns there stays unresolved. A control puts the scores at known organisations into perspective: models trained on grades that were shuffled inside each organisation do almost as well there as models trained on the real ones.
+Two results stand out. The alert title is the only column with a detectable loss at new organisations, and the type of the entities involved is the only one with a detectable share there. A control puts the scores at known organisations into perspective: models trained on grades that were shuffled inside each organisation do almost as well there as models trained on the real ones.
 
 \paragraph{Contributions.}
 \begin{enumerate}
 \item We compare the importance of the same columns, for the same test incidents, between organisations that a triage model knows and organisations that it does not, with simultaneous intervals and uncertainty on the ranks (Sect.~\ref{sec:shares}). The design was locked before it touched the confirm organisations.
 \item We report which readable values move scores towards or away from TP, whether organisations agree on the direction, and how the columns add up in single incidents (Sect.~\ref{sec:shares}).
 \item We divide the loss at new organisations into values never met and the TP level of organisations, measure how often identical inputs receive different grades, and score nine features that need no grades (Sect.~\ref{sec:why}).
+\item We estimate, on development organisations only, what the first 5 to 50 graded incidents of a new organisation add, and separate its TP rate from the values of the columns (Sect.~\ref{sec:labels}).
 \item We repeat the ranking on two small sources with readable text, where hour and weekday rank alerts best on one of them (Sect.~\ref{sec:readable}).
 \item In a separate experiment, we measure whether an automatic closure threshold keeps a budget for missed TPs on new organisations, on GUIDE and in a prospective test on two other sources (Sect.~\ref{sec:threshold}).
 \end{enumerate}

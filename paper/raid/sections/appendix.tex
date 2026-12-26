@@ -12,6 +12,14 @@ Table~\ref{tab:card} describes all 45 columns over all \FtRows{} evidence rows o
 
 \section{Column Shares: Other Measures, Models and Splits}
 \label{app:shares}
+\begin{table}[!htbp]
+\caption{AUC attributed to each column by four measures. In \emph{Pair as one}, title and detector enter the Shapley value as one unit. Point estimates; the text gives intervals for the pair. Shuffling title or detector alone creates pairs that do not occur.}
+\label{tab:measures}
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/feat2_measures}}
+\end{table}
+
 Table~\ref{tab:models} gives the shares by model, inside new organisations with at least five incidents of each class, and for a split by time: models train on incidents complete before the median first alert and are tested on later ones. The shares for later incidents are point estimates. Table~\ref{tab:parts} divides the loss of single columns, and Table~\ref{tab:single} scores the nine grade-free features next to the five columns.
 
 \begin{table}[!htbp]
@@ -38,6 +46,48 @@ Table~\ref{tab:models} gives the shares by model, inside new organisations with 
 \input{tables/feat2_single}
 \end{table}
 
+One feature departs from the protocol: the count of earlier alerts lacks the promised bin of its own for organisations without a past, which concerns \GsNoPast{}\% of the incidents. With that bin its AUC is still \GsPastFixed{}, and adding an indicator for a missing past to the feature sets leaves their AUCs unchanged to three decimals. Table~\ref{tab:labs} gives the field groups of the two readable sources of Sect.~\ref{sec:readable}.
+
+\begin{table}[!htbp]
+\caption{Field groups on the two readable sources: Shapley share, AUC of the group alone, and AUC lost when it is left out. Point estimates, means over SVM, LR and XGB. In AIT-ADS the grade was derived from some of these fields.}
+\label{tab:labs}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{.92\linewidth}{!}{\input{tables/feat2_labs}}
+\end{table}
+
+\section{Grades of a New Organisation: All Arms}
+\label{app:labels}
+All numbers of this section come from development organisations (Sect.~\ref{sec:labels}). The prior variances of the correction were chosen on the same organisations, one pair per arm, so the absolute AUCs may be slightly optimistic. Table~\ref{tab:labelarms} lists every arm. The two indented rows see the values of the $k$ incidents but not which of them were TPs. Inside organisations they fall below the global model, since they attach the rate to whatever values occurred. The AUCs of \LcOrgs{} organisations rest on few large ones: their TPs are as concentrated as those of \LcEff{} organisations of equal size, and \LcBoth{} organisations have five test incidents of each class. An organisation needed a median of \LcDaysTwenty{} days for its first 20 incidents and \LcDaysFifty{} for 50. In \LcNoTpFive{}\% of the organisations none of the first five incidents was a TP. Scoring every organisation by the TP rate of its own \emph{test} incidents, the most that a rate can give, yields AUC \LcCeiling{}.
+
+\begin{table}[!htbp]
+\caption{AUC at new organisations after $k$ graded incidents of their own, with pointwise 95\% intervals. Development organisations.}
+\label{tab:labelarms}
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/feat3_arms}}
+\end{table}
+
+Table~\ref{tab:labelshares} divides what the values add to the TP rate among the columns, by Shapley values of the difference between the two arms. Table~\ref{tab:labelchecks} repeats the main arms with one more day between the 50th incident and the test, and with all organisations of more than 20 incidents. A second implementation refitted all runs without deletions and the main runs with each of the 20 groups deleted, and reproduced the four main quantities and their verdicts.
+
+\begin{table}[!htbp]
+\caption{Which columns carry what the values add to the local TP rate, with pointwise 95\% intervals. Development organisations.}
+\label{tab:labelshares}
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/feat3_shares}}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Two checks of the design. AUC over all test incidents and mean AUC inside organisations, point estimates. Development organisations.}
+\label{tab:labelchecks}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/feat3_checks}
+\end{table}
+
 \section{Direction of Readable Values}
 \label{app:values}
 Table~\ref{tab:allvalues} lists all values with a direction, then the six most frequent mixed ones. For SVM and LR the sign is that of the coefficient. For XGB it is the mean TreeSHAP contribution where the value is present minus where it is absent. A sign is shown if at least two thirds of the fits agree in which all three models can judge the value (at least six of ten). An effect of exactly zero, which occurs when the trees do not use a value, counts for neither side.
@@ -54,6 +104,8 @@ Table~\ref{tab:allvalues} lists all values with a direction, then the six most f
 
 \section{All Column Sets}
 \label{app:sets}
+After permuting the scores of TPs across organisations, the over-budget figure for new organisations falls to \FtShufMin{}--\FtShufMax{}\%. The permutation also breaks up groups of linked incidents, so this points to clustered TP scores without separating the two levels. Fewer over-budget splits can also just mean that less is closed: with the title alone, \FtTitleOnlyNew{}\% of splits exceed the budget, but only \FtTitleOnlyClosed{}\% of incidents are closed, against \FtFullClosed{}\% with all five columns.
+
 Table~\ref{tab:sets} lists all \FtSets{} column sets of Sect.~\ref{sec:threshold}. No set contains the last verdict, the suspicion level, the evidence role or the action fields.
 
 \begin{table}[!htbp]

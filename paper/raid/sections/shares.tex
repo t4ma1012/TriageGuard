@@ -26,18 +26,10 @@ By point estimates the title goes from first to last and the entity type from th
 \label{fig:shares}
 \end{figure}
 
-\begin{table}[!htbp]
-\caption{AUC attributed to each column by four measures. In \emph{Pair as one}, title and detector enter the Shapley value as one unit. Point estimates; the text gives intervals for the pair. Shuffling title or detector alone creates pairs that do not occur.}
-\label{tab:measures}
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{\input{tables/feat2_measures}}
-\end{table}
-
 \paragraph{Do other measures agree?}
-On title and detector, yes (Table~\ref{tab:measures}). Taken as one unit, the pair has a share of \GsPairKnown{} \GsPairKnownCI{} at known and \GsPairNew{} \GsPairNewCI{} at new organisations. Leaving both out costs \GsPairOutKnown{} of AUC at known organisations and changes it by \GsPairOutNew{} \GsPairOutNewCI{} at new ones. Shuffling both costs \GsPairShufKnown{} and \GsPairShufNew{}. Leaving out the detector alone costs only \GsDetectorOutKnown{} even at known organisations. Read on its own, that number would call the detector useless. It only says that a refitted model does well without it when it still has the title.
+On title and detector, yes (Table~\ref{tab:measures}, Appendix~\ref{app:shares}). Taken as one unit, the pair has a share of \GsPairKnown{} \GsPairKnownCI{} at known and \GsPairNew{} \GsPairNewCI{} at new organisations. Leaving both out costs \GsPairOutKnown{} of AUC at known organisations and changes it by \GsPairOutNew{} \GsPairOutNewCI{} at new ones. Shuffling both costs \GsPairShufKnown{} and \GsPairShufNew{}. Leaving out the detector alone costs only \GsDetectorOutKnown{} even at known organisations, because a refitted model still has the title.
 
-On the category the measures disagree. At new organisations shuffling it costs as much (\GsCategoryShufNew{}) as shuffling the entity type (\GsEntityShufNew{}), whereas leaving it out and refitting costs \GsCategoryOutNew{} against \GsEntityOutNew{}. The two measures answer different questions: how much a fitted model leans on a column, and how much a refitted model misses it. The three model families give the same picture, with a larger share for the entity type in the boosted trees (Appendix~\ref{app:shares}). So does a split by time, in which the models train on earlier and are tested on later incidents.
+On the category the measures disagree. At new organisations shuffling it costs as much (\GsCategoryShufNew{}) as shuffling the entity type (\GsEntityShufNew{}), whereas leaving it out and refitting costs \GsCategoryOutNew{} against \GsEntityOutNew{}. The three model families give the same picture, with a larger share for the entity type in the boosted trees (Appendix~\ref{app:shares}). So does a split by time, in which the models train on earlier and are tested on later incidents.
 
 \subsection{Which values push a score, and in which direction?}
 
@@ -52,8 +44,6 @@ On the category the measures disagree. At new organisations shuffling it costs a
 For the readable columns we compare, inside every organisation, incidents with and without a value. A value gets a direction only if at least 20 organisations allow the comparison, the interval lies on one side of zero, two thirds of these organisations agree, and in each of the three models at least two thirds of the fits that can judge the value (at least six) give it strictly the same sign. Of \GsValues{} values, \GsValuesJudged{} have enough organisations. \GsAway{} point away from TP, none points towards it, and \GsMixed{} are mixed. This part is exploratory and has no correction for the number of values.
 
 The clearest value is the entity type CloudLogonSession: \GsSessionRate{}\% of the incidents with it are TPs, against \GsSessionWithout{}\% without, and the TP share is lower with it in \GsSessionDown{}\% of the compared organisations (Table~\ref{tab:values}). Several alert tags that sound like late stages of an attack, such as Exfiltration, LateralMovement and Persistence, also go with lower TP shares. This is a statement about tags and customer grades. It does not say that such attacks are harmless or that alerts with these tags can be closed. None of the \GsValuesJudged{} values raises the TP share in two thirds of the organisations. An e-mail message raises it by \GsMailDiff{} points \GsMailDiffCI{}, but only \GsMailUp{}\% of the organisations go that way.
-
-In this comparison, the models thus have readable values that lower a score in most organisations, and none that raises it in most.
 
 \subsection{Three incidents}
 

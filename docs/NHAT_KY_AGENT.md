@@ -431,3 +431,10 @@
 | 12-26 17:15 | claude | python3 - <<'E' p='src/feat3_report.py';s=open(p).read() s=s.replace('FAMILY = [("auc", "level"), ("auc", "va… |  |
 | 12-26 17:15 | claude | python3 - <<'E' p='data/interim/feat3/protocol_draft.py';s=open(p).read() def sub(a,b): global s assert s.cou… |  |
 | 12-26 17:17 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import json from src.feat2 import fingerprint for p in ("de… |  |
+| 12-26 17:23 | claude | cat > /tmp/claude-1000/s/439803434253/scratchpad/svmtol.py <<'E' import sys, warnings; warnings.filterwarning… |  |
+| 12-26 17:24 | claude | python3 - <<'E' p='scripts/recheck_feat3.py';s=open(p).read() a='''1e-4 if r.model in ("", "xgb") else 1e-2 '… |  |
+| 12-26 17:24 | claude | python3 - <<'E' import re P='paper/raid/sections/' def ed(f,pairs): s=open(P+f).read() for a,b in pairs: asse… |  |
+| 12-26 17:47 | claude | python3 - <<'E' p='data/interim/feat3/protocol_draft.py';s=open(p).read() a=s.index(' status="LOCKED'); b=s.i… |  |
+| 12-26 17:48 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' P='paper/raid/sections/' def ed(f,pairs): s… |  |
+| 12-26 17:49 | claude | python3 - <<'E' p='paper/raid/sections/appendix.tex';t=open(p).read() i=t.index("\\label{app:sets}\n")+len("\… |  |
+| 12-26 17:49 | claude | sed -i 's/to have a 95\\% interval of at most/to have a simultaneous 95\\% interval of at most/' paper/raid/s… |  |
