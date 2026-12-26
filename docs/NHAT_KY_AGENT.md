@@ -291,3 +291,50 @@
 | 12-26 05:31 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; S=/tmp/claude… |  |
 | 12-26 05:31 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; grep -c Conve… |  |
 | 12-26 05:31 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; pdftotext -layout -f 21 -l 21 paper/raid/main.pdf - / sed -… |  |
+| 12-26 05:31 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' p='paper/… |  |
+| 12-26 07:27 | claude | P=/home/t4ma/projects/PPHM; cd $P; .venv/bin/python - <<'E' import pandas as pd, json, collections for n in [… |  |
+| 12-26 07:27 | claude | WebSearch: SSRN 7179658 Guardian Framework LLM security operations prompt injection |  |
+| 12-26 07:27 | claude | WebSearch: LogInject prompt injection log LLM SOC triage attack paper arXiv |  |
+| 12-26 07:27 | claude | WebSearch: LLM alert triage auto-close trusted fields untrusted attacker-controlled fields provenance determi… |  |
+| 12-26 07:27 | claude | WebSearch: good word attack statistical spam filters Lowd Meek; evasion attacks linear classifier text insert… |  |
+| 12-26 07:27 | claude | WebSearch: SecDev 2027 ACM call for papers research track submission acmart 10 pages generative AI disclosure… |  |
+| 12-26 07:28 | claude | D=/tmp/claude-1000/s/122507827910/scratchpad/web; mkdir -p $D; cd $D g(){ curl -sL -m 40 -A "Mozilla/5.0" -o … |  |
+| 12-26 07:28 | claude | WebSearch: "Guardian Framework" SOC large language model alert triage prompt injection SSRN 2026 deterministic |  |
+| 12-26 07:28 | claude | WebSearch: Adversarially robust malware detection using monotonic classification Incer Theodorides Afroz Wagn… |  |
+| 12-26 07:28 | claude | WebSearch: noninterference integrity information flow LLM security classification attacker-controlled log fie… |  |
+| 12-26 07:28 | claude | WebSearch: hospital SOC LLM alert triage prompt injection model can raise priority but only lower with justif… |  |
+| 12-26 07:28 | claude | cd /tmp/claude-1000/s/122507827910/scratchpad/web g(){ curl -sL -m 40 -A "Mozilla/5.0" -o "$1" "$2" // echo F… |  |
+| 12-26 07:28 | claude | cd /tmp/claude-1000/s/122507827910/scratchpad/web; python3 -I - <<'E' import re,html t=open('cfp.html',encodi… |  |
+| 12-26 07:28 | claude | cd /tmp/claude-1000/s/122507827910/scratchpad; python3 -I - <<'E' import re,html t=open('web/ssrn.html',encod… |  |
+| 12-26 07:28 | claude | WebSearch: attacks on second-model guard: transfer injection both LLM and classifier, "dual" defense prompt i… |  |
+| 12-26 07:28 | claude | WebSearch: adversarial attack on machine learning alert triage classifier false positive reduction evasion SI… |  |
+| 12-26 07:29 | claude | P=/home/t4ma/projects/PPHM; $P/.venv/bin/python - <<'E' import pandas as pd, json, collections P='/home/t4ma/… |  |
+| 12-26 07:29 | claude | P=/home/t4ma/projects/PPHM; kpsewhich acmart.cls ACM-Reference-Format.bst libertine.sty newtxmath.sty hyperxm… |  |
+| 12-26 07:30 | claude | R=/tmp/claude-1000/s/122507827910/scratchpad/wazuh; mkdir -p $R; cd $R; (curl -s -m 30 "https://api.github.co… |  |
+| 12-26 07:30 | claude | cat > docs/SECDEV_NOVELTY.md <<'E' # SecDev 2027: ai đã làm gì, phần nào còn mới (2026-12-26) **Kết luận.** L… |  |
+| 12-26 07:30 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import json, collections, re rows=json.load(open('data/exte… |  |
+| 12-26 07:32 | claude | PY=/home/t4ma/projects/PPHM/.venv/bin/python; $PY - <<'E' import pandas as pd, pyarrow.parquet as pq f="/home… |  |
+| 12-26 07:32 | claude | dùng skill lam-viec |  |
+| 12-26 07:33 | GPT:codex | --skip-git-repo-check -s read-only "trả lời đúng 1 chữ: ok" 2>&1 / tail -2; ls ~/.claude/scripts 2>/dev/null;… |  |
+| 12-26 07:33 | claude | WebSearch: Microsoft GUIDE dataset incident triage cross-organization generalization unseen organizations fea… |  |
+| 12-26 07:33 | claude | WebSearch: "What Do SOC Triage Models Learn" GUIDE audit organisation shortcut arXiv |  |
+| 12-26 07:33 | claude | WebSearch: few-shot adaptation new tenant security alert triage how many labels cold start SOC cross-tenant t… |  |
+| 12-26 07:33 | claude | WebSearch: SEF-DG held-out organizations GUIDE incident domain generalization semantic evidence arXiv 2612.01… |  |
+| 12-26 07:33 | claude | WebSearch: decomposition of performance drop under distribution shift unseen feature values conditional shift… |  |
+| 12-26 07:33 | claude | WebSearch: alert rarity frequency features history per organization false positive triage new customer transf… |  |
+| 12-26 07:33 | claude | S=/tmp/claude-1000/s/085370015484/scratchpad; mkdir -p $S/lit; cd $S/lit get(){ curl -sL -m 60 -A "Mozilla/5.… |  |
+| 12-26 07:33 | claude | WebSearch: Microsoft GUIDE security incidents organization-specific adaptation online label feedback per-orga… |  |
+| 12-26 07:33 | claude | WebSearch: intrusion detection new network environment few labeled samples target threshold recalibration onl… |  |
+| 12-26 07:33 | claude | WebSearch: hospital-specific recalibration how many local labels threshold only vs model update external vali… |  |
+| 12-26 07:34 | claude | dùng skill lam-viec |  |
+| 12-26 07:35 | claude | P=/home/t4ma/projects/PPHM; PY=$P/.venv/bin/python; $PY - <<'E' import pandas as pd,pyarrow.parquet as pq for… |  |
+| 12-26 07:35 | claude | WebSearch: GUIDE dataset Microsoft security incident triage feature importance SHAP OrgId DetectorId AlertTit… |  |
+| 12-26 07:35 | claude | WebSearch: "What Do SOC Triage Models Learn" GUIDE organisation hold-out Baklizi |  |
+| 12-26 07:35 | claude | WebSearch: SOC alert triage explainable SHAP feature importance true positive analyst alerts cross-organizati… |  |
+| 12-26 07:35 | claude | WebSearch: Mogstad Romano Shaikh Wilhelm "Inference for Ranks" confidence sets for ranks pairwise differences |  |
+| 12-26 07:35 | claude | WebSearch: Shapley value of model performance retraining all feature subsets AUC "SPVIM" OR "SAGE" population… |  |
+| 12-26 07:35 | claude | WebSearch: feature importance ranking stability under distribution shift Shapley intrusion detection cross-da… |  |
+| 12-26 07:35 | claude | P=/home/t4ma/projects/PPHM; $P/.venv/bin/python - <<'E' import pandas as pd for f in ("ait","rieger"): d=pd.r… |  |
+| 12-26 07:35 | claude | WebSearch: Williamson Feng "Efficient nonparametric statistical inference on population feature importance us… |  |
+| 12-26 07:35 | claude | WebSearch: arXiv 2026 GUIDE Microsoft incident dataset feature attribution importance held-out organizations … |  |
+| 12-26 07:35 | claude | WebSearch: which alert features matter for security analysts' true positive decision machine learning feature… |  |

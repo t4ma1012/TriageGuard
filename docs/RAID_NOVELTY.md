@@ -46,3 +46,20 @@
 | Nhãn định danh (IP, cổng) làm mô hình phát hiện xâm nhập học tắt | [2406.07578](https://arxiv.org/abs/2406.07578), [2609.28725](https://arxiv.org/abs/2609.28725) (đọc tóm tắt) | — |
 
 **Được nói là mới (theo 5 truy vấn web, không phải tổng quan hệ thống):** đo từng cột ở tổ chức mới với đối chứng cùng ca kiểm tra; tỉ lệ nhãn lệch của cùng một đầu vào trong và ngoài tổ chức; nối lựa chọn feature với tần suất vượt ngân sách bỏ sót. **Không được nói là mới:** OrgId gần như quyết định nhãn, điểm giảm khi giữ riêng tổ chức, có mã thay ô trống.
+
+## Bổ sung đợt 4: xếp hạng feature, cũ so với mới (2026-12-26)
+
+**Kết luận.** Xếp hạng feature trên GUIDE **đã có người làm** (từng cột, hoặc importance của một mô hình trên cách chia có sẵn). Chưa thấy ai so *cùng một bảng xếp hạng* giữa tổ chức đã gặp và tổ chức mới trên cùng ca kiểm tra, có khoảng tin cậy cho thứ hạng.
+
+| Đã có | Nguồn | Còn lại cho mình |
+|---|---|---|
+| Chấm từng cột trên cách chia có sẵn; giữ riêng tổ chức cho 4 bộ cột; bỏ IncidentId, số dòng. Không có Shapley/SHAP | [soc-triage-audit](https://github.com/moh1984/soc-triage-audit) (đọc README và danh sách file) | Tầm quan trọng khi 5 cột dùng chung; cũ so với mới |
+| Importance và ablation của một mô hình, huấn luyện GUIDE_Train, chấm GUIDE_Test (cùng tổ chức ở hai phía) | [SOC_optimization_through_ML_GUIDE](https://github.com/aliazmenau3177-code/SOC_optimization_through_ML_GUIDE), 05–11/2026. README nhắc bảng importance nhưng repo không kèm số | Như trên |
+| LightGBM + SHAP cho từng ca, kiểm chéo theo OrgId | [Mauli05/soc-alert-triage](https://github.com/Mauli05/soc-alert-triage), 11/12/2026. Số công bố chỉ trên **mẫu tổng hợp**, không xếp hạng feature | Kết quả trên dữ liệu thật |
+| SEF-DG [2612.01660](https://arxiv.org/abs/2612.01660): bỏ thành phần của bộ chọn, không xếp hạng feature | tìm từ khóa trong toàn văn | — |
+| AIP [2607.16963](https://arxiv.org/abs/2607.16963): giải thích theo thành phần, độ hiếm **toàn cục giữa các tenant** | tóm tắt | Độ hiếm trong lịch sử *chính* tổ chức, đo ở tổ chức mới |
+| SHAP trên dữ liệu flow, có bài so thứ hạng SHAP giữa CIC-IDS2017 và 2018 | [2602.23874](https://arxiv.org/abs/2602.23874), [IJIRT 211653](https://ijirt.org/publishedpaper/IJIRT211653_PAPER.pdf) (chỉ đọc đoạn trích của kết quả tìm) | Nhãn analyst, nhiều tổ chức |
+
+**Phương pháp không phải của mình:** Shapley của hiệu năng khi học lại trên tập con ([Williamson & Feng, ICML 2020](https://proceedings.mlr.press/v119/williamson20a.html); [SAGE](https://arxiv.org/abs/2004.00668)); tập tin cậy cho thứ hạng từ các hiệu từng cặp ([Mogstad và cs.](https://www.nber.org/papers/w26883)).
+
+**Được nói:** "chúng tôi không tìm thấy" phép so thứ hạng cũ/mới trên cảnh báo SOC nhiều tổ chức. **Không được nói:** người đầu tiên xếp hạng feature của GUIDE, hay người đầu tiên dùng SHAP cho triage. Phạm vi: 8 truy vấn web, không phải tổng quan hệ thống; bài của `soc-triage-audit` vẫn chưa tìm được.
