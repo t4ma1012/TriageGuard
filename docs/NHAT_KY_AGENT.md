@@ -401,3 +401,33 @@
 | 12-26 10:48 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/073536720458/scratchpad { printf '\n\n… |  |
 | 12-26 10:49 | GPT:codex | ` phải kèm `< /dev/null`; model Sol dùng được là `gpt-6.2-sol`. - Không sửa `src/feat2.py`, `src/feat.py`, `s… |  |
 | 12-26 10:53 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; W=data/interi… |  |
+| 12-26 16:43 | claude | WebSearch: SOC alert triage new customer cold start number of labeled alerts needed per organization adaptati… |  |
+| 12-26 16:43 | claude | WebSearch: GUIDE Microsoft security incident dataset cross-organization transfer local labels adaptation cold… |  |
+| 12-26 16:43 | claude | WebSearch: multi-tenant MSSP alert prioritization new tenant onboarding analyst feedback labels per customer … |  |
+| 12-26 16:43 | claude | WebSearch: network intrusion detection few-shot adaptation to new network how many labeled target samples tra… |  |
+| 12-26 16:43 | claude | WebSearch: per-tenant few labels alert false positive classifier new customer "labeled alerts" transfer globa… |  |
+| 12-26 16:43 | claude | WebSearch: GUIDE dataset "organization" history lookup previously graded same detector labels needed new orga… |  |
+| 12-26 16:44 | claude | cd /tmp/claude-1000/s/439803434253/scratchpad/dl; pdftotext 2609.33446.pdf h.txt; pdftotext 2505.09843.pdf a.… |  |
+| 12-26 16:44 | claude | cat src/orgrisk.py / head -230; python - <<'E' import pandas as pd d=pd.read_parquet('data/interim/orgrisk/in… |  |
+| 12-26 16:44 | claude | WebSearch: "target-only" vs fine-tuning labelled target flows network intrusion detection cross-network label… |  |
+| 12-26 16:45 | claude | cat data/interim/feat2/run.sh; mkdir -p data/interim/feat3 results/feat3 cat > /tmp/claude-1000/s/43980343425… |  |
+| 12-26 16:45 | claude | WebSearch: intrusion detection deployment new environment how many local labels benign recalibration threshol… |  |
+| 12-26 16:45 | claude | WebSearch: learning curve labeled examples from target organization alert classifier "leave-one-organization-… |  |
+| 12-26 16:46 | claude | cat >> docs/RAID_NOVELTY.md <<'E' ## Bổ sung đợt 5: cần bao nhiêu nhãn của chính tổ chức mới (2026-12-26) **K… |  |
+| 12-26 16:48 | claude | cat > src/feat3.py <<'E' """How many graded incidents of its own does a new organisation need before the colu… |  |
+| 12-26 16:48 | claude | cat > tests/test_feat3.py <<'E' import numpy as np import pytest from scipy import sparse from scipy.optimize… |  |
+| 12-26 16:48 | claude | sed -i 's/pytest.approx(d.y\[same\[-1\]\] if/pytest.approx(float(d.y[same[-1]]) if/' tests/test_feat3.py time… |  |
+| 12-26 16:49 | claude | python3 - <<'E' p='src/feat3.py';s=open(p).read() s=s.replace(''' self.x = x[d.first[g].ravel()] self.z = x[d… |  |
+| 12-26 16:50 | claude | python3 - <<'E' p='src/feat3.py';s=open(p).read() a=s.index("def tune_job(a):"); b=s.index("def fingerprint()… |  |
+| 12-26 16:53 | GPT:codex | --help / head -40; cat docs/GIAI_THICH/2026-12-26-raid-feature-2.md / head -150 |  |
+| 12-26 16:53 | claude | pgrep -af "src.feat3" / head; date; cat data/interim/feat3/fits_dev.log; sed -i "s#data/interim/feat3/fits_de… |  |
+| 12-26 16:54 | claude | python3 - <<'E' p='src/feat3_report.py';s=open(p).read() s=s.replace("import sys\n\nimport numpy","import sys… |  |
+| 12-26 16:54 | GPT:codex | --skip-git-repo-check -s read-only -m gpt-6.3-astra -c model_reasoning_effort=high -o $S/astra_out.md "$(cat … |  |
+| 12-26 17:09 | GPT:codex | --skip-git-repo-check -s read-only -m gpt-6.3-astra -c model_reasoning_effort=high -o $S/astra_out.md "$(cat … |  |
+| 12-26 17:10 | claude | dùng skill dataviz |  |
+| 12-26 17:12 | claude | pkill -f "src.feat3 fits dev"; S=/tmp/claude-1000/s/439803434253/scratchpad; mkdir -p $S/old_dev; mv data/int… |  |
+| 12-26 17:14 | claude | python3 - <<'E' p='scripts/recheck_feat3.py';s=open(p).read() s=s.replace('''Usage: recheck_feat3.py PART [GR… |  |
+| 12-26 17:14 | claude | S=/tmp/claude-1000/s/439803434253/scratchpad cat > $S/peek.py <<'E' import sys; sys.path.insert(0,'.') import… |  |
+| 12-26 17:15 | claude | python3 - <<'E' p='src/feat3_report.py';s=open(p).read() s=s.replace('FAMILY = [("auc", "level"), ("auc", "va… |  |
+| 12-26 17:15 | claude | python3 - <<'E' p='data/interim/feat3/protocol_draft.py';s=open(p).read() def sub(a,b): global s assert s.cou… |  |
+| 12-26 17:17 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import json from src.feat2 import fingerprint for p in ("de… |  |
