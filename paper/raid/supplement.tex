@@ -1,0 +1,45 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[expansion=false]{microtype}
+\usepackage{xr-hyper}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\externaldocument[M:]{main}[main.pdf]
+\input{numbers}
+\input{numbers_linked}
+\input{numbers_feat}
+\input{numbers_feat2}
+\input{numbers_feat3}
+\input{numbers_inside}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\begin{document}
+\title{Supplement: Which Alert Fields Help to Rank Incidents Inside One Organisation?}
+\titlerunning{Supplement}
+\author{Anonymous submission}
+\authorrunning{Anonymous}
+\institute{Institution withheld for review}
+\maketitle
+\noindent This supplement holds the analyses that the paper only mentions. Sections~\ref{app:card}--\ref{app:sets} concern alert fields, and Sections~\ref{sec:threshold}--\ref{app:llm} a separate study of closure thresholds. Results from development organisations and exploratory results are marked as such.
+\input{sections/sup_card}
+\input{sections/sup_pooled}
+\input{sections/sup_loss}
+\input{sections/sup_single_tables}
+\input{sections/sup_values}
+\input{sections/sup_single}
+\input{sections/sup_labels}
+\input{sections/sup_labels_arms}
+\input{sections/sup_readable}
+\input{sections/sup_sets}
+\input{sections/sup_threshold}
+\input{sections/sup_threshold_design}
+\input{sections/sup_threshold_results}
+\input{sections/sup_theory}
+\input{sections/sup_linked_design}
+\input{sections/sup_linked_results}
+\input{sections/sup_threshold_more}
+\bibliographystyle{splncs04}
+\bibliography{refs}
+\end{document}

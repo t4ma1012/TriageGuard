@@ -1,0 +1,30 @@
+\section{Grades of a New Organisation: All Arms}
+\label{app:labels}
+All numbers of this section come from development organisations (Section~\ref{sec:labels}). The prior variances of the correction were chosen on the same organisations, one pair per arm. The bias from this choice was not measured, so all intervals are exploratory. Table~\ref{tab:labelarms} lists every arm. The two indented rows see the values of the $k$ incidents but not which of them were TPs. Inside organisations the row with the rate lies above the global model at $k=5$ and below it from $k=10$ on, and the shuffled row is below it throughout. The AUCs of \LcOrgs{} organisations rest on few large ones: their TPs are as concentrated as those of \LcEff{} organisations of equal size, and \LcBoth{} organisations have five test incidents of each class. An organisation needed a median of \LcDaysTwenty{} days for its first 20 incidents and \LcDaysFifty{} for 50. In \LcNoTpFive{}\% of the organisations none of the first five incidents was a TP. Scoring every organisation by the TP rate of its own \emph{test} incidents, the most that a rate can give, yields AUC \LcCeiling{}. The TP rate of the first $k$ incidents alone, without any model, reaches \LcRateOnlyFive{}, \LcRateOnlyTen{}, \LcRateOnlyTwenty{} and \LcRateOnlyFifty{}.
+
+\begin{table}[!htbp]
+\caption{AUC at new organisations after $k$ graded incidents of their own, with pointwise 95\% intervals. Development organisations.}
+\label{tab:labelarms}
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/feat3_arms}}
+\end{table}
+
+Table~\ref{tab:labelshares} divides the difference between the full correction and the intercept alone among the columns by Shapley values. The two arms also differ in the variance of their intercept (10 and 30), so these parts describe two methods; only the comparison with the row of replaced grades isolates the pairing of grades and values. Table~\ref{tab:labelchecks} repeats the main arms with at least 24 hours instead of one between the 50th incident and the test, and with all organisations of more than 20 incidents. A second implementation refitted all runs without deletions and, for the four main quantities, the runs with each of the 20 groups deleted. It rebuilt the alert-sharing groups from the raw rows. No number was beyond its tolerance and all four verdicts agreed. The averages differed by less than .001 and single linear fits by at most .0064 in AUC. An earlier check of one deletion had shown four SVM fits that differed by .011 to .013, and we had then raised the tolerance for single linear fits from .01 to .02 (.04 inside organisations), because the default solver stops early.
+
+\begin{table}[!htbp]
+\caption{Which columns carry the difference between the full correction and the intercept alone, with pointwise 95\% intervals. Development organisations.}
+\label{tab:labelshares}
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/feat3_shares}}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Two checks of the design. AUC over all test incidents and mean AUC inside organisations, point estimates. Development organisations.}
+\label{tab:labelchecks}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/feat3_checks}
+\end{table}

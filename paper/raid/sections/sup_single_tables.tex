@@ -1,0 +1,30 @@
+\section{Single Columns, Grade-Free Features and Readable Sources: Tables}
+\label{app:shares}
+The appendix of the paper gives the shares by model, for later incidents, and under other measures. Table~\ref{tab:parts} divides the loss of single columns, and Table~\ref{tab:single} scores the nine grade-free features next to the five columns.
+
+\begin{table}[!htbp]
+\caption{AUC of a column alone at known and new organisations, and three parts that add up to the loss, with pointwise 95\% intervals. A part is the mean over the six orders in which the parts can be switched, and \emph{orders} gives the range over them. TP rates only: AUC at known organisations if every training grade is replaced by the TP rate of its organisation.}
+\label{tab:parts}
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/feat2_parts}}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{AUC of the five columns and of nine features that need no grade, each turned into a score by the smoothed TP rate of its values (deciles for counts, shares and times), with pointwise 95\% intervals, ordered by AUC at new organisations.}
+\label{tab:single}
+\centering
+\small
+\input{tables/feat2_single}
+\end{table}
+
+One feature departs from the protocol: the count of earlier alerts lacks the promised bin of its own for organisations without a past, which concerns \GsNoPast{}\% of the incidents. With that bin its AUC is still \GsPastFixed{}, and adding an indicator for a missing past to the feature sets leaves their AUCs unchanged to three decimals. Table~\ref{tab:labs} gives the field groups of the two readable sources of Section~\ref{sec:readable}.
+
+\begin{table}[!htbp]
+\caption{Field groups on the two readable sources: Shapley share, AUC of the group alone, and AUC lost when it is left out. Point estimates, means over SVM, LR and XGB. In AIT-ADS the grade was derived from some of these fields.}
+\label{tab:labs}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{.92\linewidth}{!}{\input{tables/feat2_labs}}
+\end{table}

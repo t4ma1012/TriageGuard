@@ -1,0 +1,11 @@
+\section{Direction of Readable Values}
+\label{app:values}
+Table~\ref{tab:allvalues} lists all values with a direction, then the six most frequent mixed ones. For SVM and LR the sign is that of the coefficient. For XGB it is the mean TreeSHAP contribution where the value is present minus where it is absent. A sign is shown if at least two thirds of the fits agree in which all three models can judge the value (at least six of ten). An effect of exactly zero, which occurs when the trees do not use a value, counts for neither side.
+
+\begin{table}[!htbp]
+\caption{Readable values and their direction on confirm organisations. Up and down: share of the compared organisations in which the TP share is higher or lower with the value. Models: signs for SVM, LR and XGB.}
+\label{tab:allvalues}
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\input{tables/feat2_values}}
+\end{table}

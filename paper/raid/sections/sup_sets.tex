@@ -1,0 +1,16 @@
+\section{All Column Sets}
+\label{app:sets}
+\paragraph{Changing the columns does not remove the problem.}
+With each of \FtSets{} sets of columns, new organisations exceeded the budget more often (\FtNewMin{}--\FtNewMax{}\% of splits) than the same organisations (at most \FtSameMax{}\%). The one contrast that was tested, leaving out the detector, was inconclusive: \FtOver{} points \FtOverCI{} in over-budget splits and \FtClosed{} points \FtClosedCI{} in closure.
+
+After permuting the scores of TPs across organisations, the over-budget figure for new organisations falls to \FtShufMin{}--\FtShufMax{}\%. The permutation also breaks up groups of linked incidents, so this points to clustered TP scores without separating the two levels. Fewer over-budget splits can also just mean that less is closed: with the title alone, \FtTitleOnlyNew{}\% of splits exceed the budget, but only \FtTitleOnlyClosed{}\% of incidents are closed, against \FtFullClosed{}\% with all five columns.
+
+Table~\ref{tab:sets} lists all \FtSets{} column sets of Section~\ref{sec:threshold}. No set contains the last verdict, the suspicion level, the evidence role or the action fields.
+
+\begin{table}[!htbp]
+\caption{Column sets on confirm organisations, means over SVM, LR and XGB and 60 fits, in \% except AUC. \emph{random} refits on 40\% of the incidents of all organisations. The other arms share one fit on 40\% of the organisations and split the rest by incident (same), by alert-sharing group (group) or by organisation (new). \emph{shuffled} is \emph{new} after permuting scores among TPs. The last column gives the TPs that fall among the lowest-scored 10\% of incidents. Only the comparison of the first two rows was tested. All others are point estimates. In the sets with identifiers, some linear fits stopped at the iteration limit.}
+\label{tab:sets}
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/feat_sets}}
+\end{table}

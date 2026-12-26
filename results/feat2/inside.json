@@ -1,0 +1,74 @@
+{
+ "least": 5,
+ "confirm": {
+  "inside_orgs": [
+   545,
+   544,
+   556,
+   550,
+   544
+  ]
+ },
+ "dev": {
+  "reach": [
+   {
+    "seed": 0,
+    "orgs": 1279,
+    "tp_orgs": 589,
+    "inside_orgs": 278,
+    "tp": 24860,
+    "inside_tp": 21696,
+    "incidents": 124832,
+    "inside_incidents": 83686
+   },
+   {
+    "seed": 1,
+    "orgs": 1270,
+    "tp_orgs": 591,
+    "inside_orgs": 270,
+    "tp": 24973,
+    "inside_tp": 22048,
+    "incidents": 125317,
+    "inside_incidents": 81440
+   },
+   {
+    "seed": 2,
+    "orgs": 1268,
+    "tp_orgs": 587,
+    "inside_orgs": 261,
+    "tp": 24047,
+    "inside_tp": 21120,
+    "incidents": 126256,
+    "inside_incidents": 78563
+   },
+   {
+    "seed": 3,
+    "orgs": 1255,
+    "tp_orgs": 583,
+    "inside_orgs": 272,
+    "tp": 23978,
+    "inside_tp": 21301,
+    "incidents": 124710,
+    "inside_incidents": 82162
+   },
+   {
+    "seed": 4,
+    "orgs": 1266,
+    "tp_orgs": 582,
+    "inside_orgs": 260,
+    "tp": 24723,
+    "inside_tp": 22052,
+    "incidents": 126535,
+    "inside_incidents": 75288
+   }
+  ],
+  "within_auc": {
+   "known": 0.7429147398182466,
+   "new": 0.6818675051415772
+  },
+  "within_auc_shuffled_grades": {
+   "known": 0.6311665430275575,
+   "new": 0.6096655786447744
+  }
+ }
+}

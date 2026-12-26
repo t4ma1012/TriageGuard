@@ -1,0 +1,15 @@
+\section{Exploratory: Local Grades at Development Organisations}
+\label{sec:labels}
+
+How does the ranking of an organisation's later incidents change once its first $k$ incidents are graded? \emph{All numbers here come from development organisations and are not confirmed.} Before computing any interval we had fixed a rule: run on the confirm organisations only if all four main quantities could be expected to have simultaneous 95\% intervals of at most $\pm.05$. The gain from an organisation's intercept missed this ($\pm\LcGateWorst{}$ expected; the others at most $\pm\LcGateOthers{}$), so we stopped.
+
+The models of the paper are fitted on one half of the organisations and score \LcOrgs{} organisations of the other half that have more than 50 graded incidents (\LcOrgShare{}\% of all, median size \LcMedian{} against \LcMedianAll{}). A random-effects logistic regression corrects the global score with one intercept per organisation and one deviation per value. A control uses the intercept alone, which reads only the \emph{number} of TPs among the $k$ grades. All arms and all $k$ share the same \LcInc{} test incidents, which start more than an hour after the 50th and share no alert with the first 50. Smaller $k$ therefore also means older grades. The global training uses the full release window, including later incidents of other organisations, and we assume that grades are available at once. So this is a retrospective comparison and does not say how many grades suffice. The prior variances were chosen on the same organisations, one pair per arm; the intervals do not cover this choice.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/feat3.pdf}
+\caption{AUC on later incidents after $k$ graded incidents of the same organisation, \emph{development} organisations, with pointwise 95\% jackknife intervals. Right: organisations with five test incidents of each class.}
+\label{fig:labels}
+\end{figure}
+
+Over all incidents, AUC rises from \LcAucZero{} to \LcAucFive{} at $k=5$ and \LcAucTwenty{} at $k=20$ (Fig.~\ref{fig:labels}). At $k=20$ the global model with only an intercept per organisation reaches \LcAucRateTwenty{}, a gain of \LcRate{} (simultaneous interval \LcRateCI{}) and an estimated \LcRateShare{}\% of the total. The TP rate with no model at all gives \LcRateOnlyTwenty{}. What the values add to the intercept, \LcValues{} \LcValuesCI{}, is inconclusive, and so is what the pairing of grades and values adds, \LcPairing{} \LcPairingCI{}. Inside organisations, where an intercept cannot change the order, mean AUC rises from \LcInZero{} to \LcInTwenty{} (\LcInside{} \LcInsideCI{}). The columns behind this cannot be ranked (Section~\ref{app:labels}). Compared with training on the 20 local grades alone, the global model adds \LcAucOverLocalGainTwenty{} \LcAucOverLocalGainTwentyCI{} over all incidents and \LcInOverLocalGainTwenty{} \LcInOverLocalGainTwentyCI{} inside organisations (pointwise).

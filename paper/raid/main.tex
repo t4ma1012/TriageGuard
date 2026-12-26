@@ -1,17 +1,19 @@
 \documentclass[runningheads]{llncs}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{amsmath,amssymb,array,booktabs,graphicx}
 \usepackage[expansion=false]{microtype}
+\usepackage{xr-hyper}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
+\externaldocument[S:]{supplement}[supplement.pdf]
 \input{numbers}
-\input{numbers_linked}
 \input{numbers_feat}
 \input{numbers_feat2}
 \input{numbers_feat3}
+\input{numbers_inside}
 \begin{document}
-\title{Which Alert Fields Predict Customer Triage Grades, and Do They Still Do So at a New Organisation?}
-\titlerunning{Which Alert Fields Predict Customer Triage Grades?}
+\title{Which Alert Fields Help to Rank Incidents Inside One Organisation, Known or New?}
+\titlerunning{Which Alert Fields Help Inside One Organisation?}
 \author{Anonymous submission}
 \authorrunning{Anonymous}
 \institute{Institution withheld for review}
@@ -22,21 +24,14 @@
 \input{sections/introduction}
 \input{sections/related}
 \input{sections/design}
-\input{sections/shares}
-\input{sections/why}
+\input{sections/inside}
+\input{sections/pooled}
+\input{sections/values}
 \input{sections/labels}
-\input{sections/readable}
-\input{sections/threshold}
 \input{sections/discussion}
 \input{sections/statements}
 \bibliographystyle{splncs04}
 \bibliography{refs}
 \appendix
 \input{sections/appendix}
-\input{sections/app_design}
-\input{sections/results}
-\input{sections/theory}
-\input{sections/linked_design}
-\input{sections/linked_results}
-\input{sections/app_more}
 \end{document}

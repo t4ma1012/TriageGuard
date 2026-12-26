@@ -1,0 +1,11 @@
+\section{Every Column of GUIDE}
+\label{app:card}
+Table~\ref{tab:card} describes all 45 columns over all \FtRows{} evidence rows of both files. Of the 45 columns, \FtCoded{} hide missing values behind one frequent code, and the integer codes follow the frequency of the values, so they must not be used as numbers. The first five numeric columns of the table use no label. \emph{Blank} is the share of rows that are empty or hold the placeholder code. \emph{Largest} is the share of the most frequent value among filled rows. The two columns under \emph{one organisation} give the share of distinct values, and of filled rows, whose value occurs in a single organisation. Rare values raise the first of these. Over \FtOrderN{} coded columns, the rank correlation between code and count is \FtOrderMax{} or stronger (\FtOrderDetector{} for the detector). Used as a number, a code thus reveals how common a value is in both released files together. We scored 43 columns, all but the grade and the pair identifier Id, and reduced the timestamp to the hour of the day. The AUC columns are those of Section~\ref{app:single} on confirm organisations, by incident, within one hour of the first alert. \emph{Used} says what this paper does with the column. GUIDE gives a phrase of description per column and no time at which a field was filled in. We therefore call the last verdict, the suspicion level and the evidence role unclear, and exclude them.
+
+\begin{table}[p]
+\caption{The columns of GUIDE. All shares in \%.}
+\label{tab:card}
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\input{tables/feat_card}}
+\end{table}

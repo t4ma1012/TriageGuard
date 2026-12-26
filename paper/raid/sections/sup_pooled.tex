@@ -1,0 +1,47 @@
+\section{Pooled Shares: Further Detail}
+\label{sec:shares}
+The locked primary family is in Table~\ref{M:tab:shares} of the paper. This section adds the layout of the crossover (Table~\ref{tab:cross}), a worked example of a share, further measures, and single incidents.
+
+\begin{table}[!htbp]
+\caption{One seed of the crossover. Two models are fitted, and each scores the held-back incidents of both organisation halves.}
+\label{tab:cross}
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lcc}
+\toprule
+ & Test on half A & Test on half B \\
+\midrule
+Fitted on other incidents of half A & known & new \\
+Fitted on other incidents of half B & new & known \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Example of a share.}
+An example with two columns at known organisations: the title alone gains \GsTwoTitleFirst{} over random order, but only \GsTwoTitleSecond{} when the detector is already there. Its share is the mean, \GsTwoTitle{}, and the detector gets \GsTwoDetector{}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/feat2.pdf}
+\caption{Left: share of each column at known and new organisations. Lines are pointwise 95\% intervals for known and simultaneous ones for new organisations. Right: AUC that a column \emph{alone} loses at new organisations, assigned to three switches: values missing on one side, the TP level of the organisations behind a value, and the rest (Sect.~\ref{sec:why}).}
+\label{fig:shares}
+\end{figure}
+
+\paragraph{Do other measures agree?}
+On title and detector, yes (Table~\ref{M:tab:measures} of the paper). Taken as one unit, the pair has a share of \GsPairKnown{} \GsPairKnownCI{} at known and \GsPairNew{} \GsPairNewCI{} at new organisations. Leaving both out costs \GsPairOutKnown{} of AUC at known organisations and \GsPairOutNew{} \GsPairOutNewCI{} at new ones, where a negative cost is a gain. Shuffling both costs \GsPairShufKnown{} and \GsPairShufNew{}. Leaving out the detector alone costs only \GsDetectorOutKnown{} even at known organisations, because a refitted model still has the title.
+
+On the category the measures disagree. At new organisations shuffling it costs as much (\GsCategoryShufNew{}) as shuffling the entity type (\GsEntityShufNew{}), whereas leaving it out and refitting costs \GsCategoryOutNew{} against \GsEntityOutNew{}. The three model families give the same picture, with a larger share for the entity type in the boosted trees (Table~\ref{M:tab:models} of the paper). So does a split by time, in which the models train on earlier and are tested on later incidents.
+
+\subsection{Three incidents}
+\label{sec:cases}
+
+\begin{table}[!htbp]
+\caption{Contribution of each column to the boosted-tree score (TreeSHAP~\cite{lundberg2018tree}, log-odds) of three incidents, picked by rule from one split: the highest-scored TP, the highest-scored non-TP and the lowest-scored TP under the model that does not know the organisation. Each is scored by a model that met its organisation (known) and one that did not (new). Start is the score before any column. The detector--title pair contributes less than .05 in all rows and is left out. Rank: percentile among the incidents of one organisation half.}
+\label{tab:cases}
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/feat2_cases}}
+\end{table}
+
+Table~\ref{tab:cases} shows the effect on single incidents. The third is a TP in the category Exfiltration. A model that met its organisation, where \GsCaseOrg{}\% of incidents are TPs, saw this detector in \GsCaseDetector{} training incidents and puts the incident at percentile \GsCaseKnown{}. For the model that did not, the detector is new. The category is then the strongest contribution, and the same incident lands at the very bottom. The first two incidents look almost alike to the model without their organisations, which puts both at the top because of title and detector. One is a TP from an organisation with \GsHighOrg{}\% TPs, the other a non-TP from one with \GsOtherOrg{}\%. In LR and SVM, too, title and pair push the first two up. In the third, the category lowers the LR and SVM scores under both models, and other columns, most of all the detector and the pair, outweigh it when the organisation is known. In the boosted trees, the category contributes almost nothing under the model that met the organisation.

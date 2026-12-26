@@ -1,121 +1,32 @@
-\section{Every Column of GUIDE}
-\label{app:card}
-Table~\ref{tab:card} describes all 45 columns over all \FtRows{} evidence rows of both files. The first five numeric columns use no label. \emph{Blank} is the share of rows that are empty or hold the placeholder code. \emph{Largest} is the share of the most frequent value among filled rows. The two columns under \emph{one organisation} give the share of distinct values, and of filled rows, whose value occurs in a single organisation. Rare values raise the first of these. Over \FtOrderN{} coded columns, the rank correlation between code and count is \FtOrderMax{} or stronger (\FtOrderDetector{} for the detector). Used as a number, a code thus reveals how common a value is in both released files together. We scored 43 columns, all but the grade and the pair identifier Id, and reduced the timestamp to the hour of the day. The AUC columns are those of Appendix~\ref{app:single} on confirm organisations, by incident, within one hour of the first alert. \emph{Used} says what this paper does with the column. GUIDE gives a phrase of description per column and no time at which a field was filled in. We therefore call the last verdict, the suspicion level and the evidence role unclear, and exclude them.
-
-\begin{table}[p]
-\caption{The columns of GUIDE. All shares in \%.}
-\label{tab:card}
-\centering
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\linewidth}{!}{\input{tables/feat_card}}
-\end{table}
-
-\section{Column Shares: Other Measures, Models and Splits}
-\label{app:shares}
-\begin{table}[!htbp]
-\caption{AUC attributed to each column by four measures. In \emph{Pair as one}, title and detector enter the Shapley value as one unit. Point estimates; the text gives intervals for the pair. Shuffling title or detector alone creates pairs that do not occur.}
-\label{tab:measures}
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{\input{tables/feat2_measures}}
-\end{table}
-
-Table~\ref{tab:models} gives the shares by model, inside new organisations with at least five incidents of each class, and for a split by time: models train on incidents complete before the median first alert and are tested on later ones. The shares for later incidents are point estimates. Table~\ref{tab:parts} divides the loss of single columns, and Table~\ref{tab:single} scores the nine grade-free features next to the five columns.
+\section{Shares by Model and by Time}
+\label{app:models}
+Table~\ref{tab:insidemodels} divides the shares inside organisations by model family. Table~\ref{tab:models} does the same for the pooled shares and adds a split by time, in which models train on incidents complete before the median first alert and are tested on later ones.
 
 \begin{table}[!htbp]
-\caption{Shapley shares by model, inside new organisations (mean AUC over organisations, pointwise 95\% intervals), and for later incidents.}
+\caption{Shares inside organisations by model. Point estimates.}
+\label{tab:insidemodels}
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\input{tables/inside_models}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Pooled shares by model, shares inside new organisations (pointwise 95\% intervals), and pooled shares for later incidents.}
 \label{tab:models}
 \centering
 \setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{\input{tables/feat2_models}}
 \end{table}
 
+\section{Other Measures of Importance}
+\label{app:measures}
+Because title and detector repeat each other, leaving out one of them may look harmless. Table~\ref{tab:measures} therefore treats the pair also as one unit, and adds two measures: the pooled AUC lost when a column is left out and the model refitted, and the pooled AUC lost when its entries are shuffled among the test incidents. The pair as one unit has a pooled share of \GsPairKnown{} \GsPairKnownCI{} at known and \GsPairNew{} \GsPairNewCI{} at new organisations. Leaving both out costs \GsPairOutNew{} \GsPairOutNewCI{} of pooled AUC at new organisations, which is no detectable cost. On the category the measures disagree: at new organisations shuffling it costs as much as shuffling the entity type, whereas leaving it out costs less.
+
 \begin{table}[!htbp]
-\caption{AUC of a column alone at known and new organisations, and three parts that add up to the loss, with pointwise 95\% intervals. A part is the mean over the six orders in which the parts can be switched, and \emph{orders} gives the range over them. TP rates only: AUC at known organisations if every training grade is replaced by the TP rate of its organisation.}
-\label{tab:parts}
+\caption{Pooled AUC attributed to each column by four measures. In \emph{Pair as one}, title and detector enter the Shapley value as one unit. Point estimates. Shuffling title or detector alone creates pairs that do not occur, so the shuffle is read for the pair.}
+\label{tab:measures}
 \centering
 \setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{\input{tables/feat2_parts}}
+\resizebox{\linewidth}{!}{\input{tables/feat2_measures}}
 \end{table}
-
-\begin{table}[!htbp]
-\caption{AUC of the five columns and of nine features that need no grade, each turned into a score by the smoothed TP rate of its values (deciles for counts, shares and times), with pointwise 95\% intervals, ordered by AUC at new organisations.}
-\label{tab:single}
-\centering
-\small
-\input{tables/feat2_single}
-\end{table}
-
-One feature departs from the protocol: the count of earlier alerts lacks the promised bin of its own for organisations without a past, which concerns \GsNoPast{}\% of the incidents. With that bin its AUC is still \GsPastFixed{}, and adding an indicator for a missing past to the feature sets leaves their AUCs unchanged to three decimals. Table~\ref{tab:labs} gives the field groups of the two readable sources of Sect.~\ref{sec:readable}.
-
-\begin{table}[!htbp]
-\caption{Field groups on the two readable sources: Shapley share, AUC of the group alone, and AUC lost when it is left out. Point estimates, means over SVM, LR and XGB. In AIT-ADS the grade was derived from some of these fields.}
-\label{tab:labs}
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\resizebox{.92\linewidth}{!}{\input{tables/feat2_labs}}
-\end{table}
-
-\section{Grades of a New Organisation: All Arms}
-\label{app:labels}
-All numbers of this section come from development organisations (Sect.~\ref{sec:labels}). The prior variances of the correction were chosen on the same organisations, one pair per arm. The bias from this choice was not measured, so all intervals are exploratory. Table~\ref{tab:labelarms} lists every arm. The two indented rows see the values of the $k$ incidents but not which of them were TPs. Inside organisations the row with the rate lies above the global model at $k=5$ and below it from $k=10$ on, and the shuffled row is below it throughout. The AUCs of \LcOrgs{} organisations rest on few large ones: their TPs are as concentrated as those of \LcEff{} organisations of equal size, and \LcBoth{} organisations have five test incidents of each class. An organisation needed a median of \LcDaysTwenty{} days for its first 20 incidents and \LcDaysFifty{} for 50. In \LcNoTpFive{}\% of the organisations none of the first five incidents was a TP. Scoring every organisation by the TP rate of its own \emph{test} incidents, the most that a rate can give, yields AUC \LcCeiling{}. The TP rate of the first $k$ incidents alone, without any model, reaches \LcRateOnlyFive{}, \LcRateOnlyTen{}, \LcRateOnlyTwenty{} and \LcRateOnlyFifty{}.
-
-\begin{table}[!htbp]
-\caption{AUC at new organisations after $k$ graded incidents of their own, with pointwise 95\% intervals. Development organisations.}
-\label{tab:labelarms}
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{\input{tables/feat3_arms}}
-\end{table}
-
-Table~\ref{tab:labelshares} divides the difference between the full correction and the intercept alone among the columns by Shapley values. The two arms also differ in the variance of their intercept (10 and 30), so these parts describe two methods; only the comparison with the row of replaced grades isolates the pairing of grades and values. Table~\ref{tab:labelchecks} repeats the main arms with at least 24 hours instead of one between the 50th incident and the test, and with all organisations of more than 20 incidents. A second implementation refitted all runs without deletions and, for the four main quantities, the runs with each of the 20 groups deleted. It rebuilt the alert-sharing groups from the raw rows. No number was beyond its tolerance and all four verdicts agreed. The averages differed by less than .001 and single linear fits by at most .0064 in AUC. An earlier check of one deletion had shown four SVM fits that differed by .011 to .013, and we had then raised the tolerance for single linear fits from .01 to .02 (.04 inside organisations), because the default solver stops early.
-
-\begin{table}[!htbp]
-\caption{Which columns carry the difference between the full correction and the intercept alone, with pointwise 95\% intervals. Development organisations.}
-\label{tab:labelshares}
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{\input{tables/feat3_shares}}
-\end{table}
-
-\begin{table}[!htbp]
-\caption{Two checks of the design. AUC over all test incidents and mean AUC inside organisations, point estimates. Development organisations.}
-\label{tab:labelchecks}
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\input{tables/feat3_checks}
-\end{table}
-
-\section{Direction of Readable Values}
-\label{app:values}
-Table~\ref{tab:allvalues} lists all values with a direction, then the six most frequent mixed ones. For SVM and LR the sign is that of the coefficient. For XGB it is the mean TreeSHAP contribution where the value is present minus where it is absent. A sign is shown if at least two thirds of the fits agree in which all three models can judge the value (at least six of ten). An effect of exactly zero, which occurs when the trees do not use a value, counts for neither side.
-
-\begin{table}[!htbp]
-\caption{Readable values and their direction on confirm organisations. Up and down: share of the compared organisations in which the TP share is higher or lower with the value. Models: signs for SVM, LR and XGB.}
-\label{tab:allvalues}
-\centering
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\linewidth}{!}{\input{tables/feat2_values}}
-\end{table}
-
-\input{sections/app_single}
-
-\section{All Column Sets}
-\label{app:sets}
-\paragraph{Changing the columns does not remove the problem.}
-With each of \FtSets{} sets of columns, new organisations exceeded the budget more often (\FtNewMin{}--\FtNewMax{}\% of splits) than the same organisations (at most \FtSameMax{}\%). The one contrast that was tested, leaving out the detector, was inconclusive: \FtOver{} points \FtOverCI{} in over-budget splits and \FtClosed{} points \FtClosedCI{} in closure.
-
-After permuting the scores of TPs across organisations, the over-budget figure for new organisations falls to \FtShufMin{}--\FtShufMax{}\%. The permutation also breaks up groups of linked incidents, so this points to clustered TP scores without separating the two levels. Fewer over-budget splits can also just mean that less is closed: with the title alone, \FtTitleOnlyNew{}\% of splits exceed the budget, but only \FtTitleOnlyClosed{}\% of incidents are closed, against \FtFullClosed{}\% with all five columns.
-
-Table~\ref{tab:sets} lists all \FtSets{} column sets of Sect.~\ref{sec:threshold}. No set contains the last verdict, the suspicion level, the evidence role or the action fields.
-
-\begin{table}[!htbp]
-\caption{Column sets on confirm organisations, means over SVM, LR and XGB and 60 fits, in \% except AUC. \emph{random} refits on 40\% of the incidents of all organisations. The other arms share one fit on 40\% of the organisations and split the rest by incident (same), by alert-sharing group (group) or by organisation (new). \emph{shuffled} is \emph{new} after permuting scores among TPs. The last column gives the TPs that fall among the lowest-scored 10\% of incidents. Only the comparison of the first two rows was tested. All others are point estimates. In the sets with identifiers, some linear fits stopped at the iteration limit.}
-\label{tab:sets}
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{\input{tables/feat_sets}}
-\end{table}
-

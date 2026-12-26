@@ -1,0 +1,24 @@
+\section{Why the Pooled Figure Misleads}
+\label{sec:pooled}
+
+\begin{table}[!htbp]
+\caption{The locked primary family: share of each column in the \emph{pooled} AUC above .50, on confirm organisations. The shares at new organisations and the differences are the ten primary quantities, with approximate simultaneous 95\% intervals. Two of the ten intervals exclude zero (bold). In brackets after a rank: the ranks that the data leave possible. TP counts only: share at known organisations after the training grades were shuffled inside each organisation.}
+\label{tab:shares}
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tables/pooled_shares}}
+\end{table}
+
+\paragraph{The ten primary quantities.}
+Over all incidents, the five columns reach AUC \GsAucKnown{} \GsAucKnownCI{} at known and \GsAucNew{} \GsAucNewCI{} at new organisations. Two of the ten primary quantities can be told from zero (Table~\ref{tab:shares}): the title loses \GsTitleLoss{} \GsTitleLossCI{}, and the entity type has a share of \GsEntityNew{} \GsEntityNewCI{} at new organisations. The other eight are inconclusive: the shares of title, detector, category and technique at new organisations, and the losses of detector, category, technique and entity type. The loss of the detector, \GsDetectorLoss{} \GsDetectorLossCI{}, misses by the narrowest margin. Inconclusive means missing proof under wide intervals and not proof of no effect. At known organisations, title, detector and entity type rank before category and technique; the order within these two groups is open. At new organisations every rank remains possible for every column, so we do not claim that the ranking changed.
+
+\paragraph{Two measures, two pieces of advice.}
+Read on its own, the pooled result suggests dropping title and detector at a new customer. Their joint share is \GsPairNew{} \GsPairNewCI{}, and the entity type alone reaches the same pooled AUC as all five columns (\GsEntityAloneNew{}). Inside organisations, the entity type alone reaches \GsEntityAloneWithin{} and all five columns \GsWithinNew{}, and both title and detector have a share above zero (Fig.~\ref{fig:inside}, Table~\ref{tab:sets}). A team that followed the pooled figure could remove columns that help its analysts.
+
+\paragraph{TP counts reproduce most of the pooled score.}
+We shuffle the training grades among the incidents of each organisation and refit everything. The models can then still learn which values occur at organisations with many TPs, but not which incidents of an organisation are the TPs. At known organisations they still reach a pooled AUC of \GsBaseKnown{} (\GsBaseKnownRange{} over five shuffles) instead of \GsAucKnown{}. That is \GsBaseShare{}\% of the gain over random order, and every column keeps nearly its whole share (Table~\ref{tab:shares}, last column). The control does not show how the original model works. It shows that a pooled AUC of this size, and the importance scores derived from it, are no evidence that a model can order the incidents of any one customer. The identifier OrgId makes the point without a model: it reaches a pooled AUC of \FtOrgKnown{} at known organisations and gives all incidents of an organisation the same score.
+
+At new organisations the control reaches \GsBaseNew{} instead of \GsAucNew{}, and the entity type keeps \GsEntityBaseNew{} of its \GsEntityNew{}. The one column with a detectable pooled share there thus also keeps it when only TP counts are left to learn from. One reading is that entity types reflect the products in use, and that organisations with different products differ in how many TPs they report. GUIDE does not let us test this.
+
+\paragraph{What the comparison does not show.}
+The two measures differ in more than the TP level. The pooled AUC covers all scored organisations and weighs large ones more. The inside AUC covers \InOrgShare{}\% of them and counts each once. We did not compute the pooled AUC for the same subset, so we cannot say how much of the contrast each difference explains. The measures of importance themselves mostly agree with each other: leaving columns out or shuffling them gives the same pooled picture for title and detector (Appendix~\ref{app:measures}).
