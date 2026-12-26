@@ -1,0 +1,19 @@
+{
+ "status": "Written and committed before any model with these features was fitted. Exploratory, development queues only, no test. The expert ranks of the 345 confirm queues stay closed.",
+ "known before": "Results of round 7 on the same 154 queues: five columns .576; the rule on detector and technique .713 with frequencies from all GUIDE_Train incidents, .645 (unseen codes count as rarest) or .546 (unseen codes ignored) with frequencies from the training organisations.",
+ "question": "Do models taught by expert ranks find more of the experts' first ten incidents when they are told how rare the codes of an incident are?",
+ "unchanged": "Queues, five folds of organisations, three fold seeds, SVM, LR and XGB with their settings, teacher expert10, all evidence of an incident, Precision@10 with ties in random order, each queue one vote.",
+ "feature": "Five numbers per incident, one per column: the public rarity score of src/feat4.py:bm25 on that column alone (k1 = 2, b = .5, unchanged). Each number is divided by its standard deviation over the training incidents. No other form is tried.",
+ "information": {
+  "others": "Frequencies from the GUIDE_Train incidents of all development organisations outside the scored fold, also those without an expert queue (the reference of round 7). For a training incident its own organisation is left out of the count, so the number means the same in training and in scoring: how rare is this code at other organisations.",
+  "own": "The same plus the GUIDE_Train incidents of the incident's own organisation, for training and scored incidents alike. Grades and ranks of the scored organisation are not used, but our data hold only incidents that have a grade, so the reference counts graded incidents without reading the grade."
+ },
+ "unseen codes": "A code that the reference does not contain has count 0 and gets the largest inverse frequency, log(N + 1). One treatment only, chosen because ignoring it would make a never-seen code look like the most common one; round 7 had shown the rule to do better this way. An incident without any value in a column gets 0. The five count columns keep their rule: codes in fewer than 20 training incidents do not enter.",
+ "compared": ["five columns (stored in round 7)", "five columns + rarity, others", "five columns + rarity, own", "rarity only, others", "rarity only, own"],
+ "beside it": "The unlearned rule on detector and technique with the same two references.",
+ "differences": ["five + rarity (others) minus five", "five + rarity (own) minus five", "rarity only (others) minus five", "rarity only (own) minus five", "five + rarity: own minus others"],
+ "interval": "As in round 7: spread between queues plus delete-a-group jackknife over 20 groups of training organisations (fold seed 0), t(19). Pointwise 95%, and Bonferroni over the five. A group left out leaves the training rows and the reference of all other organisations; the own past of a scored queue belongs to the queue and stays.",
+ "check first": "The new code without rarity must reproduce the stored five-column P@10 of every queue for fold seed 0 (difference at most 1e-9).",
+ "review": "Read by Codex Astra before the commit (docs/critiques/feat5-design-astra.md).",
+ "reporting": "All five arms, all five differences, P@5 and P@20 beside P@10, and results by model. No further variant will be run in this round."
+}

@@ -1,0 +1,10 @@
+{
+ "status": "LOCKED by the commit that adds this file, before any interval below was computed. Descriptive: the point estimates on both parts were known (results/feat2/added.json), and a reviewer asked for the intervals. It confirms nothing and changes none of the ten primary quantities.",
+ "reads": "Only the stored runs data/interim/feat2/fits_{dev,confirm}_{-1..19}.parquet. Nothing is fitted or scored again and no incident is opened.",
+ "difference": "Share or gain in the AUC inside organisations minus the same share or gain in the pooled AUC. Same fits, mean over models, seeds and halves.",
+ "list": ["Shapley share of AlertTitle", "Shapley share of DetectorId", "sum of these two shares", "gain of all five columns over Category, MitreTechniques and EntityType"],
+ "where": "New organisations. The same four at known organisations are given beside them.",
+ "interval": "Paired: both measures come from the same refit without one of 20 groups of organisations, their difference is taken in every refit, then the delete-a-group jackknife with t(19). Pointwise 95%, and Bonferroni over the four at new organisations.",
+ "not computable": "Intervals for the steps A to B, B to C and C to D of the four averages: the 20 stored refits hold only the pooled AUC (A) and the AUC inside organisations, one vote each (D). B and C exist for the full sample only. They are not run.",
+ "reporting": "All eight on confirm and all eight on development, whatever their sign. If an interval contains zero, the paper says that the two measures were not shown to differ in that quantity."
+}

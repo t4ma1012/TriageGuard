@@ -508,3 +508,9 @@
 | 12-26 21:50 | claude | python3 - <<'E' B='paper/raid/sections/' def cut(f,a,b,new): s=open(B+f).read(); assert s.count(a)==1,(f,a); … |  |
 | 12-26 21:51 | claude | grep -ln "nine" paper/raid/sections/sup_*.tex; sed -i 's/S:sec:single/S:app:single/' paper/raid/sections/insi… |  |
 | 12-26 21:51 | claude | cd /tmp/claude-1000/s/686173484013/scratchpad && /home/t4ma/projects/PPHM/.venv/bin/python -c " from PIL impo… |  |
+| 12-26 21:51 | claude | python3 - <<'E' out=open('/tmp/claude-1000/s/686173484013/scratchpad/review7/out.md').read() open('docs/criti… |  |
+| 12-26 21:55 | claude | dùng skill lam-viec |  |
+| 12-26 21:55 | GPT:codex | " docs/critiques/feat5-paper-astra.md docs/RAID_KET_QUA.md / head -5 |  |
+| 12-26 21:55 | claude | cat > configs/feat5_gap_protocol.json <<'E' { "status": "LOCKED by the commit that adds this file, before any… |  |
+| 12-26 21:56 | claude | cat > src/feat5.py <<'E' """Does it help models taught by expert ranks to know how rare the codes of an incid… |  |
+| 12-26 21:56 | GPT:codex | -m gpt-6.3-astra -c model_reasoning_effort=high -s workspace-write "$(cat $S/recheck.txt)" > $S/recheck.out 2… |  |
