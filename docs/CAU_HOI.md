@@ -20,3 +20,11 @@
 12. **File gốc CredData và HackerOne giữ đến bao giờ?** Bài đang ghi "mọi file cục bộ nằm trên một máy, chỉ tác giả đọc được" kèm chỗ trống **[Authors: confirm access and give the deletion date]**. *Đề xuất:* xóa file gốc ngay khi bài được nhận hoặc bị từ chối, rồi điền ngày. Tôi chưa xóa gì (xem câu 11).
 13. **Có người đã soi feature của GUIDE trước một tháng.** Kho `soc-triage-audit` (24/11/2026) đã chấm từng cột trên cách chia có sẵn và giữ riêng tổ chức cho 4 bộ cột; tên bài có trong kho nhưng tôi chưa tìm được bài. *Đề xuất:* giữ trích dẫn như hiện tại, tìm lại bài đó ngay trước khi nộp để so phần trùng.
 14. **Phần chính vừa đúng 20 trang nhờ chuyển bảng phụ xuống phụ lục.** *Đề xuất:* khi RAID 2027 ra thông báo, kiểm lại phụ lục có tính vào giới hạn trang không.
+
+## Đợt 4 (2026-12-26)
+
+15. **Đổi tiêu đề bài.** Bài nay hỏi về feature nên tôi đổi thành "Which Alert Fields Decide a True Positive, and Do They Still Decide It at a New Organisation?". *Đề xuất:* giữ. Muốn quay lại bản cũ thì xem commit `7d710f7`.
+16. **Nộp ở đâu (thay câu 8)?** Codex Sol chấm 5/10 rồi 6/10 (nghiêng về nhận), điểm yếu còn lại là tính mới 2/4 và chỉ có một bộ dữ liệu nhiều tổ chức. *Đề xuất:* vẫn nhắm Computers & Security; chỉ thử RAID 2027 nếu kịp hạn. Phụ lục dài 20 trang, có thể phải tách thành tài liệu bổ sung tùy thông báo của RAID.
+17. **Chỗ trống chỉ bạn điền được** trong `paper/raid/sections/statements.tex`: khai báo dùng AI, xung đột lợi ích; và ngày xóa file gốc (câu 12). *Đề xuất:* điền trước khi nộp.
+18. **Lệch protocol nhỏ, tôi đã tự quyết.** Feature `past_alerts` thiếu ngăn riêng cho tổ chức chưa có lịch sử (0,5% số ca). Tôi không chạy lại lượt đã khóa, chỉ đo ảnh hưởng (không đổi ở chữ số thứ ba) và ghi rõ trong bài. *Đề xuất:* giữ như vậy.
+19. **Có chấm lượt 3 không?** Các sửa theo nhận xét lượt 2 chỉ là câu chữ, chưa được chấm lại. *Đề xuất:* chờ Cursor có hạn mức (khoảng 31/12) để có bên thứ hai chấm.

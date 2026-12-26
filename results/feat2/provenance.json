@@ -2,7 +2,7 @@
  "locked_in": "93d998e",
  "changed_after_lock": {
   "src/feat2_values.py": "effects of exactly zero no longer count as negative; stored effects are reused instead of refitted",
-  "scripts/recheck_feat2.py": "stage `more`, same correction",
+  "scripts/recheck_feat2.py": "stages `more` and `post`, same correction",
   "scripts/feat2_post_lock.py": "new"
  },
  "python": "3.12.16",
@@ -26,7 +26,7 @@
   "src/feat_sets.py": "79224bd85cb245b1d7787fa5520d3f3b72ab7eec9a71bb6467886a0a098cc9df",
   "src/orgrisk.py": "5536ad642bf79bdb65bc3d2a350797e62365b38c9a66e8eabe0640044e39cc7a",
   "src/orgrisk_data.py": "3cffa2287e2e411c80a8bafdaad596169bef898393aee631488c52590666d047",
-  "scripts/recheck_feat2.py": "0b3de0818b4ee2a0a356d3075572df4eab3cfea9c7d68f9aa69edc39d21df8c6",
+  "scripts/recheck_feat2.py": "f682fed73ec0436b75a5108c1273a1b04e080cc4c26eba5185e5f8caf9bab11a",
   "scripts/feat2_post_lock.py": "bd3e04e4ac274f7f3ac0e26a814478105312df41cd755ec4e39d2ae14f8be28d",
   "scripts/raid_tables_feat2.py": "1f722530a38043da54e031a5327484166f90fff077d447217020147e7f5bfef5",
   "results/feat2/dev.json": "a052fece1b984837b752c3e954cacf9e75f4cd358854a50d499470aa649e0aa8",
@@ -35,5 +35,47 @@
   "results/feat2/post_lock.json": "57b48d093fdf53cd7d0bae6a90aedcaaad35dfe25d80b48b040de51d5d6346a4",
   "results/feat2/results.json": "6f428dc661c3d05a2a15e2e89fa07165f47143fc08f73c96f03d41f791cb3035",
   "results/feat2/width.json": "c21d33b75c5955d78c0ff842e7a22de4130f871eacbd9ef0f5a505f546c7678c"
+ },
+ "recheck": {
+  "confirm fits": {
+   "checks": 1960,
+   "mismatches": 0
+  },
+  "confirm rest": {
+   "checks": 14740,
+   "mismatches": 0
+  },
+  "confirm later": {
+   "checks": 1872,
+   "mismatches": 0
+  },
+  "confirm base": {
+   "checks": 12,
+   "mismatches": 0
+  },
+  "confirm labs": {
+   "checks": 60,
+   "mismatches": 0
+  },
+  "confirm more": {
+   "checks": 4440,
+   "mismatches": 0
+  },
+  "confirm post": {
+   "checks": 33,
+   "mismatches": 0
+  },
+  "confirm group7": {
+   "checks": 1860,
+   "mismatches": 0
+  },
+  "dev rest": {
+   "checks": 14452,
+   "mismatches": 0
+  },
+  "dev more": {
+   "checks": 4062,
+   "mismatches": 0
+  }
  }
 }

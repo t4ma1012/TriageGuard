@@ -1,7 +1,7 @@
 """Second implementation of the numbers of src/feat2*.py, from the raw rows of GUIDE. Shares only the hash draws with the first one.
 Usage: recheck_feat2.py PART STAGE..., stages: fits (every subset, seed and model), group G (the same with
 organisation group G deleted), later, base (its two controls), rest, more (inside organisations, shuffles, own-history features
-together, signs of the values, the three incidents, all other intervals), labs. All stages of one part give every number the paper takes from them.
+together, signs of the values, the three incidents, all other intervals), post (the check added after the lock; confirm only), labs. All stages of one part give every number the paper takes from them.
 Exit 1 on any mismatch."""
 import json
 import math
@@ -557,6 +557,44 @@ def labs():
                 check(f"{name} Shapley", (arm, g_), total, want[name]["arms"][arm]["shapley"][g_], 5e-3)
 
 
+def post():
+    """The check added after the lock (scripts/feat2_post_lock.py): sizes, incidents without a past, their own bin, and an indicator for them."""
+    global INC, B, OWN_BINS
+    R = json.load(open("results/feat2/post_lock.json"))
+    start()
+    r, whole = incidents()
+    first = r.groupby("OrgId").s.min()
+    none = (whole.t0 <= whole.org.map(first)).reindex(INC.index).to_numpy()
+    check("no past: incidents", "", none.sum(), R["no_past_incidents"], 0)
+    check("no past: share", "", none.mean(), R["no_past_share"], 1e-12)
+    y = INC.tp.to_numpy()
+    for q in R["sizes"]:
+        side, train, test = draws(INC, q["seed"], -1)
+        for k, v in (("scored", test.sum()), ("tp", y[test].sum()), ("orgs", INC.org[test].nunique())):
+            check("size", (q["seed"], k), v, q[k], 0)
+        for k, hf in enumerate((side, ~side)):
+            check("size", (q["seed"], "train", k), (train & hf).sum(), q["train"][k], 0)
+    at = whole.index.get_indexer(INC.index)
+    v = np.where(none, 99, np.load(OLD / "col_own_past_alerts.npz")["v"][at])
+    got = {"known": [], "new": []}
+    for seed in range(10):
+        side, train, test = draws(INC, seed, -1)
+        for hf in (side, ~side):
+            tr = train & hf
+            g = pd.Series(y[tr]).groupby(v[tr]).agg(["sum", "size"])
+            base = (y[tr].sum() + y[tr].mean()) / (tr.sum() + 1)
+            z = pd.Series(v).map((g["sum"] + 10 * base) / (g["size"] + 10)).fillna(base).round(11).to_numpy()
+            for who, q in (("known", test & hf), ("new", test & ~hf)):
+                got[who].append(roc_auc_score(y[q], z[q]))
+    for who, x in got.items():
+        check("past alerts with a bin of its own", who, np.mean(x), R["past_alerts"][who], 2e-5)
+    OWN_BINS = sparse.hstack([*(sparse.csr_matrix(pd.get_dummies(np.load(OLD / f"col_own_{n}.npz")["v"][at]).to_numpy(np.float32)) for n in json.load(open("results/feat2/own_bins.json"))), sparse.csr_matrix(none[:, None].astype(np.float32))], format="csr")
+    with Pool(3) as p:
+        runs = pd.DataFrame([x for g in p.map(full, [(k, s) for s in ("tdcmeo", "o") for k in range(5)], chunksize=1) for x in g[0]])
+    for (s, who), a in runs.groupby(["subset", "who"]).auc.mean().items():
+        check("indicator added: auc", (s, who), a, R["sets"][s][who], 1e-3)
+
+
 if __name__ == "__main__":
     stage = sys.argv[2]
     if stage == "fits":
@@ -566,7 +604,7 @@ if __name__ == "__main__":
     elif stage in ("later", "base"):
         fits(stage)
     else:
-        dict(rest=rest, more=more, labs=labs)[stage]()
+        dict(rest=rest, more=more, labs=labs, post=post)[stage]()
     print({k: float(f"{v:.2g}") for k, v in worst.items()})
     print("checks:", n_checks, "mismatches:", bad)
     sys.exit(bad > 0)

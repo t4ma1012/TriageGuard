@@ -390,3 +390,14 @@
 | 12-26 10:40 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; W=data/interim/feat2; grep FAIL $W/recheck_confirm_more.log… |  |
 | 12-26 10:40 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' p='scripts/recheck_feat2.py'; s=open(p).rea… |  |
 | 12-26 10:42 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk python3 - <<'E' from pathlib import Path S=Path('paper/raid/… |  |
+| 12-26 10:42 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/073536720458/scratchpad { echo "# Code… |  |
+| 12-26 10:42 | GPT:codex | -m gpt-6.2-sol -c model_reasoning_effort=high -s read-only "$(cat $S/sol2.txt)" < /dev/null > $S/sol2.md 2> $… |  |
+| 12-26 10:43 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; git rm -q -f paper/raid/docs/NHAT_KY_AGENT.md cat > docs/GI… |  |
+| 12-26 10:44 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' p='docs/RAID_KET_QUA.md'; s=open(p).read() … |  |
+| 12-26 10:46 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; sed -n 30,48p paper/raid/sections/threshold.tex; cat paper/… |  |
+| 12-26 10:46 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; grep -nE "BoundFive/\{509\}/93\.8/12,887" paper/raid/number… |  |
+| 12-26 10:46 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' from pathlib import Path p=Path('paper/raid… |  |
+| 12-26 10:48 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; sed -n 422,448p scripts/recheck_feat2.py; python3 - <<'E' p… |  |
+| 12-26 10:48 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; S=/tmp/claude-1000/s/073536720458/scratchpad { printf '\n\n… |  |
+| 12-26 10:49 | GPT:codex | ` phải kèm `< /dev/null`; model Sol dùng được là `gpt-6.2-sol`. - Không sửa `src/feat2.py`, `src/feat.py`, `s… |  |
+| 12-26 10:53 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; W=data/interi… |  |

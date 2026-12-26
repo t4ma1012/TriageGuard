@@ -1,6 +1,28 @@
-# RAID-paper: kết quả (cập nhật đợt 3, 2026-12-26)
+# RAID-paper: kết quả (cập nhật đợt 4, 2026-12-26)
 
-**Kết luận.** Chia ngẫu nhiên theo từng mục làm ngưỡng tự đóng trông an toàn hơn thực tế ở cả ba nguồn: tần suất vượt mức bỏ sót 5% tăng từ 4% lên 39% trên GUIDE, 13% lên 45% trên CredData, 8% lên 23% trên HackerOne khi chuyển sang tổ chức mới. Giả thuyết "do các mục liên quan bị tách" chỉ lặp lại ở CredData, không lặp lại ở HackerOne. Đối chứng xáo trộn cho thấy trên GUIDE và CredData, chỉ cần *cả khối lớn của một tổ chức nằm về một phía* là tần suất đã tăng gần như vậy, không cần liên kết thật. Điều này sửa lại cách giải thích của đợt 1.
+## Đợt 4: feature nào quyết định, và còn quyết định ở tổ chức mới không
+Bài đã viết lại quanh câu hỏi này; phần ngưỡng tự đóng của các đợt trước thành một mục riêng và phụ lục. Kế hoạch `configs/feat2_protocol.json`, khóa ở commit `93d998e` trước khi chạy trên 70% tổ chức xác nhận (GUIDE và các tổ chức này đã dùng ở đợt trước, nên không gọi là dữ liệu chưa thấy). Số ở `results/feat2/`. Giải thích và hỏi đáp: `docs/GIAI_THICH/2026-12-26-raid-feature-2.md`.
+
+| Cột (phần AUC trên 0,50, giá trị Shapley) | Đã gặp (hạng có thể) | Tổ chức mới (hạng có thể) | Mất đi |
+|---|---|---|---|
+| AlertTitle | 0,127 (1–3) | −0,003 [−0,066; 0,061] (1–5) | **0,130** [0,064; 0,195] |
+| DetectorId | 0,096 (1–3) | 0,021 [−0,047; 0,088] (1–5) | 0,076 [−0,0004; 0,152] |
+| EntityType | 0,086 (1–3) | **0,083** [0,011; 0,154] (1–5) | 0,003 [−0,048; 0,054] |
+| Category | 0,047 (4–5) | 0,040 [−0,015; 0,096] (1–5) | 0,007 [−0,039; 0,053] |
+| MitreTechniques | 0,023 (4–5) | 0,017 [−0,023; 0,057] (1–5) | 0,006 [−0,020; 0,031] |
+| AUC cả 5 cột | 0,879 | 0,658 | 0,221 |
+
+- **Kết luận được:** AlertTitle mất phần đóng góp; EntityType là cột duy nhất có đóng góp chứng minh được ở nơi mới. **Không kết luận được:** 8 trong 10 con số chính, và thứ tự các cột ở nơi mới. Không được nói "thứ hạng đảo ngược".
+- **Vì sao:** xáo nhãn trong nội bộ từng tổ chức vẫn cho AUC 0,852 ở nơi đã gặp. Nghĩa là số TP của từng khách hàng đủ để tái tạo 93% phần vượt trên đoán mò.
+- **Hướng của giá trị (khám phá):** trong 62 giá trị so được, 9 kéo ra xa TP (rõ nhất là CloudLogonSession, −27 điểm), 0 kéo về TP, 53 lẫn lộn.
+- **9 feature dựng lại không cần nhãn:** không thấy lợi ích ở nơi mới khi thêm vào 5 cột (−0,028 [−0,095; 0,039]).
+- **Hai bộ có chữ:** ở Rieger-178, giờ và thứ xếp hạng tốt nhất (AUC 0,91), có thể do lịch chạy thử; ở AIT-ADS, rule đạt 1,00 vì nhãn suy ra từ rule.
+- **Sửa sau khi khóa, bài đều ghi:** (a) mã đếm hiệu ứng bằng 0 là âm, sửa thì 16 giá trị có hướng còn 9; (b) `past_alerts` thiếu ngăn riêng cho tổ chức chưa có lịch sử, chỉ động tới 0,5% số ca, AUC không đổi (`results/feat2/post_lock.json`).
+- **Tính lại bằng bản viết thứ hai:** 24.977 phép kiểm trên tổ chức xác nhận, 0 chỗ lệch. Có tính lại một trong 20 nhóm bỏ-tổ-chức; 19 nhóm kia chỉ kiểm phần cộng gộp. Kết quả từng lượt ở `results/feat2/provenance.json`
+- **Codex Sol chấm bản thảo:** lượt 1 5/10 (Weak Reject), lượt 2 sau khi sửa 6/10 (nghiêng về nhận). Các sửa sau lượt 2 chỉ là câu chữ và chưa chấm lại. Chi tiết `docs/critiques/feat2-paper-sol.md`.
+
+## Các đợt trước
+**Kết luận của các đợt 1–3 (ngưỡng tự đóng).** Chia ngẫu nhiên theo từng mục làm ngưỡng tự đóng trông an toàn hơn thực tế ở cả ba nguồn: tần suất vượt mức bỏ sót 5% tăng từ 4% lên 39% trên GUIDE, 13% lên 45% trên CredData, 8% lên 23% trên HackerOne khi chuyển sang tổ chức mới. Giả thuyết "do các mục liên quan bị tách" chỉ lặp lại ở CredData, không lặp lại ở HackerOne. Đối chứng xáo trộn cho thấy trên GUIDE và CredData, chỉ cần *cả khối lớn của một tổ chức nằm về một phía* là tần suất đã tăng gần như vậy, không cần liên kết thật. Điều này sửa lại cách giải thích của đợt 1.
 
 Bản thảo: `paper/raid/main.tex` (tiếng Anh, LNCS, ẩn danh).
 
@@ -88,18 +110,22 @@ Chênh lệch tần suất vượt mức khoảng 34–36 điểm, khoảng tin 
 `qwen3:8b` chạy cục bộ, 600 mô tả phổ biến nhất, phủ 82% incident. AUC 0,44, kém hơn ngẫu nhiên, nên không dùng để đóng ca được (GUIDE che tên detector và tiêu đề alert). Khoảng cách vẫn lặp lại: vượt mức 2% ở cùng tổ chức, 41% ở tổ chức mới. Nguồn `llm.json`.
 
 ## Đạt chuẩn nộp chưa?
-**Chưa cho hạng A.** Codex Sol chấm 6/10, nghiêng về từ chối, sau khi có mục feature (hai vòng của đợt 2 là 5/10). Các ý đã được sửa nhưng chưa chấm lại. Cursor hết hạn mức tuần, nên vẫn chỉ có một bên review bản thảo.
+**Gần được, chưa chắc cho hạng A.** Codex Sol chấm bản đợt 4 5/10, rồi 6/10 sau khi sửa. Mới có một bên review bản thảo (Cursor hết hạn mức tuần), và đây là điểm của model, không phải của hội đồng.
 
 Còn thiếu:
 1. Dữ liệu SOC có nhiều khách hàng ngoài GUIDE. Đây là điểm yếu lớn nhất, và không tìm được bộ công khai nào.
-2. Nhóm kiểm định chính của GUIDE (trung bình, cách sửa) vẫn không kết luận được.
-3. Nhãn của cả ba nguồn do người khác gán, nhóm không kiểm lại.
-4. Nội dung chính vừa 20 trang, nhờ chuyển bảng phụ xuống phụ lục. Cần kiểm xem RAID 2027 có tính phụ lục vào giới hạn không.
+2. Tính mới bị chấm 2/4: cái mới là thiết kế so sánh, không phải phương pháp.
+3. 8 trong 10 con số chính không kết luận được, vì ít tổ chức giữ phần lớn TP.
+4. Nhãn của mọi nguồn do người khác gán, nhóm không kiểm lại.
 5. Tác giả tự điền: tên, đơn vị, tài trợ, xung đột lợi ích, khai báo dùng AI.
 
-*Đề xuất:* nhắm Computers & Security. Bài giờ có một thông điệp rõ và kiểm được: phải để riêng cả tổ chức khi đánh giá ngưỡng, gom nhóm liên quan không thay thế được.
+Độ dài: thân bài 15 trang, cả phụ lục 37 trang.
+
+*Đề xuất:* vẫn nhắm Computers & Security; RAID 2027 là lựa chọn thử nếu kịp hạn (câu 16 trong `docs/CAU_HOI.md`).
 
 ## Tái tạo
 Lệnh ở `docs/GIAI_THICH/2026-12-25-raid-paper.md`. Dữ liệu trung gian trong `data/interim/orgrisk/` không commit; chạy lại từ đầu mất khoảng 3 giờ, chưa kể LLM khoảng 1 giờ.
 
 Đợt 2: lệnh ở `docs/GIAI_THICH/2026-12-25-raid-kiem-dinh-lai.md`, mất khoảng 2,5 giờ với 3 tiến trình.
+
+Đợt 4: lệnh ở `docs/GIAI_THICH/2026-12-26-raid-feature-2.md`, chạy lại từ đầu khoảng 75 phút, mọi lượt có trần RAM chung 5,8 GB.
