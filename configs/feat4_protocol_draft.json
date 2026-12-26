@@ -1,0 +1,9 @@
+{
+ "status": "DRAFT, never locked, never run on the confirm queues. The gate of configs/feat4_gate.json failed: expected half-width .056 for the main quantity, limit .05. By the rule fixed beforehand the study stops with development results.",
+ "seen_of_the_confirm_queues": "Before the gate: whether their keys are found in GUIDE_Test, and that every queue holds ranks 1 to 20 once. No rank was joined to a feature, a grade or a score.",
+ "design": "Queue = all incidents of an organisation in GUIDE_Test. Models SVM, LR and XGB of src/orgrisk.py, unchanged. Teachers: expert10 = one of the experts' first ten incidents of other queues; grade = customer TP on all incidents of other organisations. Development: five folds of organisations (three fold seeds for expert10); confirm would have been: fitted on the 154 development queues, 345 queues scored once. Features from all evidence, as the experts had it; first hour only as a check.",
+ "chosen on development": "expert10 without queue weights, among first ten or first twenty, with and without equal queue weights (P@10 of the three-model mean .56 to .58 for all four); all evidence instead of the first hour. The rarity rule on detector and technique is the public variant of the AIP paper without its cap (k1 = 2, b = .5, inverse frequency from GUIDE_Train), not chosen by its result here.",
+ "measure": "Precision@10 against the experts' first ten, mean over queues; ties share places (expectation over random order). Also @5, @20 and the first tenth of the queue, where hits are counted among the experts' first min(k, 20).",
+ "family": ["expert-taught: five minus three columns (main)", "grade-taught five columns minus random order", "rarity rule minus expert-taught five columns"],
+ "interval": "t(19), Bonferroni over three; variance = spread between queues / number of queues + delete-a-group jackknife over 20 groups of training organisations."
+}

@@ -5,7 +5,8 @@ GUIDE_Test_Queue_Rankings.csv. The model of a queue never saw that organisation.
 customers' TP grades of other organisations. Precision@K compares the K highest scores with the experts' K first incidents, as in the paper
 that published the ranks; tied scores share their places, so P@K is the expectation over random order inside a tie.
 
-dev        development queues, cross-fitted over organisation folds -> data/interim/feat4/scores_dev.parquet
+Features: all evidence of an incident, as the experts saw it (`1h`: first hour only).
+dev        development queues, cross-fitted over organisation folds -> data/interim/feat4/*_dev*.parquet
 confirm    fitted on the development queues, confirm queues scored once; refuses to read their ranks unless the protocol is committed
 """
 import hashlib
@@ -177,7 +178,7 @@ def rules(d, part):
     use = d.dev == (part == "dev")
     alerts = np.asarray(np.expm1(d.b["d"].data)).copy()
     count = np.bincount(np.repeat(np.arange(d.n), np.diff(d.b["d"].indptr)), alerts, d.n).round()
-    s = {"random": np.zeros(d.n), "alert count": count, "rarest detector": rarest(d, "d"), "rarest title": rarest(d, "t")} | {f"rarity {c}": bm25(d, c) for c in SUBSETS}
+    s = {"random": np.zeros(d.n), "alert count": count, "rarest detector": rarest(d, "d"), "rarest title": rarest(d, "t"), "customer grade itself": d.tp.astype(float)} | {f"rarity {c}": bm25(d, c) for c in SUBSETS}
     return pd.DataFrame([dict(rule=k, **r) for k, v in s.items() for r in per_queue(d, v, use)])
 
 
@@ -194,3 +195,29 @@ def run(jobs, part, window="1h"):
     jobs = sorted(jobs, key=lambda a: (a[1] != "grade", -len(a[3])))  # long ones first
     with Pool(3, init, (part, window)) as p:
         return pd.DataFrame([r for x in p.imap_unordered(job, jobs) for r in x]).assign(lock=fingerprint())
+
+
+TEACHERS = ("expert10", "grade")
+
+
+def plan(part):
+    seeds = range(3) if part == "dev" else [0]  # seeds only move the development folds
+    main = [(part, t, False, s, m, k, -1) for t in TEACHERS for s in SUBSETS for m in o.MODELS for k in (seeds if t == "expert10" else [0])]
+    main += [(part, "gradeq", False, s, m, 0, -1) for s in (ALL, "cme") for m in o.MODELS]
+    return main + [(part, t, False, s, m, 0, g) for t in TEACHERS for s in (ALL, "cme") for m in o.MODELS for g in range(GROUPS)]
+
+
+if __name__ == "__main__":
+    part = sys.argv[1]
+    if part == "confirm" and ((WORK / "scores_confirm.parquet").exists() or not locked()):
+        sys.exit("confirm runs once, after the protocol is committed")
+    run(plan(part), part, "all").to_parquet(WORK / f"scores_{part}.parquet")
+    run([(part, t, False, s, m, 0, -1) for t in TEACHERS for s in (ALL, "cme") for m in o.MODELS], part, "1h").to_parquet(WORK / f"scores_{part}_1h.parquet")
+    for w in ("all", "1h"):
+        d = Queues(part, w)
+        rules(d, part).assign(lock=fingerprint()).to_parquet(WORK / f"rules_{part}_{w}.parquet")
+        if w == "all":
+            q = d.queue & (d.dev == (part == "dev"))
+            seen = np.bincount(d.b["d"][np.flatnonzero(d.dev & d.queue)].indices, minlength=d.b["d"].shape[1]) >= o.MIN_DF
+            new = np.asarray((d.b["d"] @ seen.astype(float))).ravel() == 0  # no detector of the incident is known to the expert-taught model
+            pd.DataFrame(dict(org=d.org[q], rank=d.rank[q], tp=d.tp[q], new=new[q])).to_parquet(WORK / f"queue_{part}.parquet")
