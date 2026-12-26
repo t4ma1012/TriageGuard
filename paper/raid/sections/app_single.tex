@@ -1,0 +1,24 @@
+\section{Columns One at a Time}
+\label{app:single}
+An earlier part of this project scored each column on its own, under a protocol committed before its code ran on the confirm organisations. Each column alone becomes a score: the smoothed TP rate of its values among training incidents, averaged over the values that an incident shows within one hour. An unseen value scores like the average filled incident. We halve the organisations and, by alert-sharing group, the incidents. One encoder is trained per organisation half and tested on the held-back incidents of both halves. Known and new organisations therefore share encoders, training sizes and test incidents. At new organisations we also score each incident only by whether the column is filled. As an example, an incident's alert title ranks TPs above other incidents with AUC \FtTitleKnown{} if its organisation was met in training and \FtTitleNew{} if not, where .50 is random order. The tested family holds two quantities for each of the five columns our models read: the AUC gained at new organisations over that blank-only score, and the AUC lost between known and new organisations.
+
+\begin{table}[!htbp]
+\caption{The five model columns, one at a time, on confirm organisations. Known and New give ROC AUC at organisations met and not met in training. New $-$ blank only and Known $-$ new carry approximate jackknife intervals, simultaneous at \(97.5\%\) for these ten and at \(95\%\) together with the four threshold contrasts below. Within org.\ is the mean AUC inside new organisations with five incidents of each class, with pointwise \(95\%\) intervals. All unseen is the share of filled incidents at new organisations whose values never occurred in training, in \%.}
+\label{tab:columns}
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/feat_columns}}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/feat.pdf}
+\caption{ROC AUC of single columns filled in more than 20\% of the test incidents, and of the organisation identifier. Both markers of a row use the same encoders and test incidents. The tick shows what is left at new organisations if only filled or blank is known. An asterisk marks fields whose time of entry is unclear.}
+\label{fig:columns}
+\end{figure}
+
+\paragraph{Results.}
+The organisation identifier alone ranks incidents with AUC \FtOrgKnown{} at known organisations and, by construction, \FtOrgNew{} at new ones. Account columns behave almost the same way (\FtUpnKnown{} and \FtUpnNew{} for the email account). Among the model columns, the title loses \FtTitleLoss{} \FtTitleLossCI{} and the detector \FtDetectorLoss{} \FtDetectorLossCI{} (Table~\ref{tab:columns}, Fig.~\ref{fig:columns}). For the other three the interval includes zero, for the entity type only just. For all five, the interval for the gain at new organisations over blank-only includes zero. The point estimates lie between \FtValMin{} and \FtValMax{}, so this is absence of proof under wide intervals. On development organisations the interval for the title had just excluded zero, which did not recur. Within new organisations, title and detector reach a mean AUC of \FtTitleWithin{} \FtTitleWithinCI{} and \FtDetectorWithin{} \FtDetectorWithinCI{}, in a secondary analysis over the \FtWithinOrgs{} organisations with enough incidents of both classes.
+
+Columns also identify the customer. With half of the alert-sharing groups known, the five model columns together name the organisation of a held-back incident in \FtInputWho{}\% of cases. Always naming the largest one succeeds in \FtLargestOrg{}\%. Giving the identifier itself to the models raises closure within budget from \FtFullClosedRandom{}\% to \FtPlusOrgClosedRandom{}\% under a random split, but leaves it at \FtPlusOrgClosed{}\% against \FtFullClosed{}\% on new organisations.
+

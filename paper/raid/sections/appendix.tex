@@ -1,6 +1,6 @@
 \section{Every Column of GUIDE}
 \label{app:card}
-Table~\ref{tab:card} describes all 45 columns over all \FtRows{} evidence rows of both files. The first five numeric columns use no label. \emph{Blank} is the share of rows that are empty or hold the placeholder code. \emph{Largest} is the share of the most frequent value among filled rows. The two columns under \emph{one organisation} give the share of distinct values, and of filled rows, whose value occurs in a single organisation. Rare values raise the first of these. Over \FtOrderN{} coded columns, the rank correlation between code and count is \FtOrderMax{} or stronger (\FtOrderDetector{} for the detector). Used as a number, a code thus reveals how common a value is in both released files together. We scored 43 columns, all but the grade and the pair identifier Id, and reduced the timestamp to the hour of the day. The AUC columns are those of Sect.~\ref{sec:columns} on confirm organisations, by incident, within one hour of the first alert. \emph{Used} says what this paper does with the column. GUIDE gives a phrase of description per column and no time at which a field was filled in. We therefore call the last verdict, the suspicion level and the evidence role unclear, and exclude them.
+Table~\ref{tab:card} describes all 45 columns over all \FtRows{} evidence rows of both files. The first five numeric columns use no label. \emph{Blank} is the share of rows that are empty or hold the placeholder code. \emph{Largest} is the share of the most frequent value among filled rows. The two columns under \emph{one organisation} give the share of distinct values, and of filled rows, whose value occurs in a single organisation. Rare values raise the first of these. Over \FtOrderN{} coded columns, the rank correlation between code and count is \FtOrderMax{} or stronger (\FtOrderDetector{} for the detector). Used as a number, a code thus reveals how common a value is in both released files together. We scored 43 columns, all but the grade and the pair identifier Id, and reduced the timestamp to the hour of the day. The AUC columns are those of Appendix~\ref{app:single} on confirm organisations, by incident, within one hour of the first alert. \emph{Used} says what this paper does with the column. GUIDE gives a phrase of description per column and no time at which a field was filled in. We therefore call the last verdict, the suspicion level and the evidence role unclear, and exclude them.
 
 \begin{table}[p]
 \caption{The columns of GUIDE. All shares in \%.}
@@ -10,9 +10,51 @@ Table~\ref{tab:card} describes all 45 columns over all \FtRows{} evidence rows o
 \resizebox{\linewidth}{!}{\input{tables/feat_card}}
 \end{table}
 
+\section{Column Shares: Other Measures, Models and Splits}
+\label{app:shares}
+Table~\ref{tab:models} gives the shares by model, inside new organisations with at least five incidents of each class, and for a split by time: models train on incidents complete before the median first alert and are tested on later ones. The shares for later incidents are point estimates. Table~\ref{tab:parts} divides the loss of single columns, and Table~\ref{tab:single} scores the nine grade-free features next to the five columns.
+
+\begin{table}[!htbp]
+\caption{Shapley shares by model, inside new organisations (mean AUC over organisations, pointwise 95\% intervals), and for later incidents.}
+\label{tab:models}
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/feat2_models}}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{AUC of a column alone at known and new organisations, and three parts that add up to the loss, with pointwise 95\% intervals. A part is the mean over the six orders in which the parts can be switched. TP rates only: AUC at known organisations if every training grade is replaced by the TP rate of its organisation.}
+\label{tab:parts}
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables/feat2_parts}}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{AUC of the five columns and of nine features that need no grade, each turned into a score by the smoothed TP rate of its values (deciles for counts, shares and times), with pointwise 95\% intervals, ordered by AUC at new organisations.}
+\label{tab:single}
+\centering
+\small
+\input{tables/feat2_single}
+\end{table}
+
+\section{Direction of Readable Values}
+\label{app:values}
+Table~\ref{tab:allvalues} lists all values with a direction, then the six most frequent mixed ones. For SVM and LR the sign is that of the coefficient. For XGB it is the mean TreeSHAP contribution where the value is present minus where it is absent. A sign is shown if at least two thirds of the ten fits agree.
+
+\begin{table}[!htbp]
+\caption{Readable values and their direction on confirm organisations. Up and down: share of the compared organisations in which the TP share is higher or lower with the value. Models: signs for SVM, LR and XGB.}
+\label{tab:allvalues}
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\input{tables/feat2_values}}
+\end{table}
+
+\input{sections/app_single}
+
 \section{All Column Sets}
 \label{app:sets}
-Table~\ref{tab:sets} lists all \FtSets{} column sets of Sect.~\ref{sec:columns}. No set contains the last verdict, the suspicion level, the evidence role or the action fields.
+Table~\ref{tab:sets} lists all \FtSets{} column sets of Sect.~\ref{sec:threshold}. No set contains the last verdict, the suspicion level, the evidence role or the action fields.
 
 \begin{table}[!htbp]
 \caption{Column sets on confirm organisations, means over SVM, LR and XGB and 60 fits, in \% except AUC. \emph{random} refits on 40\% of the incidents of all organisations. The other arms share one fit on 40\% of the organisations and split the rest by incident (same), by alert-sharing group (group) or by organisation (new). \emph{shuffled} is \emph{new} after permuting scores among TPs. The last column gives the TPs that fall among the lowest-scored 10\% of incidents. Only the comparison of the first two rows was tested. All others are point estimates. In the sets with identifiers, some linear fits stopped at the iteration limit.}
@@ -22,77 +64,3 @@ Table~\ref{tab:sets} lists all \FtSets{} column sets of Sect.~\ref{sec:columns}.
 \resizebox{\linewidth}{!}{\input{tables/feat_sets}}
 \end{table}
 
-\section{Further Results on GUIDE}
-\label{app:more}
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.73\linewidth]{figures/arms.pdf}
-\caption{Mean missed-TP share (markers) and 10th to 90th percentile range (lines) over test splits for per-TP RCPS. The dashed line marks the 5\% budget.}
-\label{fig:arms}
-\end{figure}
-
-\begin{table}[!htbp]
-\caption{Calibration methods at the 5\% budget, averaged over models. Left to right, the paired column groups are Missed TPs, Splits \(>5\%\) for TP-weighted risk, and Mean organisation risk. Each pair gives same and new organisations. The last two columns give the share of new-organisation splits where organisation-mean risk exceeds 5\% and the share of all new-organisation test incidents closed, respectively. All entries are percentages.}
-\label{tab:methods}
-\centering
-\small
-\setlength{\tabcolsep}{2pt}
-\input{tables/methods}
-\end{table}
-
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=0.73\linewidth]{figures/bound.pdf}
-\caption{Proposition~\ref{prop:closing} at GUIDE calibration scale. Curves show the upper bound on the probability of selecting an operating level at different budgets as the admissible maximum TP count varies. The vertical line marks the largest observed confirm organisation by TP count.}
-\label{fig:bound}
-\end{figure}
-
-\begin{table}[!htbp]
-\caption{Exact-risk controls with organisation sampling at a 5\% budget. Eff. orgs is the inverse sum of squared population TP shares. Mean risk is for per-TP RCPS. The last two columns give the percentages of draws with TP-weighted risk above budget for per-TP RCPS and CRC. Counts and risks are averaged over fits and models.}
-\label{tab:causes}
-\centering
-\setlength{\tabcolsep}{4pt}
-\resizebox{\linewidth}{!}{\input{tables/causes}}
-\end{table}
-
-\paragraph{Further controls.}
-Deduplicating identical TP feature rows within organisations gave \causeDedup{}\% exceedance, close to \causeDedupControl{}\% for random thinning to the same counts in each organisation. Pairing organisations on TP rate gave \ExcMatchRate{}\% exceedance, close to \ExcHalves{}\% in unmatched halves of the same set. Matching on TP count gave \ExcMatchSize{}\%. Dropping the ten largest organisations of each split's non-fit pool left \ExcDropTen{}\% exceedance.
-
-First-alert detector--title pairs absent from fitting and calibration accounted for \NovelTP{}\% of test TPs and \NovelMiss{}\% of missed TPs. The missed shares were \RiskNovel{}\% for TPs with novel pairs and \RiskSeen{}\% for those with seen pairs. This association can reflect differences between organisations and alert types.
-
-\paragraph{Parts and assumptions of the repair.}
-For the few organisations with earlier stragglers, onboarding starts on 26 May 2024, the first percentile of first-alert times, and labels from before that date remain available to the local step. This date rule was in the locked code but not in the written protocol, which only says ``from its first incident''. It affects P3 to P5. The onboarding replay assumes a fixed label delay and full review during onboarding. For its mean-risk statement, local CRC needs the organisation's TPs to be exchangeable given how many of them arrive before the cut-off, which is stronger than exchangeability over time alone. We have no joint finite-sample statement for the combination of local and transferred thresholds.
-
-In a post-hoc comparison, organisation-balanced training alone missed \WeightedInc{}\% of TPs and exceeded budget in \WeightedExc{}\% of splits. It closed \WeightedCov{}\% of post-onboarding incidents, below both the baseline and repair. The local step alone missed \LocalOnlyInc{}\% of TPs and exceeded budget in \LocalOnlyExc{}\% of splits. In the repair, eligible organisations supplied \AbleTP{}\% of post-onboarding TPs.
-
-\paragraph{Exploratory sources.}
-SecAlertBench has human attack labels and no organisation identifiers, so we use detection rules as clusters~\cite{secalertbench}. Text features for both sources were weighted using all rows, without labels, so these comparisons are transductive. Per-alert RCPS exceeded budget in \SecSame{}\% of splits on the same rules and \SecNew{}\% on new rules. For AIT-ADS, labels are inferred from attack windows and clusters are scenarios~\cite{landauer2024aitads}. Per-alert RCPS showed little exceedance under either split (\AitSame{}\% and \AitNew{}\%). The organisation-level CRC construction closed nothing with three calibration clusters in the new-cluster arm. Its correction alone exceeds budget at that sample size, even with zero observed misses.
-
-\paragraph{Leakage probe.}
-In an exploratory leakage probe, we added the last verdict, suspicion level and evidence role back to the feature set for LR and XGB, separately and together. The largest change in mean new-organisation ROC AUC was \LeakMax{} at the reported precision. The main analysis keeps all three fields excluded.
-
-\section{Sensitivity Settings}
-\label{app:sens}
-\begin{table}[!htbp]
-\caption{Sensitivity checks for per-TP RCPS at a 5\% budget, averaged over models. The three column pairs give Missed TPs, Splits \(>5\%\), and Closed, each for same and new organisations in that order. Closed is the share of all test incidents closed. All entries are percentages.}
-\label{tab:sensitivity}
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\input{tables/sensitivity}
-\end{table}
-
-\begin{table}[!htbp]
-\caption{Share of test shares above 5\% (in \%) in the sensitivity settings of the prospective test, 100 fits with 20 splits each, averaged over models.}
-\label{tab:linkedsens}
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\resizebox{\linewidth}{!}{\input{tables/linked_sens}}
-\end{table}
-
-\section{Zero-Shot Language Model}
-\label{app:llm}
-As a side study we replaced the fitted scores by one that never saw a GUIDE grade. A local 8-billion-parameter model (\texttt{qwen3:8b}, 4-bit, no sampling) read the alert categories, techniques and entity types of an incident, and we used the relative probability of the answer ``yes'' to whether it is a true positive. Detector and title are anonymised integers in GUIDE, so the model did not receive them. We scored the 600 most frequent descriptions among development organisations. All other incidents went to review. The design was fixed after the main results were known and before any model score met a grade.
-
-The scored descriptions cover \LLMShare{}\% of confirm incidents. Among them the ROC AUC was \LLMAUC{}, worse than chance, so this score has no practical value for closing incidents, and we draw no conclusion about language models given richer evidence. The contrast between arms nevertheless recurred. Per-TP RCPS exceeded budget in \LLMExcSame{}\% of splits on the same organisations and \LLMExcNew{}\% on new ones, with mean missed shares of \LLMIncSame{}\% and \LLMIncNew{}\%, and closed \LLMCovSame{}\% and \LLMCovNew{}\% of incidents. The difference between the arms therefore does not require a model trained on GUIDE.

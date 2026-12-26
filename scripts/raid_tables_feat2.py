@@ -38,7 +38,9 @@ def pct(x, d=0):
     return f"${s}$" if s.startswith("-") else s
 
 
-def ci(lo, hi, f=dec):
+def ci(lo, hi, f=None):
+    """Limits that round to zero get one more digit, so that their side of zero stays visible."""
+    f = f or (lambda x: dec(x, next((d for d in (3, 4) if round(x, d)), 3)))
     return f"[{f(lo)}, {f(hi)}]"
 
 
@@ -95,11 +97,16 @@ for v, r in show.iterrows():
         rows.append("\\midrule")
     last = r.direction
     rows.append([f"{KIND[v[0]]} {v.split('=', 1)[1]}", f"{int(r.incidents):,}", int(r.compared_orgs), pct(r.rate), pct(r.rate_without), f"{pct(r['diff'])} {ci(r.lo, r.hi, pct)}", pct(r.up), pct(r.down), sign(r), r.direction])
+TECH = {"T1078": "valid accounts", "T1087": "account discovery", "T1098": "account manipulation", "T1210": "exploitation of remote services"}
+main = V[(V.direction == "away from TP") & (V.compared_orgs >= 40)].sort_values("diff")
+table("feat2_values_main", ["Value", "Incidents", "Org.", "with", "without", "with $-$ without", "Org. with a fall, \\%"],
+      [[f"{KIND[v[0]]} {v[2:]}" + (f" ({TECH[v[2:]]})" if v[2:] in TECH else ""), f"{int(r.incidents):,}", int(r.compared_orgs), pct(r.rate), pct(r.rate_without), f"{pct(r['diff'])} {ci(r.lo, r.hi, pct)}", pct(r.down)] for v, r in main.iterrows()],
+      "lrrrrrr", "& & & \\multicolumn{2}{c}{TPs overall, \\%} & Inside organisations & \\\\ \\cmidrule(lr){4-5}")
 table("feat2_values", ["Value", "Incidents", "Org.", "with", "without", "with $-$ without", "up", "down", "Models", "Direction"], rows, "lrrrrrrrll", "& & & \\multicolumn{2}{c}{TPs overall, \\%} & Inside organisations & \\multicolumn{2}{c}{Org., \\%} & & \\\\ \\cmidrule(lr){4-5} \\cmidrule(lr){7-8}")
 
 # readable sources
 rows = []
-for name, title in (("rieger", "Rieger-178, graded by its authors"), ("ait", "AIT-ADS, grades \\emph{derived from rules, addresses and time windows}")):
+for name, title in (("rieger", "Rieger-178, graded by its authors"), ("ait", "AIT-ADS, grades \\emph{derived from rules and time windows}")):
     a = labs[name]["arms"]
     rows += ([] if not rows else ["\\midrule"]) + [f"\\multicolumn{{7}}{{l}}{{{title} ({labs[name]['tp']} TPs in {labs[name]['alerts']:,} alerts)}}"]
     for c in sorted(a["new"]["shapley"], key=lambda c: -a["new"]["shapley"][c]):
@@ -110,9 +117,9 @@ table("feat2_labs", ["Field group", "Share", "Alone", "Left out", "Share", "Alon
 # examples
 rows = []
 CASE = {"highest TP": "Highest-scored TP", "highest other": "Highest-scored non-TP", "lowest TP": "Lowest-scored TP", "largest fall TP": "TP with the largest fall"}
-for e in res["cases"]:
+for e in res["cases"][:3]:  # the fourth is the third again: same organisation, same values
     vals = e["values"]
-    text = ", ".join(vals["Category"]) + "; " + ", ".join(vals["EntityType"]) + (f"; {len(vals['MitreTechniques'])} techniques" if vals["MitreTechniques"] else "")
+    text = ", ".join(vals["Category"]) + "; " + ", ".join(vals["EntityType"]) + (f"; {', '.join(vals['MitreTechniques'])}" if vals["MitreTechniques"] else "")
     for w in ("known", "new"):
         x = e[w]
         rows.append([f"\\textbf{{{CASE[e['case']]}}}" if w == "known" else f"\\quad\\footnotesize {text}", w, pct(x["rank"]), *(dec(x[b], 1) for b in "tdcme"), dec(x["start"], 1), dec(x["score"], 1)])
@@ -130,7 +137,7 @@ axes[0].scatter([r.estimate for r in new], [i - .13 for i in y], s=22, facecolor
 axes[0].axvline(0, color="black", lw=.7, ls=":")
 axes[0].set_yticks(list(y), [FIVE[c] for c in order], fontsize=7)
 axes[0].set_xlabel("Share of AUC above .5 (Shapley value)", fontsize=7)
-axes[0].legend(fontsize=6, frameon=False, loc="lower right")
+fig.legend(*axes[0].get_legend_handles_labels(), fontsize=6, frameon=False, loc="upper left", bbox_to_anchor=(.14, 1.02), ncol=2)
 left = [0.] * len(order)
 for k, color, label in (("unseen", "#4a7fc1", "values not met"), ("level", "#c8501e", "organisation level"), ("grading", "#b8b8b8", "rest")):
     v = [L[k][FIVE[c]] for c in order]
@@ -142,7 +149,7 @@ for ax in axes:
     ax.tick_params(axis="x", labelsize=6.5)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
-fig.tight_layout(pad=.3)
+fig.tight_layout(pad=.3, rect=(0, 0, 1, .94))
 fig.savefig(P / "figures/feat2.pdf", metadata={"CreationDate": None})
 
 for c, n in SHORT.items():
@@ -166,6 +173,25 @@ for w in ("known", "new"):
     put(f"GsOwnAdded{W}", dec(r.estimate)), put(f"GsOwnAdded{W}CI", ci(r.lo, r.hi)), put(f"GsOwnAlone{W}", dec(q(w, "auc", "o").estimate))
     r = q(w, "auc", "o")
     put(f"GsOwnAlone{W}CI", ci(r.lo, r.hi))
+put("GsEntityBaseNew", dec(res["base"]["new"]["EntityType"]))
+for item, n in (("e", "EntityAlone"), ("cme", "NoCodes"), ("td", "CodesOnly")):
+    for w in ("known", "new"):
+        put(f"Gs{n}{w.capitalize()}", dec(q(w, "auc", item).estimate)), put(f"Gs{n}{w.capitalize()}CI", ci(q(w, "auc", item).lo, q(w, "auc", item).hi))
+for c, n in SHORT.items():
+    put(f"Gs{n}Within", dec(q("new", "within", c).estimate)), put(f"Gs{n}WithinCI", ci(q("new", "within", c).lo, q("new", "within", c).hi))
+put("GsWithinNewCI", ci(q("new", "within_auc", "tdcme").lo, q("new", "within_auc", "tdcme").hi))
+put("GsBaseShare", pct((res["base"]["known"]["all"] - .5) / (total("known") - .5)))
+for v, n in (("e=MailMessage", "Mail"), ("e=Url", "Url"), ("e=CloudLogonSession", "Session"), ("c=Exfiltration", "Exfil")):
+    r = V.loc[v]
+    put(f"Gs{n}Diff", pct(r["diff"])), put(f"Gs{n}DiffCI", ci(r.lo, r.hi, pct)), put(f"Gs{n}Up", pct(r.up)), put(f"Gs{n}Down", pct(r.down)), put(f"Gs{n}Rate", pct(r.rate)), put(f"Gs{n}Without", pct(r.rate_without))
+put("GsMaxUp", pct(V[V.compared_orgs >= 20].up.max()))
+word = {(n, w["group"], w["token"]): w for n in ("rieger", "ait") for w in labs[n]["words"]}
+morning, night = [word["rieger", "time", f"hour={h}"] for h in (8, 9)], word["rieger", "time", "hour=20"]
+put("GsMorningAlerts", sum(w["alerts"] for w in morning)), put("GsMorningTp", sum(w["tp"] for w in morning)), put("GsNightAlerts", night["alerts"]), put("GsNightTp", night["tp"])
+w = max((w for w in labs["rieger"]["words"] if w["token"].startswith("user=")), key=lambda w: w["weight"])
+put("GsUserAlerts", w["alerts"]), put("GsUserTp", w["tp"])
+low, high = res["cases"][2], res["cases"][0]
+put("GsCaseKnown", pct(low["known"]["rank"])), put("GsCaseNew", pct(low["new"]["rank"])), put("GsCaseDetector", low["known"]["DetectorId_in_training"]), put("GsCaseOrg", pct(low["organisation_tp_share"])), put("GsHighOrg", pct(high["organisation_tp_share"])), put("GsOtherOrg", pct(res["cases"][1]["organisation_tp_share"]))
 for c, r in S.iterrows():
     if c in OWN:
         n = "Own" + "".join(z.capitalize() for z in c[4:].split("_"))

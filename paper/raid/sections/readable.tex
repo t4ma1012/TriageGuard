@@ -1,0 +1,17 @@
+\section{Two Sources with Readable Text}
+\label{sec:readable}
+
+GUIDE hides the two columns that matter most at known organisations. We therefore repeat the ranking on two small public sets of Wazuh and Suricata alerts whose text can be read. In Rieger-178~\cite{rieger2026llm}, the authors graded \GsRiegerAlerts{} alerts by hand (\GsRiegerTp{} TPs). In AIT-ADS~\cite{landauer2024aitads}, the grades are \emph{derived} from detection rules, attacker addresses and attack windows. Rule and address fields must look strong there by construction, so that set can only show what such labels reward. Neither has several organisations. We use the closest substitute: alerts whose rule never occurs in training (Rieger), and test beds that supplied no training data (AIT, eight scenarios). We keep all \GsAitTp{} TPs of AIT and at most 2,000 other alerts per scenario. The fields form seven groups, with free text cut into words, and Shapley values run over all \(2^7\) subsets. The two sets are never pooled, and no intervals are given.
+
+\begin{table}[!htbp]
+\caption{Field groups on the two readable sources: Shapley share, AUC of the group alone, and AUC lost when it is left out. Point estimates, means over SVM, LR and XGB. In AIT-ADS the grade was derived from some of these fields.}
+\label{tab:labs}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{.92\linewidth}{!}{\input{tables/feat2_labs}}
+\end{table}
+
+On Rieger-178 the most important ``feature'' is the clock (Table~\ref{tab:labs}). Hour and weekday alone reach AUC \GsRiegerTimeAloneNew{} on rules not seen in training, more than rule, process or message text. All \GsMorningAlerts{} alerts between 8 and 10 o'clock (UTC) are non-TPs, and \GsNightTp{} of \GsNightAlerts{} between 20 and 21 o'clock are TPs. One account name covers \GsUserAlerts{} alerts, \GsUserTp{} of them TPs. This most likely shows when, and under which account, the test attacks were run, and it would not help at another site. On AIT-ADS the rule group alone reaches AUC \GsAitRuleAloneNew{}, as expected from labels derived from rules. Almost every group can be left out without loss, because the others say the same.
+
+The small sets thus repeat the lesson of GUIDE in readable form. The column that ranks best can be the one that identifies the environment, whether that is a customer or a test schedule. An importance score alone does not reveal this. It takes a test in an environment the model has not met, and a set that has more than one.

@@ -365,3 +365,21 @@
 | 12-26 08:46 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk python3 - <<'E' p='scripts/recheck_feat2.py'; s=open(p).read… |  |
 | 12-26 08:47 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk git diff --stat scripts/; git diff scripts/recheck_feat2.py … |  |
 | 12-26 08:48 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk P=$(pgrep -f "^/home/t4ma/projects/PPHM/.venv/bin/python scr… |  |
+| 12-26 08:52 | GPT:codex | ` phải kèm `< /dev/null`. ## Sự cố 26/12 08:39 (WSL hết RAM, khởi động lại 08:44) - Nguyên nhân: `scripts/rec… |  |
+| 12-26 08:53 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; sleep 60; cat data/interim/feat2/confirm.log; ps -eo pid,et… |  |
+| 12-26 08:54 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat paper/raid/numbers_feat.tex / head -120 / cut -c1-120; … |  |
+| 12-26 08:54 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; date for i in 1802.03888; do curl -s "https://export.arxiv.… |  |
+| 12-26 08:55 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk curl -s https://api.crossref.org/works/10.1016/j.eswa.2026.1… |  |
+| 12-26 09:10 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' import json, collections d=json.load(open('… |  |
+| 12-26 09:55 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk python3 - <<'E' from pathlib import Path p=Path('paper/raid/… |  |
+| 12-26 10:08 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' import json d=json.load(open('results/feat2… |  |
+| 12-26 10:08 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' import json d=json.load(open('results/feat2… |  |
+| 12-26 10:09 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; $PY -W ignore… |  |
+| 12-26 10:09 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' p='scripts/raid_tables_feat2.py'; s=open(p)… |  |
+| 12-26 10:11 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk/paper/raid python3 - <<'E' from pathlib import Path S=Path('… |  |
+| 12-26 10:12 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk python3 - <<'E' from pathlib import Path p=Path('scripts/rai… |  |
+| 12-26 10:27 | GPT:codex | [^\`]{0,160}" ~/.claude/skills/lam-viec ~/.claude/skills/viet-paper docs/NHAT_KY_AGENT.md 2>/dev/null / sort … |  |
+| 12-26 10:27 | GPT:codex | -m gpt-6.3-sol -c model_reasoning_effort=high -s read-only "$(cat $S/sol1.txt)" < /dev/null > $S/sol1.md 2> $… |  |
+| 12-26 10:27 | GPT:codex | -m gpt-6.2-sol -c model_reasoning_effort=high -s read-only "$(cat $S/sol1.txt)" < /dev/null > $S/sol1.md 2> $… |  |
+| 12-26 10:28 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' p='scripts/recheck_feat2.py'; s=open(p).rea… |  |
+| 12-26 10:28 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' p='scripts/recheck_feat2.py'; s=open(p).rea… |  |

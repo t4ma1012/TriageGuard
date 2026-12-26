@@ -1,6 +1,7 @@
 """Second implementation of the numbers of src/feat2*.py, from the raw rows of GUIDE. Shares only the hash draws with the first one.
 Usage: recheck_feat2.py PART STAGE..., stages: fits (every subset, seed and model), group G (the same with
-organisation group G deleted), later, base (its two controls), rest, labs. All stages of one part give every number the paper takes from them.
+organisation group G deleted), later, base (its two controls), rest, more (inside organisations, shuffles, own-history features
+together, signs of the values, the three incidents, all other intervals), labs. All stages of one part give every number the paper takes from them.
 Exit 1 on any mismatch."""
 import json
 import math
@@ -137,6 +138,148 @@ def one(a):
             z = np.round(score(model, x[first[[c for c, _ in k]]][:, col], np.array([v for _, v in k]), np.array([g[c] for c in k], float), x[first][:, col]).astype(float), 9)[code]
             out += [dict(drop=drop, seed=seed, subset=s, direction=direction, model=model, who=w, mine=roc_auc_score(truth[q], z[q])) for w, q in (("known", test & hf), ("new", test & ~hf))]
     return out
+
+
+def inside(y, z, org):
+    """Mean over organisations with five of each class of the rank-sum AUC."""
+    t = pd.DataFrame(dict(org=org, y=y, r=pd.Series(z).groupby(org).rank().to_numpy()))
+    g = t.groupby("org").y.agg(["sum", "size"])
+    p, n = g["sum"], g["size"] - g["sum"]
+    a = (t[t.y].groupby("org").r.sum().reindex(g.index).fillna(0) - p * (p + 1) / 2) / (p * n).where((p >= 5) & (n >= 5))
+    return a.mean()
+
+
+def full(a):
+    """All models on one input: AUCs, and for the five columns also shuffles, signs of the values and the incidents of Table 'cases'."""
+    seed, s = a
+    side, train, test = draws(INC, seed, -1)
+    y, org = INC.tp.to_numpy(), INC.org.to_numpy()
+    parts = {k: OWN_BINS if k == "o" else B[k] for k in [*s, *(["dt"] if {"t", "d"} <= set(s) else [])]}
+    x, block = sparse.hstack(list(parts.values()), format="csr"), np.repeat(list(parts), [m.shape[1] for m in parts.values()])
+    out, signs, story = [], [], {}
+    rng = np.random.default_rng([7, seed])
+    for direction, hf in enumerate((side, ~side)):
+        tr, new = np.flatnonzero(train & hf), np.flatnonzero(test & ~hf)
+        col = np.flatnonzero(np.asarray((x[tr] > 0).sum(0)).ravel() >= 20)
+        bits = x @ np.random.default_rng(98).random((x.shape[1], 3))
+        _, first, code = np.unique(np.round(bits, 8), axis=0, return_index=True, return_inverse=True)
+        code = code.ravel()
+        g = Counter(zip(code[tr].tolist(), y[tr].tolist(), strict=True))
+        k = sorted(g)
+        X, Y, W = x[first[[c for c, _ in k]]][:, col], np.array([v for _, v in k]), np.array([g[c] for c in k], float)
+        for model in ("svm", "lr", "xgb"):
+            f = {"svm": LinearSVC(C=.1), "lr": LogisticRegression(C=1., solver="liblinear"), "xgb": xgb.XGBClassifier(n_estimators=300, max_depth=8, learning_rate=.1, tree_method="hist", n_jobs=1, random_state=0)}[model].fit(X, Y, sample_weight=W)
+            raw = (lambda m, f=f, model=model: np.round((f.predict(m, output_margin=True) if model == "xgb" else f.decision_function(m)).astype(float), 9))
+            z = raw(x[first][:, col])[code]
+            for who, q in (("known", np.flatnonzero(test & hf)), ("new", new)):
+                key = dict(seed=seed, subset=s, direction=direction, model=model, who=who)
+                out.append(dict(key, shuffled="", auc=roc_auc_score(y[q], z[q]), within=inside(y[q], z[q], org[q])))
+                if s == "tdcme":
+                    for c in ("t", "d", "c", "m", "e", "td"):
+                        other = rng.permutation(q)
+                        move = np.isin(block, [*c, *(["dt"] if {*c} & {"t", "d"} else [])])
+                        keep = sparse.diags_array((~move).astype(np.float32))
+                        out.append(dict(key, shuffled=c, auc=roc_auc_score(y[q], raw((x[q] @ keep + x[other] @ sparse.diags_array(move.astype(np.float32))).tocsr()[:, col])), within=np.nan))
+            if s != "tdcme":
+                continue
+            label = np.concatenate([[f"{b}={v}" for v in NAMES[b]] for b in parts])[col]
+            readable = np.flatnonzero(np.isin(block[col], ["c", "m", "e"]))
+            if model != "xgb":
+                effect = dict(zip(label[readable], f.coef_.ravel()[readable], strict=True))
+            else:
+                u, at, n = np.unique(code[new], return_index=True, return_counts=True)
+                h, tot, cnt = np.zeros((2, len(col))), np.zeros(len(col)), np.zeros(len(col))
+                for part in np.array_split(np.arange(len(u)), max(len(u) // 1500, 1)):
+                    m = x[new[at[part]]][:, col]
+                    c, on, w = f.get_booster().predict(xgb.DMatrix(m), pred_contribs=True)[:, :-1], (m > 0).toarray(), n[part][:, None]
+                    h[0] += (c * on * w).sum(0)
+                    tot += (c * w).sum(0)
+                    cnt += (on * w).sum(0)
+                ok = [j for j in readable if 0 < cnt[j] < len(new)]
+                effect = {label[j]: h[0, j] / cnt[j] - (tot[j] - h[0, j]) / (len(new) - cnt[j]) for j in ok}
+            signs += [dict(value=v, model=model, seed=seed, direction=direction, up=e > 0) for v, e in effect.items()]
+            if seed == 0:
+                story[direction, model] = f, col, z
+    if seed == 0 and s == "tdcme":
+        q = np.flatnonzero(test & ~side)
+        new = pd.Series(story[0, "xgb"][2][q], q)
+        pick = [new[y[q]].idxmax(), new[~y[q]].idxmax(), new[y[q]].idxmin()]
+        story = [dict(case=j, who=who, model=model, rank=(new.rank() if d == 0 else pd.Series(story[d, "xgb"][2][q], q).rank())[i] / len(q), score=story[d, model][2][i],
+                      parts=pd.Series(story[d, model][0].get_booster().predict(xgb.DMatrix(x[[i]][:, story[d, model][1]]), pred_contribs=True)[0, :-1] if model == "xgb" else x[[i]].toarray().ravel()[story[d, model][1]] * story[d, model][0].coef_.ravel()).groupby(block[story[d, model][1]]).sum().to_dict())
+                 for j, i in enumerate(pick) for d, who in ((0, "new"), (1, "known")) for model in ("svm", "lr", "xgb")]
+    return out, signs, story if isinstance(story, list) else []
+
+
+def more():
+    global OWN_BINS
+    R = results()
+    start()
+    whole = pd.read_parquet(ORG / "inc_1h.parquet", columns=["org", "incident"])
+    at = pd.Index(whole.org.astype("int64") * 10 ** 8 + whole.incident).get_indexer(INC.index)
+    OWN_BINS = sparse.hstack([sparse.csr_matrix(pd.get_dummies(np.load(OLD / f"col_own_{n}.npz")["v"][at]).to_numpy(np.float32)) for n in json.load(open("results/feat2/own_bins.json"))], format="csr")
+    subsets = ["".join(c for k, c in enumerate("tdcme") if b >> k & 1) for b in range(1, 32)]
+    with Pool(3) as p:
+        got = p.map(full, [(k, s) for s in ("tdcmeo", "tdcme", "o", *sorted(subsets[:-1], key=len, reverse=True)) for k in range(R["seeds"])], chunksize=1)
+    mine = pd.DataFrame([r for g in got for r in g[0]])
+    d = {g: pd.read_parquet(NEW / f"fits_{PART}_{g}.parquet") for g in range(-1, 20)}
+
+    def every(t):
+        out, order = {}, "tdcme"
+        for scope, ms in (("mean", ("svm", "lr", "xgb")), ("svm", ("svm",)), ("lr", ("lr",)), ("xgb", ("xgb",))):
+            m = t[t.model.isin(ms)]
+            for w in ("known", "new"):
+                p = m[(m.who == w) & (m.shuffled == "")].groupby("subset")[["auc", "within"]].mean()
+                h = m[(m.who == w) & (m.shuffled != "")].groupby("shuffled").auc.mean()
+                v = p.auc
+                out |= {(scope, w, "auc", k): a for k, a in v.items()} | {(scope, w, "within_auc", k): a for k, a in p.within.items()}
+                out |= {(scope, w, "shapley", c): a for c, a in by_orders(v).items()} | {(scope, w, "within", c): a for c, a in by_orders(p.within).items()}
+                pair = Counter()
+                for o in permutations(("td", "c", "m", "e")):  # the pair joins as one
+                    for k in range(4):
+                        have = ["".join(c for c in order if c in "".join(o[:n])) for n in (k, k + 1)]
+                        pair[o[k]] += (v[have[1]] - (v[have[0]] if have[0] else .5)) / 24
+                out |= {(scope, w, "grouped", c): a for c, a in pair.items()}
+                for c in ("t", "d", "c", "m", "e", "td"):
+                    out[scope, w, "left_out", c], out[scope, w, "shuffled", c] = v[order] - v["".join(k for k in order if k not in c)], v[order] - h[c]
+                out[scope, w, "own_added", "o"] = v["tdcmeo"] - v[order]
+        return pd.Series(out)
+    first, again = every(d[-1]), every(mine)
+    jack = pd.DataFrame({g: every(d[g]) for g in range(20)})
+    half = student.ppf(.975, 19) * np.sqrt(.95 * ((jack.sub(jack.mean(axis=1), axis=0)) ** 2).sum(axis=1))
+    for q in R["quantities"]:
+        k = q["scope"], q["who"], q["quantity"], q["item"]
+        if k in first.index:
+            check("quantity from the stored runs", k, first[k], q["estimate"], 1e-9)
+            check("its interval", k, first[k] - half[k], q["lo"], 1e-9)
+            check("its interval", k, first[k] + half[k], q["hi"], 1e-9)
+            check(f"new fits: {k[2]}", k, again[k], q["estimate"], 5e-3 if k[2] == "shuffled" else 2e-3)
+    for w in ("known", "new"):  # ranks from the ten pairs at known and ten at new organisations
+        s = {c: first["mean", w, "shapley", c] for c in "tdcme"}
+        for c in s:
+            below = above = 0
+            for o in set(s) - {c}:
+                x = jack.loc[("mean", w, "shapley", c)] - jack.loc[("mean", w, "shapley", o)]
+                h_ = student.ppf(1 - .05 / 40, 19) * math.sqrt(.95 * ((x - x.mean()) ** 2).sum())
+                above += s[c] - s[o] + h_ < 0
+                below += s[c] - s[o] - h_ > 0
+            z = R["ranks"][w][COLS[c]]
+            for name, v in (("rank", 1 + sum(a > s[c] for a in s.values())), ("lowest", 1 + above), ("highest", 5 - below)):
+                check("rank", (w, c, name), v, z[name], 0)
+    t = pd.DataFrame([r for g in got for r in g[1]]).pivot(index=["value", "seed", "direction"], columns="model", values="up").dropna().astype(float).groupby("value")
+    up, n = t.mean(), t.size()
+    for q in R["values"]:
+        if q.get("fits"):
+            check("value: fits", q["value"], n[q["value"]], q["fits"], 0)
+            for m in ("svm", "lr", "xgb"):
+                check("value: share of fits up", (q["value"], m), up[m][q["value"]], q[f"{m}_up"], .1001 if m != "xgb" else 1e-9)  # a linear weight near zero may flip in one of ten fits
+    for r in [r for g in got for r in g[2]]:
+        q = R["cases"][r["case"]][r["who"]]
+        z = q if r["model"] == "xgb" else q[r["model"]]
+        check("incident: score", (r["case"], r["who"], r["model"]), r["score"], z["score"], 1e-4 if r["model"] == "xgb" else 5e-2)
+        if r["model"] == "xgb":
+            check("incident: rank", (r["case"], r["who"]), r["rank"], z["rank"], 1e-6)
+        for b in ("t", "d", "dt", "c", "m", "e"):
+            check("incident: part", (r["case"], r["who"], r["model"], b), r["parts"].get(b, 0), z[b], 1e-3 if r["model"] == "xgb" else 5e-2)
 
 
 def by_orders(v):
@@ -422,7 +565,7 @@ if __name__ == "__main__":
     elif stage in ("later", "base"):
         fits(stage)
     else:
-        dict(rest=rest, labs=labs)[stage]()
+        dict(rest=rest, more=more, labs=labs)[stage]()
     print({k: float(f"{v:.2g}") for k, v in worst.items()})
     print("checks:", n_checks, "mismatches:", bad)
     sys.exit(bad > 0)
