@@ -1,4 +1,4 @@
-"""results/feat2/added.json, results/feat4/{dev,matched}.json and results/feat5/{gap,rarity}.json -> three tables and numbers_feat4.tex. No number is typed by hand."""
+"""results/feat2/added.json, results/feat4/{dev,matched}.json and results/feat5/{gap,rarity}.json -> four tables and numbers_feat4.tex. No number is typed by hand."""
 import json
 from pathlib import Path
 
@@ -57,6 +57,12 @@ z = E["by_queue_size"]["small"]
 mac |= dict(ExMatchLow=dec(M["training organisations dm, unseen values ignored"]["p10"]), ExMatchHigh=dec(M["training organisations dm, unseen values as rare as possible"]["p10"]), ExSmallGain=dec(z["expert10 tdcme"] - z["expert10 cme"]), ExTrainShare=pct(f[0]["se_training"] ** 2 / f[0]["se"] ** 2),
             AdBaseKnownRange=f"{dec(C['d_shuffled_grades']['known']['range'][0])}--{dec(C['d_shuffled_grades']['known']['range'][1])}", AdBaseNewRange=f"{dec(C['d_shuffled_grades']['new']['range'][0])}--{dec(C['d_shuffled_grades']['new']['range'][1])}", AdDevPooledGain=dec(dev["b_averages"]["new"]["pooled"]["five_minus_three"]))
 g, h = G["confirm"], R["differences"]
+five = lambda k: [f"{dec(h[k]['estimate'])} {ci(h[k])}", f"[{dec(h[k]['lo5'])}, {dec(h[k]['hi5'])}]"]  # noqa: E731
+table("feat5_rarity", "lrrrrrr", "Model reads & SVM & LR & XGB & mean & minus five columns & corrected",
+      [[n, *[dec(R["by_model"][k][m]) for m in ("svm", "lr", "xgb")], dec(R["arms"][k]["p10"]), *(five(f"{k} minus five") if k != "five" else ["", ""])]
+       for n, k in (("Five columns", "five"), ("Five and rarity$^{*}$", "five + rarity (others)"), ("Five and rarity", "five + rarity (own)"), ("Rarity only$^{*}$", "rarity only (others)"), ("Rarity only", "rarity only (own)"))])
+x = h["five + rarity (own) minus five + rarity (others)"]
+mac |= dict(RaOwnOthers=dec(x["estimate"]), RaOwnOthersCI=ci(x))
 for n, w, k in (("Title", "new", "title"), ("Detector", "new", "detector"), ("Pair", "new", "title + detector"), ("Gain", "new", "five minus three"), ("PairKnown", "known", "title + detector")):
     mac |= {f"Gap{n}": dec(g[w][k]["difference"]), f"Gap{n}CI": ci(g[w][k])}
 for n, k in (("Others", "others"), ("Own", "own")):

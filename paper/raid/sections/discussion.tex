@@ -2,7 +2,7 @@
 \label{sec:discussion}
 
 \paragraph{What helps an analyst.}
-At a customer that the model knows, title and detector have the largest estimated shares in the ranking inside the organisation. At a new customer they lose part of it. A mean AUC of \GsWithinNew{} is a weak ranking. Nor does a model of TP grades find what experts would open first (Sect.~\ref{sec:experts}); an evaluation should name the target it serves. We suspect that this limits triage at a new customer more than the choice of a model, because the three model families reach almost the same AUC there (\InSvmNew{}, \InLrNew{} and \InXgbNew{}).
+At a customer that the model knows, title and detector have the largest estimated shares in the ranking inside the organisation. At a new customer they lose part of it. A mean AUC of \GsWithinNew{} is a weak ranking. A model of TP grades finds few of the incidents that experts would open first (Sect.~\ref{sec:experts}); an evaluation should name the target it serves. We suspect that this limits triage at a new customer more than the choice of a model, because the three model families reach almost the same AUC there (\InSvmNew{}, \InLrNew{} and \InXgbNew{}).
 
 \paragraph{Recommendations for evaluations.}
 \emph{Report the AUC inside organisations}, with the number of organisations that it covers. \emph{Report it for known and new organisations separately}, with intervals that treat organisations as the unit. \emph{Run the shuffled-grade control.} It shows how high a figure can get when only TP counts are left to learn from. \emph{Treat overlapping columns as a unit} before calling one of them useless.

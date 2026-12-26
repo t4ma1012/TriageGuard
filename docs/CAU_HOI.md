@@ -49,3 +49,9 @@
 28. **Có mở nhãn chuyên gia của 345 tổ chức xác nhận không?** Cổng đặt trước đã trượt: nửa khoảng dự kiến 0,056, mức cho phép 0,05. Tôi dừng, chưa chạy gì trên phần này. Phần lớn độ rộng đến từ việc chỉ học trên 154 hàng đợi. Thêm hàng đợi để chấm cũng không đủ. Nếu bỏ hiệu chỉnh ba phép so thì khoảng 0,045, nhưng làm vậy sau khi đã thấy số là nới cổng. Astra cũng khuyên không mở. *Đề xuất:* giữ kết quả ở mức thăm dò, không mở.
 29. **Nộp ở đâu (câu 16, 27)?** Astra vẫn chấm 5/10: Weak Reject cho RAID, Major Revision cho Computers & Security. *Đề xuất:* Computers & Security.
 30. **Có cho làm thêm ba phép Astra gợi ý không?** (a) Khoảng tin cậy cho chính chênh lệch giữa AUC gộp và AUC nội bộ, chỉ đọc các lượt đã lưu; (b) xáo nhãn nhiều lần trên cùng cách chia; (c) thêm "độ hiếm của mã" làm feature cho mô hình, chỉ trên phần phát triển. (a) và (b) đụng phần xác nhận nên tôi chưa làm. *Đề xuất:* làm (a) và (c).
+   **Đợt 8 đã làm (a) và (c). Đây là lựa chọn của Claude điều phối, bạn CHƯA duyệt.** (a) chỉ đọc lượt đã lưu: ở tổ chức mới cả bốn khoảng đều chứa 0. (c) chỉ trên phần phát triển: chưa kết luận được. Phép (b) chưa làm. Nếu không duyệt: `git checkout raid-draft-dot7 -- paper/raid` để lấy lại bản thảo cũ, rồi xóa `paper/raid/tables/feat5_*.tex`.
+
+## Đợt 8 (2026-12-26)
+
+31. **Có giữ các câu đã hạ mức khẳng định không?** Bài không còn nói số gộp "che mất" ích lợi của AlertTitle ở tổ chức mới, vì khoảng cho chênh lệch chứa 0. *Đề xuất:* giữ.
+32. **Có làm thêm các phép Astra gợi ý không?** Khoảng trực tiếp giữa quy tắc hiếm và mô hình có độ hiếm; độ nhạy của khoảng tin cậy phần chuyên gia; thử theo thời gian thật. *Đề xuất:* dừng thí nghiệm, chốt nơi nộp trước (câu 29). Astra lượt này: 5,5/10 cho RAID, 6,5/10 cho Computers & Security, nên tôi vẫn nghiêng về Computers & Security. Chưa đổi định dạng.

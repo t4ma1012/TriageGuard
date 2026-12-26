@@ -514,3 +514,13 @@
 | 12-26 21:55 | claude | cat > configs/feat5_gap_protocol.json <<'E' { "status": "LOCKED by the commit that adds this file, before any… |  |
 | 12-26 21:56 | claude | cat > src/feat5.py <<'E' """Does it help models taught by expert ranks to know how rare the codes of an incid… |  |
 | 12-26 21:56 | GPT:codex | -m gpt-6.3-astra -c model_reasoning_effort=high -s workspace-write "$(cat $S/recheck.txt)" > $S/recheck.out 2… |  |
+| 12-26 22:04 | claude | cat > /tmp/claude-1000/s/360269292785/scratchpad/fix.py <<'E' import re def sub(p, *ab): s=open(p).read() for… |  |
+| 12-26 22:05 | claude | cat > scripts/recheck_feat5.py <<'E' """Second way to the numbers of round 8. No code of src/feat5.py, src/fe… |  |
+| 12-26 22:07 | claude | PY=/home/t4ma/projects/PPHM/.venv/bin/python; export PYTHONPATH=. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 cp… |  |
+| 12-26 22:08 | claude | cat > /tmp/claude-1000/s/360269292785/scratchpad/trim.py <<'E' def sub(p, *ab): p="paper/raid/sections/"+p+".… |  |
+| 12-26 22:09 | claude | export PYTHONPATH=. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; /home/t4ma/projects/PPHM/.venv/bin/python -m py… |  |
+| 12-26 22:09 | claude | export PYTHONPATH=. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; /home/t4ma/projects/PPHM/.venv/bin/python scrip… |  |
+| 12-26 22:09 | claude | export PYTHONPATH=. OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; /home/t4ma/projects/PPHM/.venv/bin/python -m sc… |  |
+| 12-26 22:09 | claude | git add paper/raid/numbers_feat4.tex paper/raid/sections/*.tex paper/raid/tables/feat4_experts.tex paper/raid… |  |
+| 12-26 22:10 | GPT:codex | --skip-git-repo-check -m gpt-6.3-astra -c model_reasoning_effort=high -s read-only "Bạn là người phản biện độ… |  |
+| 12-26 22:13 | claude | cat > /tmp/claude-1000/s/360269292785/scratchpad/fix2.py <<'E' def sub(p, *ab): s=open(p).read() for a,b in a… |  |

@@ -49,3 +49,15 @@ Table~\ref{tab:gap} compares the two measures directly. At new organisations eve
 \setlength{\tabcolsep}{4pt}
 \resizebox{\linewidth}{!}{\input{tables/feat5_gap}}
 \end{table}
+
+\section{Rarity as a Feature: All Comparisons}
+\label{app:rarity}
+Table~\ref{tab:rarity} lists every arm of the design of Sect.~\ref{sec:experts}. With the five columns and rarity, counting the organisation's own incidents changes P@10 by \RaOwnOthers{} \RaOwnOthersCI{}. Rarity alone does worse than the five columns in the boosted trees when it is counted elsewhere.
+
+\begin{table}[!htbp]
+\caption{P@10 of models taught by expert ranks on \ExQueues{} development queues, by model, and difference from the five columns: pointwise 95\% interval, and interval corrected for five comparisons. $^{*}$ Rarity counted without the scored organisation. Exploratory.}
+\label{tab:rarity}
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tables/feat5_rarity}}
+\end{table}

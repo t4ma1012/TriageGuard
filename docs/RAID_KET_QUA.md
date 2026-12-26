@@ -1,4 +1,37 @@
-# RAID-paper: kết quả (cập nhật đợt 7, 2026-12-26)
+# RAID-paper: kết quả (cập nhật đợt 8, 2026-12-26)
+
+## Đợt 8: hai cách đo có khác nhau thật không, và độ hiếm có giúp mô hình không
+Tổng kết cả bài trong một trang: `docs/GIAI_THICH/2026-12-26-raid-tong-ket.md`. Hai việc này do Claude điều phối chọn, **bạn chưa duyệt** (câu 30 trong `docs/CAU_HOI.md`).
+
+**Việc 1: AUC nội bộ trừ AUC gộp** (mô tả, danh sách khóa ở `5471f4f` khi đã biết ước lượng điểm; chỉ đọc lượt đã lưu; khoảng 95% từng điểm). Số ở `results/feat5/gap.json`.
+
+| Nội bộ trừ gộp | Mới, xác nhận | Mới, phát triển | Đã gặp, xác nhận | Đã gặp, phát triển |
+|---|---|---|---|---|
+| Phần của AlertTitle | 0,032 [−0,015; 0,079] | 0,003 [−0,057; 0,063] | −0,052 [−0,075; −0,029] | −0,047 [−0,105; 0,011] |
+| Phần của DetectorId | 0,018 [−0,027; 0,063] | 0,015 [−0,037; 0,067] | −0,035 [−0,051; −0,018] | −0,050 [−0,078; −0,021] |
+| Cả hai phần | 0,050 [−0,006; 0,107] | 0,018 [−0,030; 0,066] | −0,086 [−0,118; −0,055] | −0,097 [−0,155; −0,038] |
+| Năm cột trừ ba cột | 0,035 [−0,030; 0,100] | 0,001 [−0,085; 0,087] | 0,001 [−0,034; 0,035] | −0,029 [−0,098; 0,039] |
+
+- **Bất lợi: ở tổ chức mới, cả bốn khoảng đều chứa 0,** và phần phát triển không lặp lại mẫu hình. Bài đã hạ mức khẳng định: không còn nói số gộp "che mất" ích lợi của Title.
+- **Ở nơi đã gặp thì có khác:** số gộp cho Title và Detector nhiều hơn số nội bộ, thấy ở cả hai phần dữ liệu.
+- **Không tính được:** khoảng cho các bước A→B, B→C, C→D. 20 lượt bỏ nhóm chỉ lưu A và D. Không chạy bù.
+
+**Việc 2: độ hiếm làm feature** (thăm dò, 154 hàng đợi phát triển, một thiết kế ghi trước; nhãn của 345 tổ chức xác nhận vẫn đóng). Số ở `results/feat5/rarity.json`.
+
+| Học nhãn chuyên gia, Precision@10 | Chỉ đếm ở tổ chức khác | Đếm thêm ca của chính tổ chức, không đọc nhãn |
+|---|---|---|
+| Năm cột (không có độ hiếm) | 0,576 | 0,576 |
+| Năm cột và độ hiếm | 0,626, thêm 0,050 [−0,009; 0,108] | 0,659, thêm 0,082 [0,020; 0,145] |
+| Chỉ độ hiếm | 0,628, thêm 0,052 [−0,022; 0,125] | 0,648, thêm 0,072 [0,004; 0,140] |
+| Quy tắc hiếm, không học | 0,651 | 0,713 |
+
+- **Thông tin ngang nhau: chưa kết luận được** độ hiếm có giúp không. Hiệu chỉnh cho năm phép so thì cả năm khoảng đều chứa 0.
+- **Mô hình có độ hiếm vẫn không cao hơn quy tắc không học.**
+- **Mã lạ** được coi là hiếm nhất. Lúc học, ca của một tổ chức không đếm chính tổ chức đó.
+- 0,651 ở đây và 0,645 ở đợt 7 là cùng quy tắc; khác nhau vì giờ độ dài trung bình của ca cũng chỉ lấy từ tổ chức học, và chia fold ba lần thay vì một.
+
+**Codex Astra chấm một lượt: 5,5/10 cho RAID (Weak Reject), 6,5/10 cho Computers & Security (Major Revision).** Các bảng được đối chiếu khớp JSON. Lý do chính vẫn là trọng tâm chọn sau khi thấy số và chưa có xác nhận độc lập. Đã sửa các lỗi thật, bản sửa chưa chấm lại. `docs/critiques/feat6-paper-astra.md`
+**Kiểm:** 179 test đạt, 1 bỏ qua. `scripts/recheck_feat5.py` tính lại 112 số của việc 1 và dựng lại độ hiếm từ dòng gốc cho việc 2, 0 chỗ vượt dung sai (mô hình lệch nhiều nhất 0,003). 349 phép đối chiếu số trong bài, 0 chỗ lệch. Bản tính lại do Claude viết: Codex từ chối viết mã theo `~/.codex/AGENTS.md`, nên Codex chỉ soi thiết kế và mã trước khi chạy (`docs/critiques/feat5-design-astra.md`). Thân bài vẫn kết thúc giữa trang 14; cả tệp 18 trang vì thêm hai bảng phụ lục.
 
 ## Đợt 7: cột nào đưa đúng ca chuyên gia muốn xem lên đầu
 **Việc A chỉ là thăm dò trên 154 hàng đợi phát triển.** Cổng đặt trước đã trượt (nửa khoảng dự kiến 0,056, cho phép 0,05), nên tôi dừng. Nhãn chuyên gia của 345 tổ chức xác nhận chưa từng được so với cột hay điểm nào. Có mở hay không là câu 28 trong `docs/CAU_HOI.md`. Giải thích, ví dụ một hàng đợi và hỏi đáp: `docs/GIAI_THICH/2026-12-26-raid-nhan-chuyen-gia.md`.
