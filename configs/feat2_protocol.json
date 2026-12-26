@@ -1,0 +1,151 @@
+{
+ "title": "Which of GUIDE's five model columns decide a TP score when they are read together, and does the ranking hold at organisations not seen before?",
+ "status": "LOCKED by the commit that adds this file, before any run of src/feat2*.py on the confirm organisations. NOT a preregistration on unseen data: GUIDE was open, and the confirm organisations were used in three earlier studies of this repository.",
+ "seen_before_lock": [
+  "On the confirm organisations (results/feat/results.json): single-column AUC known / new .84/.55 title, .82/.57 detector, .70/.57 entity type, .68/.59 category, .59/.56 technique; 18 column sets on another split (fits on 40% of organisations, tests only on organisations outside the fit). So the direction of the loss of title and detector is expected, not a discovery. The joint shares below were never computed there.",
+  "Everything on the 30% development organisations with this code (results/feat2/dev.json).",
+  "Rieger-178 and AIT-ADS have no confirm part. Both were scored with an earlier version of src/feat2_labs.py before this lock (two reporting errors since corrected); they are descriptive."
+ ],
+ "partition": "Same hash as configs/orgrisk_protocol.json: 30% development, 70% confirm organisations.",
+ "design": "Crossover of configs/feat_protocol.json: per seed, organisations are halved by hash and alert-sharing groups are halved by hash. One fit per organisation half on one half of the groups; both organisation halves are scored on the other groups. known = the fit saw other incidents of this organisation, new = it did not. Same fits, training sizes and test incidents (every tested organisation has training incidents in its own half). The runs of the earlier sets cannot be reused: their split differs.",
+ "models": "SVM, LR and XGB of src/orgrisk.py, unchanged, refitted for each of the 31 non-empty subsets of the columns. Feature blocks: log(1 + number of distinct alerts) per title, detector, category, technique; log(1 + number of evidence rows) per entity type, so a column carries how often a value occurs, not only which. The detector-title pair enters only when both columns are in.",
+ "seeds": 5,
+ "value_function": "ROC AUC (TP against the other grades, raw scores), mean over the three models, two directions and five seeds; .5 for the empty set.",
+ "shapley": "Exact Shapley value over the 32 subsets. The five values add up to the AUC of the full model minus .5.",
+ "family": {
+  "quantities": "shapley share of each column at new organisations (5) and share at known minus share at new organisations (5)",
+  "size": 10,
+  "interval": "Delete-a-group jackknife over the 20 organisation groups of the GUIDE study, everything refitted, t with 19 degrees of freedom, Bonferroni over ten: simultaneous 95% as far as the jackknife is accurate for these statistics.",
+  "verdict": "above / below: the interval excludes zero; otherwise inconclusive."
+ },
+ "ranking": "Ranks with uncertainty: a rank is ruled out if the simultaneous interval (Bonferroni over the ten pairs at known and the ten at new organisations together) of a pairwise difference of shares excludes it. Overlapping ranges mean only that a change is not established. We say that the ranking changed only if the rank ranges of a column at known and new do not overlap, and that the ranking at new organisations is unresolved if every column's range has more than one rank.",
+ "secondary, pointwise 95%": [
+  "two other measures at the same fits: AUC lost when a column is shuffled among the test incidents (the pair moves with either column), and AUC lost when it is left out and the model refitted; both also for {title, detector} as one unit. Shuffling title or detector alone creates detector-title combinations that do not occur, so the shuffle is read for the pair, and all shuffles are point estimates; Shapley values with title and detector as one player. Disagreement between the measures is reported.",
+  "Shapley values of the mean AUC inside organisations with five incidents of each class",
+  "each model on its own"
+ ],
+ "control: TP counts only": "The 31 subsets refitted after shuffling the training labels among the training incidents of each organisation (one shuffle per seed). This keeps each organisation's TP count and destroys which of its incidents are TPs. What the models still reach at known organisations needs only the organisations' TP counts and the values they use. Point estimates and range over seeds.",
+ "control: later incidents": "The 31 subsets, trained on incidents complete before the median first alert and tested on later ones, known and new as before. Point estimates. The main split mixes dates, so it measures reliance and not a forecast.",
+ "loss of single columns": "With the smoothed value score of the third study (10 seeds, its splits). Score = level (the same score with every training label replaced by the TP rate of its organisation) + rest (field name grading: grading of the value beyond that rate, mix of cases, noise). Three switches from the encoder that met the organisation to the one that did not: values not met by both encoders; level; grading. Eight combinations; parts = Shapley values of the three switches on seed-averaged AUCs, so they add up to the loss exactly; the range over the six orders is reported. Next to it, the known AUC of the level score alone. Pointwise intervals. A description, not a cause.",
+ "own-history features": "Computed without grades: number of alerts, evidence rows, entity types, techniques and detectors in the first hour; number of alerts of the organisation before the first alert; smallest share of an incident's titles (detectors) among those; longest time since one of its titles was last seen. Past = strictly earlier first timestamp in the same organisation, graded incident or not. Deciles from development organisations; no past at all, a title or detector never seen before, get their own bins. The decision is one hour after the first alert. One at a time with the same smoothed score next to the five columns, all nine together (subset o), and added to the five (tdcmeo). Pointwise intervals. GUIDE adds noise to timestamps, and the history starts with the release window.",
+ "direction of values": "Values of category, technique and entity type with at least 100 confirm incidents (title and detector are codes without names). Inside each organisation with at least 5 incidents with and 5 without the value and both TPs and other grades: TP share with minus without; mean over organisations with a pointwise jackknife interval. towards TP / away from TP: at least 20 such organisations, interval on that side of zero, at least two thirds of the organisations on that side, and in each model at least two thirds of the fits (of at least six in which all three can judge the value) with the coefficient (LR, SVM) or the mean TreeSHAP difference present minus absent (XGB) of that sign. Otherwise mixed. Exploratory: no multiplicity correction.",
+ "cases": "Seed 0, picked by the rule in src/feat2_values.py:cases, not by hand.",
+ "suspected leakage": "ActionGrouped, ActionGranular, LastVerdict, SuspicionLevel, EvidenceRole and the identifiers are reported only from the third study, in a separate table, never in the ranking.",
+ "wording": "Important means that the models rely on the column to guess the customer's grade. It does not mean that the column causes or proves an attack. A share that survives only as organisation level is called recognition of known organisations.",
+ "review": "Codex gpt-6.3-astra (high) reviewed the draft and the code: docs/critiques/feat2-protocol-astra.md, 14 points, answers at its end. The development runs were repeated with the corrected code.",
+ "stopping": "Every stage runs once on the confirm part. Crash repairs are logged in docs/PROGRESS.md. Null and adverse results are reported; the design does not change after the lock.",
+ "development_result": {
+  "new AlertTitle": [
+   0.053,
+   -0.041,
+   0.148
+  ],
+  "new DetectorId": [
+   0.027,
+   -0.065,
+   0.118
+  ],
+  "new Category": [
+   -0.003,
+   -0.091,
+   0.085
+  ],
+  "new MitreTechniques": [
+   0.029,
+   0.004,
+   0.053
+  ],
+  "new EntityType": [
+   0.026,
+   -0.037,
+   0.089
+  ],
+  "loss AlertTitle": [
+   0.077,
+   -0.022,
+   0.177
+  ],
+  "loss DetectorId": [
+   0.086,
+   0.005,
+   0.167
+  ],
+  "loss Category": [
+   0.038,
+   -0.035,
+   0.111
+  ],
+  "loss MitreTechniques": [
+   0.0,
+   -0.019,
+   0.02
+  ],
+  "loss EntityType": [
+   0.053,
+   -0.019,
+   0.125
+  ],
+  "AUC of all five, known / new": [
+   0.886,
+   0.632
+  ],
+  "the same after shuffling labels inside organisations": [
+   0.842,
+   0.589
+  ]
+ },
+ "expected_precision": {
+  "how": "simulation: truth = development estimate, standard error = development jackknife error times 0.65 (the confirm part has about 2.3 times as many organisations; the third study used the same factor), t(19) intervals",
+  "half-width and chance that the interval excludes zero": {
+   "new AlertTitle": [
+    0.061,
+    0.37
+   ],
+   "new DetectorId": [
+    0.059,
+    0.06
+   ],
+   "new Category": [
+    0.057,
+    0.01
+   ],
+   "new MitreTechniques": [
+    0.016,
+    0.99
+   ],
+   "new EntityType": [
+    0.041,
+    0.17
+   ],
+   "loss AlertTitle": [
+    0.064,
+    0.73
+   ],
+   "loss DetectorId": [
+    0.053,
+    0.97
+   ],
+   "loss Category": [
+    0.047,
+    0.3
+   ],
+   "loss MitreTechniques": [
+    0.013,
+    0.0
+   ],
+   "loss EntityType": [
+    0.047,
+    0.65
+   ]
+  },
+  "likely to stay inconclusive": [
+   "new AlertTitle",
+   "new DetectorId",
+   "new Category",
+   "new EntityType",
+   "loss Category",
+   "loss MitreTechniques"
+  ]
+ },
+ "second implementation": "scripts/recheck_feat2.py recomputes every number of the paper from the raw rows. On the development part, boosted trees agree exactly and every average agrees to 3e-4; the label-shuffle control uses other shuffles and agrees to 9e-3. Single SVM and LR fits differ by up to .007 (10 of 2,480 by more than .001) because the solver stops at its default tolerance and the two codes order the columns differently: with a tight tolerance the order no longer matters in the three cases checked. The default is kept, as in the earlier studies. Tolerances on the confirm part: .01 for one fit and for the label-shuffle control, .001 for Shapley values, .002 for left-out columns."
+}

@@ -1,0 +1,242 @@
+[
+ {
+  "quantity": "new",
+  "column": "AlertTitle",
+  "development": 0.053478316671518575,
+  "shrink": 0.5,
+  "half_width": 0.047131060388689035,
+  "excludes_zero": 0.66475
+ },
+ {
+  "quantity": "new",
+  "column": "AlertTitle",
+  "development": 0.053478316671518575,
+  "shrink": 0.65,
+  "half_width": 0.06127037850529574,
+  "excludes_zero": 0.3733
+ },
+ {
+  "quantity": "new",
+  "column": "AlertTitle",
+  "development": 0.053478316671518575,
+  "shrink": 1.0,
+  "half_width": 0.09426212077737807,
+  "excludes_zero": 0.1189
+ },
+ {
+  "quantity": "new",
+  "column": "DetectorId",
+  "development": 0.026753205024496098,
+  "shrink": 0.5,
+  "half_width": 0.04564159494210283,
+  "excludes_zero": 0.1289
+ },
+ {
+  "quantity": "new",
+  "column": "DetectorId",
+  "development": 0.026753205024496098,
+  "shrink": 0.65,
+  "half_width": 0.05933407342473368,
+  "excludes_zero": 0.0632
+ },
+ {
+  "quantity": "new",
+  "column": "DetectorId",
+  "development": 0.026753205024496098,
+  "shrink": 1.0,
+  "half_width": 0.09128318988420565,
+  "excludes_zero": 0.02595
+ },
+ {
+  "quantity": "new",
+  "column": "Category",
+  "development": -0.002914730944584576,
+  "shrink": 0.5,
+  "half_width": 0.04409972417669306,
+  "excludes_zero": 0.0059
+ },
+ {
+  "quantity": "new",
+  "column": "Category",
+  "development": -0.002914730944584576,
+  "shrink": 0.65,
+  "half_width": 0.057329641429700984,
+  "excludes_zero": 0.00585
+ },
+ {
+  "quantity": "new",
+  "column": "Category",
+  "development": -0.002914730944584576,
+  "shrink": 1.0,
+  "half_width": 0.08819944835338613,
+  "excludes_zero": 0.00505
+ },
+ {
+  "quantity": "new",
+  "column": "MitreTechniques",
+  "development": 0.02874374089502198,
+  "shrink": 0.5,
+  "half_width": 0.01212964231877536,
+  "excludes_zero": 0.99995
+ },
+ {
+  "quantity": "new",
+  "column": "MitreTechniques",
+  "development": 0.02874374089502198,
+  "shrink": 0.65,
+  "half_width": 0.015768535014407968,
+  "excludes_zero": 0.9906
+ },
+ {
+  "quantity": "new",
+  "column": "MitreTechniques",
+  "development": 0.02874374089502198,
+  "shrink": 1.0,
+  "half_width": 0.02425928463755072,
+  "excludes_zero": 0.71105
+ },
+ {
+  "quantity": "new",
+  "column": "EntityType",
+  "development": 0.026232084815563772,
+  "shrink": 0.5,
+  "half_width": 0.03145964996754679,
+  "excludes_zero": 0.3301
+ },
+ {
+  "quantity": "new",
+  "column": "EntityType",
+  "development": 0.026232084815563772,
+  "shrink": 0.65,
+  "half_width": 0.040897544957810825,
+  "excludes_zero": 0.16585
+ },
+ {
+  "quantity": "new",
+  "column": "EntityType",
+  "development": 0.026232084815563772,
+  "shrink": 1.0,
+  "half_width": 0.06291929993509358,
+  "excludes_zero": 0.0541
+ },
+ {
+  "quantity": "loss",
+  "column": "AlertTitle",
+  "development": 0.07746590695271034,
+  "shrink": 0.5,
+  "half_width": 0.04951897893583815,
+  "excludes_zero": 0.94635
+ },
+ {
+  "quantity": "loss",
+  "column": "AlertTitle",
+  "development": 0.07746590695271034,
+  "shrink": 0.65,
+  "half_width": 0.06437467261658959,
+  "excludes_zero": 0.7309
+ },
+ {
+  "quantity": "loss",
+  "column": "AlertTitle",
+  "development": 0.07746590695271034,
+  "shrink": 1.0,
+  "half_width": 0.0990379578716763,
+  "excludes_zero": 0.28285
+ },
+ {
+  "quantity": "loss",
+  "column": "DetectorId",
+  "development": 0.08573200307105916,
+  "shrink": 0.5,
+  "half_width": 0.04040670868074331,
+  "excludes_zero": 0.9995
+ },
+ {
+  "quantity": "loss",
+  "column": "DetectorId",
+  "development": 0.08573200307105916,
+  "shrink": 0.65,
+  "half_width": 0.0525287212849663,
+  "excludes_zero": 0.9667
+ },
+ {
+  "quantity": "loss",
+  "column": "DetectorId",
+  "development": 0.08573200307105916,
+  "shrink": 1.0,
+  "half_width": 0.08081341736148662,
+  "excludes_zero": 0.5807
+ },
+ {
+  "quantity": "loss",
+  "column": "Category",
+  "development": 0.03777245515659243,
+  "shrink": 0.5,
+  "half_width": 0.03652968021610741,
+  "excludes_zero": 0.55645
+ },
+ {
+  "quantity": "loss",
+  "column": "Category",
+  "development": 0.03777245515659243,
+  "shrink": 0.65,
+  "half_width": 0.04748858428093964,
+  "excludes_zero": 0.29635
+ },
+ {
+  "quantity": "loss",
+  "column": "Category",
+  "development": 0.03777245515659243,
+  "shrink": 1.0,
+  "half_width": 0.07305936043221482,
+  "excludes_zero": 0.0897
+ },
+ {
+  "quantity": "loss",
+  "column": "MitreTechniques",
+  "development": 0.00038500693795211205,
+  "shrink": 0.5,
+  "half_width": 0.009684781746443433,
+  "excludes_zero": 0.0054
+ },
+ {
+  "quantity": "loss",
+  "column": "MitreTechniques",
+  "development": 0.00038500693795211205,
+  "shrink": 0.65,
+  "half_width": 0.012590216270376462,
+  "excludes_zero": 0.00455
+ },
+ {
+  "quantity": "loss",
+  "column": "MitreTechniques",
+  "development": 0.00038500693795211205,
+  "shrink": 1.0,
+  "half_width": 0.019369563492886866,
+  "excludes_zero": 0.005
+ },
+ {
+  "quantity": "loss",
+  "column": "EntityType",
+  "development": 0.05271418109465294,
+  "shrink": 0.5,
+  "half_width": 0.036088150010550164,
+  "excludes_zero": 0.90695
+ },
+ {
+  "quantity": "loss",
+  "column": "EntityType",
+  "development": 0.05271418109465294,
+  "shrink": 0.65,
+  "half_width": 0.04691459501371521,
+  "excludes_zero": 0.6549
+ },
+ {
+  "quantity": "loss",
+  "column": "EntityType",
+  "development": 0.05271418109465294,
+  "shrink": 1.0,
+  "half_width": 0.07217630002110033,
+  "excludes_zero": 0.2408
+ }
+]

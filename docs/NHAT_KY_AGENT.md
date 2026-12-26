@@ -338,3 +338,30 @@
 | 12-26 07:35 | claude | WebSearch: Williamson Feng "Efficient nonparametric statistical inference on population feature importance us… |  |
 | 12-26 07:35 | claude | WebSearch: arXiv 2026 GUIDE Microsoft incident dataset feature attribution importance held-out organizations … |  |
 | 12-26 07:35 | claude | WebSearch: which alert features matter for security analysts' true positive decision machine learning feature… |  |
+| 12-26 07:36 | claude | cat >> docs/RAID_NOVELTY.md <<'E' ## Bổ sung đợt 4: xếp hạng feature, cũ so với mới (2026-12-26) **Kết luận.*… |  |
+| 12-26 07:37 | claude | cat > src/feat2.py <<'E' """Which of the five GUIDE columns do the models lean on when they read them togethe… |  |
+| 12-26 07:37 | claude | rm data/interim/feat2/fits_dev_-1.parquet PY=/home/t4ma/projects/PPHM/.venv/bin/python; export OPENBLAS_NUM_T… |  |
+| 12-26 07:37 | claude | cat src/data/schema.py / sed -n 95,140p; cat src/baselines/*.py / head -120; python3 - <<'E' E /home/t4ma/pro… |  |
+| 12-26 07:39 | claude | cat > src/feat2_labs.py <<'E' """The same ranking where the text is readable: Rieger-178 (graded by its autho… |  |
+| 12-26 07:40 | claude | sed -i 's/ and "url=login" in t\["web"\] / {"url=login"}/ and "url=wp-login" in t["web"]/' tests/test_feat2.p… |  |
+| 12-26 07:41 | claude | sleep 1; pgrep -fc "src.feat2 fits"; PY=/home/t4ma/projects/PPHM/.venv/bin/python; export OPENBLAS_NUM_THREAD… |  |
+| 12-26 07:44 | claude | PY=/home/t4ma/projects/PPHM/.venv/bin/python; export OPENBLAS_NUM_THREADS=1; uptime; ps aux --sort=-%cpu / aw… |  |
+| 12-26 07:45 | claude | sed -i 's/^o.THREADS = 3.*/o.THREADS = 1 # run with OMP_NUM_THREADS=1: more threads per process were not fast… |  |
+| 12-26 07:47 | GPT:codex | -m gpt-6.3-astra -c model_reasoning_effort=high -s read-only "$(cat /tmp/claude-1000/s/212988108743/scratchpa… |  |
+| 12-26 07:47 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import json,pandas as pd v=json.load(open('data/interim/fea… |  |
+| 12-26 07:48 | claude | python3 - <<'E' p='src/feat2_values.py'; s=open(p).read() s=s.replace(''' out.append(dict(column=c, seed=seed… |  |
+| 12-26 08:03 | GPT:codex | -m gpt-6.3-astra -c model_reasoning_effort=high -s read-only "$(cat /tmp/claude-1000/s/212988108743/scratchpa… |  |
+| 12-26 08:03 | claude | /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import json,pandas as pd r=json.load(open('results/feat2/la… |  |
+| 12-26 08:05 | claude | rm -f data/interim/feat2/{fits,base,parts,single,effects}_dev*.parquet data/interim/feat2/labs_* python3 - <<… |  |
+| 12-26 08:06 | claude | cat > data/interim/feat2/dev.sh <<'E' set -eo pipefail export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PY=/ho… |  |
+| 12-26 08:06 | GPT:codex | ` phải kèm `< /dev/null`. E |  |
+| 12-26 08:06 | claude | python3 - <<'E' p='scripts/recheck_feat2.py'; s=open(p).read() def r(a,b,n=1): global s assert s.count(a)==n,… |  |
+| 12-26 08:34 | claude | python3 - <<'E' p='src/feat2_report.py'; s=open(p).read() s=s.replace(" x = np.array(jack, float)\n se = np.s… |  |
+| 12-26 08:35 | claude | python3 - <<'E' p='src/feat2_report.py'; s=open(p).read() s=s.replace(" return pd.Series(out)\n\n\ndef ranks"… |  |
+| 12-26 08:36 | claude | sed -i 's/Rieger-178 and AIT-ADS have no confirm part; src\/feat2_labs.py was run once and is descriptive./Ri… |  |
+| 12-26 08:36 | claude | export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; PY=/home/t4ma/projects/PPHM/.venv/bin/python $PY scripts/rec… |  |
+| 12-26 08:45 | claude | PY=/home/t4ma/projects/PPHM/.venv/bin/python; $PY -c " import multiprocessing as m,sys;print(sys.version,m.ge… |  |
+| 12-26 08:46 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk S=/tmp/claude-1000/s/073536720458/scratchpad sed -i "s/'conf… |  |
+| 12-26 08:46 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk python3 - <<'E' p='scripts/recheck_feat2.py'; s=open(p).read… |  |
+| 12-26 08:47 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk git diff --stat scripts/; git diff scripts/recheck_feat2.py … |  |
+| 12-26 08:48 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk P=$(pgrep -f "^/home/t4ma/projects/PPHM/.venv/bin/python scr… |  |
