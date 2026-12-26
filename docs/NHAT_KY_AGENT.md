@@ -447,3 +447,37 @@
 | 12-26 18:13 | claude | python3 - <<'E' p='paper/raid/sections/appendix.tex';s=open(p).read() a="A second implementation refitted all… |  |
 | 12-26 18:25 | claude | cp /tmp/claude-1000/s/439803434253/scratchpad/example.py scripts/feat3_example.py sed -i '1s/^.*$/"""One orga… |  |
 | 12-26 18:25 | claude | pdftotext -f 13 -l 15 -layout paper/raid/main.pdf - / cut -c1-110 / sed -n '/Discussion/,/References/p'; pdft… |  |
+| 12-26 18:25 | claude | data/interim/feat3/run.sh scripts/feat3_example.py / head -3; python3 - <<'E' p='docs/PROGRESS.md';s=open(p).… |  |
+| 12-26 18:27 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; ls -la results/feat2 results/feat results/feat3; python3 - … |  |
+| 12-26 18:27 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; ls .venv/bin/python 2>/dev/null; PY=$( [ -x .venv/bin/pytho… |  |
+| 12-26 18:27 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; grep -n -i "five incidents\/at least five" docs/critiques/f… |  |
+| 12-26 18:27 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; $PY true; python3 - <<'E' import json for f in ['orgrisk/gr… |  |
+| 12-26 18:28 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python; PYTHONDONTWRI… |  |
+| 12-26 18:28 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import js… |  |
+| 12-26 18:29 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; /home/t4ma/projects/PPHM/.venv/bin/python - <<'E' import js… |  |
+| 12-26 18:29 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; git ls-files paper/raid / head -80; sed -n 1,140p src/feat2… |  |
+| 12-26 18:29 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat > docs/RAID_DAN_Y_6.md <<'E' # Dàn ý bản cắt gọn (đợt 6… |  |
+| 12-26 18:30 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat > scripts/raid_tables_inside.py <<'E' """results/feat2/… |  |
+| 12-26 18:32 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; sed -i 's/in a secondary analysis over the \\FtWithinOrgs{}… |  |
+| 12-26 18:33 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; D=/tmp/claude-1000/s/130056867679/scratchpad; ls $D; python… |  |
+| 12-26 18:33 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' from pathlib import Path p=Path('paper/raid… |  |
+| 12-26 18:33 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; sed -n 1,98p src/feat.py; grep -n "FtSets\/FtCompared\/FtCl… |  |
+| 12-26 18:33 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; PY=/home/t4ma/projects/PPHM/.venv/bin/python grep -n "^from… |  |
+| 12-26 18:35 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; git checkout -- paper/raid/figures/arms.pdf paper/raid/figu… |  |
+| 12-26 18:35 | GPT:codex | " -r docs/critiques docs/GIAI_THICH docs/NHAT_KY_AGENT.md ~/.claude/skills/lam-viec/*.md 2>/dev/null / cut -c… |  |
+| 12-26 18:35 | GPT:codex | --help / grep -E "^ +(-m/-C/-s/--skip/-o/--ephemeral)" ; ls ~/.codex/*.md 2>/dev/null; grep -E "^model/effort… |  |
+| 12-26 18:35 | GPT:codex | -m gpt-6.3-astra -c model_reasoning_effort=high -s read-only --skip-git-repo-check -C $D/review -o $D/astra.m… |  |
+| 12-26 18:35 | claude | tạo ../../../../../../tmp/claude-1000/s/130056867679/scratchpad/prompt.txt |  |
+| 12-26 18:35 | claude | git add -A paper scripts results docs/RAID_DAN_Y_6.md docs/RAID_BRIEF_6_2026-12-26.md .gitignore && git commi… |  |
+| 12-26 18:35 | GPT:codex | -m gpt-6.3-astra -c model_reasoning_effort=high -s read-only --skip-git-repo-check -C $D/review -o $D/astra.m… |  |
+| 12-26 18:35 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; P=/home/t4ma/projects/PPHM/.venv/bin/python; export OMP_NUM… |  |
+| 12-26 18:36 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; grep -n "argv\/^PART\/^def prepare\/import.*recheck_feat2" … |  |
+| 12-26 18:38 | claude | D=/tmp/claude-1000/s/130056867679/scratchpad; cp $D/astra.md $D/astra_run1.md; cat $D/astra_run1.md; grep -rl… |  |
+| 12-26 18:39 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' from pathlib import Path p=Path('scripts/fe… |  |
+| 12-26 18:40 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' from pathlib import Path S=Path('paper/raid… |  |
+| 12-26 18:40 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' import json for f in ('dev','results'): q=j… |  |
+| 12-26 18:40 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' from pathlib import Path p=Path('scripts/ra… |  |
+| 12-26 18:41 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' from pathlib import Path p=Path('paper/raid… |  |
+| 12-26 18:42 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; D=/tmp/claude-1000/s/130056867679/scratchpad; P=/home/t4ma/… |  |
+| 12-26 18:43 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; D=/tmp/claude-1000/s/130056867679/scratchpad; python3 - <<'… |  |
+| 12-26 18:43 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat > docs/GIAI_THICH/2026-12-26-raid-cat-gon.md <<'E' # RA… |  |

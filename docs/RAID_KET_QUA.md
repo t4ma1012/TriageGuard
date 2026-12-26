@@ -1,4 +1,27 @@
-# RAID-paper: kết quả (cập nhật đợt 5, 2026-12-26)
+# RAID-paper: kết quả (cập nhật đợt 6, 2026-12-26)
+
+## Đợt 6: cắt gọn bài quanh việc xếp hạng trong một tổ chức
+**Trọng tâm này chọn SAU khi thấy số.** AUC nội bộ là đại lượng phụ trong giao thức đợt 4, khoảng từng điểm, không hiệu chỉnh. Đây không phải kiểm định chính, cũng không phải xác nhận. Bạn chưa duyệt hướng này (câu 24 trong `docs/CAU_HOI.md`). Bản cũ còn nguyên ở nhánh `raid-draft-dot5`.
+
+| Cột (phần đóng góp vào AUC nội bộ, 70% tổ chức xác nhận) | Đã gặp | Tổ chức mới | Mất đi |
+|---|---|---|---|
+| AlertTitle | 0,075 | 0,030 [0,010; 0,049] | **0,046** [0,028; 0,063] |
+| DetectorId | 0,062 | 0,039 [0,026; 0,051] | **0,023** [0,012; 0,034] |
+| EntityType | 0,040 | 0,035 [0,023; 0,048] | 0,005 [−0,001; 0,011] |
+| MitreTechniques | 0,029 | 0,026 [0,012; 0,040] | 0,002 [−0,002; 0,007] |
+| Category | 0,019 | 0,018 [0,006; 0,030] | 0,001 [−0,004; 0,006] |
+| AUC nội bộ, cả 5 cột | 0,724 | 0,647 [0,611; 0,683] | 0,077 |
+
+- **Đọc là:** trong một tổ chức mới, lấy một ca TP và một ca khác thì mô hình xếp đúng khoảng 65 trên 100 lần. Cả năm cột đều góp một ít. Chưa kiểm định cột nào đứng đầu.
+- **Phạm vi:** chỉ tính được ở tổ chức có ít nhất 5 ca mỗi loại, tức 544–556 tổ chức mỗi lượt, 20% số được chấm. Phần TP của nhóm này trên phần xác nhận chưa từng được lưu; trên phần phát triển là 87–89%.
+- **Lặp lại ở phần phát triển:** bốn trên năm cột. Category thì không (0,006 [−0,006; 0,018]).
+- **Mười đại lượng chính (AUC gộp) vẫn báo đủ, 8 cái không kết luận được.** Hai cái kết luận được: AlertTitle mất phần đóng góp, EntityType có đóng góp ở nơi mới.
+- **Vì sao số gộp dễ gây hiểu nhầm:** xáo nhãn trong từng tổ chức mà AUC gộp vẫn đạt 0,852 thay vì 0,879 ở nơi đã gặp.
+- **Hai điểm bất lợi, bài đều ghi:** (a) số gộp không ổn định, ở phần phát triển AlertTitle lại đứng đầu ở nơi mới; (b) AUC nội bộ cũng không sạch hẳn, xáo nhãn vẫn còn 0,631 và 0,610 so với 0,743 và 0,682 (phần phát triển).
+- **Codex Astra chấm bản đã cắt: 5/10, Weak Reject**, cả hai lượt (lỡ chạy trùng). Lý do mạnh nhất: hai cách đo khác nhau cả về nhóm tổ chức. Đã sửa theo nhận xét, chưa chấm lại. `docs/critiques/feat4-paper-astra.md`
+- **Độ dài:** thân bài 12 trang, cả tệp 15 trang và 8 bảng (trước là 41 trang, 27 bảng). Phần chuyển ra nằm ở `paper/raid/supplement.tex`, 30 trang.
+- **Kiểm:** 355 phép kiểm, 0 chỗ vượt dung sai (`scripts/recheck_inside.py control`); 174 test đạt; biên dịch bằng `paper/raid/build.sh`, không tham chiếu hỏng. Không tính gì mới trên phần xác nhận, chỉ đọc số đã lưu.
+- **Sửa một câu sai của bản cũ:** "274 tổ chức" ở phân tích từng cột là trung bình cho mỗi nửa số tổ chức, không phải tổng.
 
 ## Đợt 5: tổ chức mới có vài nhãn của chính mình thì sao
 **Chưa xác nhận.** Mọi số ở mục này lấy từ 30% tổ chức phát triển. Cổng khả thi đặt trước đã trượt ở một trong bốn đại lượng, nên tôi dừng và không chạy 70% tổ chức xác nhận. Có chạy tiếp hay không là câu 21 trong `docs/CAU_HOI.md`; Codex Astra khuyên dừng. Số ở `results/feat3/dev.json`. Giải thích và hỏi đáp: `docs/GIAI_THICH/2026-12-26-raid-feature-3.md`.
@@ -135,7 +158,7 @@ Chênh lệch tần suất vượt mức khoảng 34–36 điểm, khoảng tin 
 `qwen3:8b` chạy cục bộ, 600 mô tả phổ biến nhất, phủ 82% incident. AUC 0,44, kém hơn ngẫu nhiên, nên không dùng để đóng ca được (GUIDE che tên detector và tiêu đề alert). Khoảng cách vẫn lặp lại: vượt mức 2% ở cùng tổ chức, 41% ở tổ chức mới. Nguồn `llm.json`.
 
 ## Đạt chuẩn nộp chưa?
-**Gần được, chưa chắc cho hạng A.** Codex Sol chấm bản đợt 4 5/10, rồi 6/10 sau khi sửa. Mới có một bên review bản thảo (Cursor hết hạn mức tuần), và đây là điểm của model, không phải của hội đồng.
+**Chưa.** Bản đợt 6 được Codex Astra chấm 5/10 (Weak Reject). Trước đó Codex Sol chấm bản đợt 4 5/10, rồi 6/10 sau khi sửa. Mới có một bên review bản thảo (Cursor hết hạn mức tuần), và đây là điểm của model, không phải của hội đồng.
 
 Còn thiếu:
 1. Dữ liệu SOC có nhiều khách hàng ngoài GUIDE. Đây là điểm yếu lớn nhất, và không tìm được bộ công khai nào.
@@ -144,7 +167,7 @@ Còn thiếu:
 4. Nhãn của mọi nguồn do người khác gán, nhóm không kiểm lại.
 5. Tác giả tự điền: tên, đơn vị, tài trợ, xung đột lợi ích, khai báo dùng AI.
 
-Độ dài: thân bài 15 trang, cả phụ lục 37 trang.
+Độ dài (đợt 6): thân bài 12 trang, cả phụ lục 15 trang, tài liệu bổ sung 30 trang.
 
 *Đề xuất:* vẫn nhắm Computers & Security; RAID 2027 là lựa chọn thử nếu kịp hạn (câu 16 trong `docs/CAU_HOI.md`).
 

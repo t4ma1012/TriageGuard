@@ -12,8 +12,8 @@ We put the ranking inside organisations at the centre \emph{after} we had seen t
 
 \paragraph{Findings.}
 \begin{enumerate}
-\item Inside organisations, mean AUC falls from \GsWithinKnown{} at known to \GsWithinNew{} at new organisations. Title and detector lose part of their share, yet each of the five columns keeps a share whose pointwise interval lies above zero. The data do not settle which column helps most at a new organisation (Sect.~\ref{sec:inside}).
-\item The pooled AUC gives different advice for the same fits: the title seems worthless at new organisations, and the entity type alone as good as all five columns. Models trained on grades that were shuffled inside each organisation reproduce \GsBaseShare{}\% of the pooled gain over random order at known organisations. A pooled figure can therefore look good without telling an analyst which incident to open first (Sect.~\ref{sec:pooled}).
+\item Inside organisations, mean AUC falls from \GsWithinKnown{} at known to \GsWithinNew{} at new organisations. Title and detector lose part of their share, yet each of the five columns keeps a share whose pointwise interval lies above zero. On development organisations this holds for four of them, not for the category. We did not test which column helps most at a new organisation (Sect.~\ref{sec:inside}).
+\item The pooled AUC gives a different picture of the same fits: at new organisations the estimated share of the title is near zero, with wide uncertainty, and the entity type alone matches the point estimate of all five columns. Models trained on grades that were shuffled inside each organisation reproduce \GsBaseShare{}\% of the pooled gain over random order at known organisations. A pooled figure can therefore look good without telling an analyst which incident to open first (Sect.~\ref{sec:pooled}).
 \item Of \GsValuesJudged{} readable values that we could compare inside organisations, \GsAway{} met our exploratory rule for lowering the TP share, and none met it for raising it (Sect.~\ref{sec:values}).
 \end{enumerate}
 

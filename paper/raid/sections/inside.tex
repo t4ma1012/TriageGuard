@@ -18,20 +18,20 @@ The models reach a mean AUC of \GsWithinKnown{} \InKnownCI{}. Title (\InTitleKno
 \paragraph{New organisations.}
 The mean AUC is \GsWithinNew{} \GsWithinNewCI{}, \InLoss{} lower. In a pair of one TP and one other incident of the same organisation, the TP comes first about 65 times in 100, against 72 at known organisations. The loss lies almost entirely in two columns. The title loses \GsTitleWithinLoss{} \GsTitleWithinLossCI{} and the detector \GsDetectorWithinLoss{} \GsDetectorWithinLossCI{}. The other three lose at most \GsEntityWithinLoss{}, with intervals that include zero.
 
-What remains is spread over all five columns: detector \GsDetectorWithin{}, entity type \GsEntityWithin{}, title \GsTitleWithin{}, technique \GsTechniqueWithin{} and category \GsCategoryWithin{}. Each interval lies above zero.
+What remains is spread over all five columns: detector \GsDetectorWithin{}, entity type \GsEntityWithin{}, title \GsTitleWithin{}, technique \GsTechniqueWithin{} and category \GsCategoryWithin{}. Each interval lies above zero. The development organisations, which we had analysed first, agree for four of the five: title \InDevInsideTitle{}, entity type \InDevInsideEntity{}, detector \InDevInsideDetector{} and technique \InDevInsideTechnique{} have pointwise intervals above zero there. The category does not (\InDevInsideCategory{} \InDevInsideCategoryCI{}), so its contribution is the least secure.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/inside.pdf}
-\caption{The same columns, fits and organisations met or not met in training, under two measures. Left: shares inside organisations, pointwise 95\% intervals. Right: pooled shares over all incidents, with pointwise intervals for known and simultaneous ones for new organisations.}
+\caption{The same columns and fits under two measures. Left: shares inside the organisations with five scored incidents of each class, pointwise 95\% intervals. Right: pooled shares over all scored incidents, with pointwise intervals for known and simultaneous ones for new organisations.}
 \label{fig:inside}
 \end{figure}
 
 \paragraph{Which order is open.}
-We do not rank the columns inside organisations. The protocol had no pairwise comparisons for this measure, and we did not add any afterwards. At new organisations the five intervals overlap, and the models disagree: the linear models give the detector the largest share, the boosted trees the entity type (\InEntityXgb{}, against \InEntitySvm{} and \InEntityLr{} in SVM and LR; Appendix~\ref{app:models}). At known organisations the order of title and detector is open as well.
+We do not rank the columns inside organisations. The protocol had no pairwise comparisons for this measure, and we did not add any afterwards. Overlapping intervals do not show that the shares are equal. The models also disagree at new organisations: the linear models give the detector the largest share, the boosted trees the entity type (\InEntityXgb{}, against \InEntitySvm{} and \InEntityLr{} in SVM and LR; Appendix~\ref{app:models}). At known organisations the order of title and detector is open as well.
 
 \begin{table}[!htbp]
-\caption{AUC of the same fits under both measures, for single columns and for sets of columns, with pointwise 95\% intervals at new organisations. Differences between rows were not tested.}
+\caption{AUC of the same fits under both measures, for single columns and for sets of columns, with pointwise 95\% intervals at new organisations. Differences between rows inside organisations were not tested.}
 \label{tab:sets}
 \centering
 \small
@@ -40,9 +40,9 @@ We do not rank the columns inside organisations. The protocol had no pairwise co
 \end{table}
 
 \paragraph{Sets of columns.}
-Table~\ref{tab:sets} lists what models reach if they read only some of the columns. Inside new organisations, title and detector together give \InCodesNew{}, the three readable columns \InReadableNew{}, and all five \GsWithinNew{}. By point estimates it helps to keep both groups, but the intervals overlap. Title and detector codes from other customers are therefore not useless at a new one, although fewer of their values are known there.
+Table~\ref{tab:sets} lists what models reach if they read only some of the columns. Inside new organisations, title and detector together give \InCodesNew{}, the three readable columns \InReadableNew{}, and all five \GsWithinNew{}. Leaving out the title alone lowers the estimate by only \InTitleOut{} and the detector alone by \InDetectorOut{}, as one would expect of two columns that repeat each other. Leaving out both lowers it by \InCodesOut{}. We have no interval for these differences on confirm organisations. On development organisations, where we added one after the results, the five columns exceed the three readable ones by \InDevMinusReadable{} \InDevMinusReadableCI{} (pointwise). This suggests that a new customer still gains from title and detector codes learned at others, as a pair.
 
 We also built nine features that need no grades from an organisation's own alert stream: counts of alerts, evidence rows, entity types, techniques and detectors in the first hour, the number of earlier alerts, how rare the incident's title and detector are in the organisation's own past, and how long the title was silent. Alone they reach \InOwnNew{} inside new organisations. Added to the five columns they give \InWithOwnNew{} instead of \GsWithinNew{}. We found no gain.
 
 \paragraph{How much of this is specific to incidents?}
-Comparing incidents of one organisation removes that organisation's TP level from the figure. It does not remove everything a model learned from TP levels elsewhere. If a value is common at organisations with many TPs, and also marks TPs inside others, a model can use it without having learned from a single graded incident which one was the TP. On development organisations we checked this with the control of Sect.~\ref{sec:pooled}: after training grades were shuffled inside each organisation, the inside AUC is still \InDevBaseKnown{} at known and \InDevBaseNew{} at new organisations, against \InDevKnown{} and \InDevNew{} with the real grades. The real grades thus add something in both cases, but a good part of the ranking inside organisations needs only TP counts. We computed this after seeing the results and only on development data.
+Comparing incidents of one organisation removes that organisation's TP level from the figure. It does not remove everything a model learned from TP levels elsewhere. If a value is common at organisations with many TPs, and also marks TPs inside others, a model can use it without having learned from a single graded incident which one was the TP. On development organisations we checked this with the control of Sect.~\ref{sec:pooled}: after training grades were shuffled inside each organisation, the inside AUC is still \InDevBaseKnown{} at known and \InDevBaseNew{} at new organisations, against \InDevKnown{} and \InDevNew{} with the real grades. The real grades thus add something in both cases, but a substantial part of the gain over random order survives when only the columns and the TP counts of organisations are left to learn from. We computed this after seeing the results and only on development data.
