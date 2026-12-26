@@ -496,3 +496,9 @@
 | 12-26 20:11 | claude | cat >> src/feat4.py <<'E' TEACHERS = ("expert10", "grade") def plan(part): seeds = range(3) if part == "dev" … |  |
 | 12-26 20:12 | claude | cat > configs/feat4_protocol_draft.json <<'E' { "status": "DRAFT, never locked, never run on the confirm queu… |  |
 | 12-26 20:13 | claude | cat > scripts/raid_tables_feat4.py <<'E' """results/feat2/added.json and results/feat4/dev.json -> two tables… |  |
+| 12-26 20:13 | claude | cat data/interim/feat4/rc_added.log data/interim/feat4/rc_models.log 2>/dev/null / tail -30; pgrep -af rechec… |  |
+| 12-26 21:42 | claude | ls -t tests/test_*.py > /tmp/claude-1000/s/686173484013/scratchpad/t; export PYTHONPATH=.; for i in 0 1 2; do… |  |
+| 12-26 21:42 | claude | python3 - <<'E' p='scripts/recheck_feat4.py'; s=open(p).read() s=s.replace('a.mean(), keep["sum"].sum() / n["… |  |
+| 12-26 21:42 | claude | python3 - <<'E' import re B='paper/raid/sections/' def sub(f,*prs): s=open(B+f).read() for a,b in prs: assert… |  |
+| 12-26 21:43 | claude | python3 - <<'E' B='paper/raid/sections/' s=open(B+'inside.tex').read() i=s.index('\\begin{table}[!htbp]\n\\ca… |  |
+| 12-26 21:43 | GPT:codex | --skip-git-repo-check -m gpt-6.3-astra -c model_reasoning_effort=high -s read-only -o out.md "$(cat prompt.tx… |  |

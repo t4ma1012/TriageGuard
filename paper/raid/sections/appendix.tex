@@ -19,6 +19,15 @@ Table~\ref{tab:insidemodels} divides the shares inside organisations by model fa
 \resizebox{\linewidth}{!}{\input{tables/feat2_models}}
 \end{table}
 
+\begin{table}[!htbp]
+\caption{AUC of the same fits under both measures, for single columns and for sets of columns, with pointwise 95\% intervals at new organisations. Only one difference between rows has an interval (Sect.~\ref{sec:inside}).}
+\label{tab:sets}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tables/inside_sets}}
+\end{table}
+
 \section{Other Measures of Importance}
 \label{app:measures}
 Because title and detector repeat each other, leaving out one of them may look harmless. Table~\ref{tab:measures} therefore treats the pair also as one unit, and adds two measures: the pooled AUC lost when a column is left out and the model refitted, and the pooled AUC lost when its entries are shuffled among the test incidents. The pair as one unit has a pooled share of \GsPairKnown{} \GsPairKnownCI{} at known and \GsPairNew{} \GsPairNewCI{} at new organisations. Leaving both out costs \GsPairOutNew{} \GsPairOutNewCI{} of pooled AUC at new organisations, which is no detectable cost. On the category the measures disagree: at new organisations shuffling it costs as much as shuffling the entity type, whereas leaving it out costs less.

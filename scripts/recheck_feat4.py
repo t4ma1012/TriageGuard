@@ -107,7 +107,7 @@ def seed_job(seed):
                     a = np.array([roc_auc_score(g.y, g.s) for _, g in t[t.org.isin(keep.index)].groupby("org")])
                     pairs = (keep["sum"] * (keep["size"] - keep["sum"])).to_numpy(float)
                     k = t.org.isin(keep.index)
-                    out.append((name, who, roc_auc_score(t.y, t.s), roc_auc_score(t.y[k], t.s[k]), (a * pairs).sum() / pairs.sum(), a.mean(), keep["sum"].sum() / n["sum"].sum()))
+                    out.append((name, who, roc_auc_score(t.y, t.s), roc_auc_score(t.y[k], t.s[k]), (a * pairs).sum() / pairs.sum(), a.mean(), keep["sum"].sum(), n["sum"].sum()))
     return out
 
 
@@ -127,12 +127,14 @@ if __name__ == "__main__":
         from scripts import recheck_feat2 as r2
         r2.start()
         with Pool(3) as p:
-            t = pd.DataFrame([r for x in p.map(seed_job, range(5), chunksize=1) for r in x], columns=["cols", "who", "pooled", "eligible", "pairs", "within", "tp"]).groupby(["cols", "who"]).mean()
+            t = pd.DataFrame([(*r, k) for k, x in enumerate(p.map(seed_job, range(5), chunksize=1)) for r in x], columns=["cols", "who", "pooled", "eligible", "pairs", "within", "tp", "all_tp", "seed"])
+        share = t[(t.cols == "cme") & (t.who == "new")].groupby("seed")[["tp", "all_tp"]].sum()  # both organisation halves of a seed together
+        t = t.groupby(["cols", "who"]).mean()
         a = json.load(open("results/feat2/added.json"))["confirm"]
         for (c, w), v in t.iterrows():
             for m in ("pooled", "eligible", "pairs", "within"):
                 check(f"{w} {c} {m}", v[m], a["b_averages"][w][m]["auc"][c], .002)
-        check("TPs in eligible organisations", t.tp.mean(), a["a_share"]["tp"], 1e-6)
+        check("TPs in eligible organisations", (share.tp / share.all_tp).mean(), a["a_share"]["tp"], 1e-6)
     elif what == "gate":
         d = pd.read_parquet("data/interim/feat4/scores_dev.parquet").query("teacher == 'expert10' and subset in ['tdcme', 'cme']")
         x = d[d["drop"] < 0].pivot_table(index="org", columns="subset", values="p10")

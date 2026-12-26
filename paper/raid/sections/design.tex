@@ -14,7 +14,7 @@ A hash assigns 30\% of the organisations to development and 70\% to confirmation
 ROC AUC is the chance that a random TP scores above a random other incident, with ties counted half; .50 is a random order. The AUC \emph{inside organisations} compares only incidents of the same organisation and averages over organisations, each counted once. We compute it for organisations with at least five scored incidents of each class. The \emph{pooled} AUC compares all incidents of an organisation half with each other, also those of different organisations, and gives large organisations more weight. Both are averaged over models, seeds and halves (30 values each for known and new).
 
 \paragraph{Reach of the inside measure.}
-Only \InOrgs{} organisations per seed have five scored incidents of each class, \InOrgShare{}\% of the scored ones. The run on confirm organisations did not store how many TPs they hold, and we did not return to those data for a new count. On development organisations, where we could count, the corresponding \InDevOrgShare{}\% of the organisations hold \InDevTpShare{}\% of the scored TPs and \InDevIncShare{}\% of the scored incidents. The measure thus leaves out most organisations, and on development data about one TP in eight.
+Only \InOrgs{} organisations per seed have five scored incidents of each class, \InOrgShare{}\% of the scored ones. They hold \AdTp{}\% of the scored TPs and \AdIncidents{}\% of the scored incidents. The measure thus leaves out most organisations, but only about one TP in eleven.
 
 \paragraph{Share of a column.}
 We refit a linear support vector machine (SVM), logistic regression (LR) and boosted trees (XGB)~\cite{chen2016xgboost} on each of the 31 non-empty subsets of the five columns. The \emph{share} of a column is its Shapley value: the mean gain in AUC when the column joins the others, over all orders of joining~\cite{williamson2020shapley,covert2020sage}. The five shares add up exactly to the AUC of the full model minus .50. A share says how much the models rely on a column to guess the customer's grade. It does not mean that the column causes an attack or proves one.
@@ -33,7 +33,8 @@ Pooled shares: new, and known $-$ new (ten quantities) & confirm & locked primar
 AUC and shares inside organisations & confirm & locked as secondary; made the focus after the results & pointwise \\
 Pooled AUC with shuffled grades & confirm & locked as a control & none \\
 Direction of readable values & confirm & locked rule, exploratory & pointwise \\
-TPs covered, shuffled grades, column sets and pooled AUC for the inside organisations & development & added after the results & pointwise or none \\
+TPs covered, shuffled grades inside, four averages, five minus three columns & confirm & list fixed after the main results, before computing & pointwise or none \\
+Expert ranks (Sect.~\ref{sec:experts}) & development & exploratory; stopped at a gate & as stated \\
 Local grades (Sect.~\ref{sec:labels}) & development & exploratory; stopped before a confirm run & as stated \\
 \bottomrule
 \end{tabular}
