@@ -63,3 +63,17 @@
 **Phương pháp không phải của mình:** Shapley của hiệu năng khi học lại trên tập con ([Williamson & Feng, ICML 2020](https://proceedings.mlr.press/v119/williamson20a.html); [SAGE](https://arxiv.org/abs/2004.00668)); tập tin cậy cho thứ hạng từ các hiệu từng cặp ([Mogstad và cs.](https://www.nber.org/papers/w26883)).
 
 **Được nói:** "chúng tôi không tìm thấy" phép so thứ hạng cũ/mới trên cảnh báo SOC nhiều tổ chức. **Không được nói:** người đầu tiên xếp hạng feature của GUIDE, hay người đầu tiên dùng SHAP cho triage. Phạm vi: 8 truy vấn web, không phải tổng quan hệ thống; bài của `soc-triage-audit` vẫn chưa tìm được.
+
+## Bổ sung đợt 5: cần bao nhiêu nhãn của chính tổ chức mới (2026-12-26)
+
+**Kết luận.** Không tìm thấy bài nào đo AUC hay phần đóng góp của từng cột theo **số ca đầu tiên đã chấm** của một tổ chức mới, trên GUIDE hay cảnh báo SOC khác. Nhưng ba ý xung quanh **đã có người làm**, nên câu hỏi thu lại còn: *k nhãn đầu mua được gì, và phần nào chỉ là biết tỉ lệ TP của tổ chức*.
+
+| Đã có | Nguồn | Còn lại cho mình |
+|---|---|---|
+| Trên GUIDE: danh tính tổ chức giải thích 1,03 trong 1,50 bit của nhãn; tra "tổ chức này lần trước chấm cùng detector ra sao" đúng 0,911; ở ca "cold-start" thì tra lịch sử (AUROC 0,759) ngang gộp bằng chứng (0,755). Họ kết luận nhãn phản ánh chính sách của tổ chức | HESP [2609.33446](https://arxiv.org/abs/2609.33446), một đoạn trong mục chọn dữ liệu (đọc đoạn đó) | Đường cong theo k trên cùng ca kiểm tra; tách tỉ lệ TP khỏi giá trị cột; AUC trong nội bộ tổ chức; phần của từng cột. Bài không định nghĩa "cold-start" và không nói số nhãn |
+| Đặc trưng tỉ lệ chấm theo từng tenant cộng với toàn cục; đặc trưng tenant ảnh hưởng hơn toàn cục | AACT [2505.09843](https://arxiv.org/abs/2505.09843) (tìm từ khóa trong toàn văn) | Tenant mới, số nhãn cần |
+| Cảnh báo IDS: AUC/chi phí theo số nhãn, học chủ động | STRAL [2605.22324](https://arxiv.org/abs/2605.22324) (tóm tắt), Sandia [OSTI 1115032](https://www.osti.gov/servlets/purl/1115032) (đoạn trích) | Nhiều tổ chức, nhãn theo thứ tự thời gian |
+| Lưu lượng mạng: so thích nghi với chỉ học trên nhãn đích cùng ngân sách, tỉ lệ 1:50 đến 1:5 | Chizari và cs. [10.3390/s26113610](https://doi.org/10.3390/s26113610) | Cảnh báo có nhãn analyst; vài chục nhãn; **bắt buộc có đối chứng "chỉ dùng nhãn cục bộ"** |
+| Hiệu chỉnh lại xác suất bằng khoảng 100 nhãn đích đã giảm phần lớn sai số hiệu chỉnh (NSL-KDD) | Alalawi, IJACSA 17(8), 2026 (tóm tắt) | Xếp hạng, không phải hiệu chỉnh |
+
+**Không được nói là mới:** nhãn GUIDE phụ thuộc tổ chức; lịch sử của chính tổ chức rất mạnh; mô hình trộn toàn cục với cục bộ (hiệu ứng ngẫu nhiên, có từ lâu trong thống kê). **Được nói:** "chúng tôi không tìm thấy" đường cong theo số nhãn của tổ chức mới có tách tỉ lệ TP khỏi giá trị cột. Phạm vi: 8 truy vấn web và README của 7 kho mã, không phải tổng quan hệ thống. Không mở được [preprints 202610.1041](https://www.preprints.org/manuscript/202610.1041) (401), nên không trích.
