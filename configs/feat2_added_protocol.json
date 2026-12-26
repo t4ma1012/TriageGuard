@@ -1,0 +1,13 @@
+{
+ "status": "LOCKED by the commit that adds this file, before any of these numbers was computed on the confirm organisations. Added after the results of configs/feat2_protocol.json were known and at the request of a reviewer, so everything here is descriptive and confirms nothing.",
+ "unchanged": "Split, five seeds, three models, 31 column subsets, one-hour features, minimum of five scored TPs and five scored other incidents per organisation.",
+ "check_first": "The refitted pooled and inside AUCs must equal the stored ones of fits_confirm_-1.parquet (difference at most 1e-9) before anything else is read.",
+ "numbers": {
+  "a": "Share of scored TPs, incidents and organisations that belong to organisations with five scored incidents of each class; per seed and mean.",
+  "b": "For all 31 subsets, at known and new organisations: (A) pooled AUC over all incidents, (B) pooled AUC over the incidents of eligible organisations, (C) AUC inside organisations weighted by the number of TP-other pairs, (D) AUC inside organisations, one vote each. Shapley share of every column under A to D, five minus three columns under A to D, and the share of the pooled pairs that lie inside one organisation. A to B: organisations dropped; B to C: pairs across organisations dropped; C to D: weights. Point estimates.",
+  "c": "Inside AUC of all five columns minus that of the model without AlertTitle and DetectorId, known and new: paired delete-a-group jackknife over the 20 stored refits, t(19), pointwise 95%.",
+  "d": "Inside AUC of all five columns after shuffling the training grades inside organisations (stored base_confirm.parquet), known and new, with the range over seeds."
+ },
+ "beside_it": "Development only, from the stored later_dev.parquet: inside AUC, shares and five minus three columns when training on earlier and testing on later incidents.",
+ "reporting": "All numbers are reported, also those against the paper's reading. The ten primary quantities, their intervals and verdicts do not change. The round 5 design stays unrun on the confirm part."
+}

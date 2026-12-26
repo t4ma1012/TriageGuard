@@ -1,0 +1,20 @@
+{
+ "status": "Committed after counting keys and queue sizes only. No relation between the expert ranks and any feature, grade or model has been computed on any organisation, development included.",
+ "main_question": "In the queue of an organisation the model has not seen, do AlertTitle and DetectorId help to put the incidents that experts picked at the top?",
+ "main_quantity": "Precision@10 of the model with all five columns minus Precision@10 of the model with Category, MitreTechniques and EntityType, both trained on the expert ranks of other organisations; mean over queues, each queue one vote.",
+ "smallest_difference_that_matters": 0.05,
+ "why_0.05": "One more expert pick in every twenty incidents opened. A smaller change would not be noticed by an analyst who opens ten incidents of a queue.",
+ "gate": "Go on to the 345 confirm queues only if the expected half-width of the simultaneous interval of the main quantity there is at most 0.05. It is computed from development queues: spread of the paired difference between queues, scaled to 345 queues, plus the part caused by the choice of training queues. The size or the sign of the development estimate plays no part.",
+ "if_it_fails": "Stop, report, do not relax. The expert ranks of the confirm queues stay unread.",
+ "data_checks_passed_before": {
+  "ranked keys found in GUIDE_Test": "9980 of 9980",
+  "ranked keys found in GUIDE_Train": 0,
+  "incidents present in both files": 0,
+  "queues with ranks 1 to 20 once each": "499 of 499",
+  "organisations with at least 50 incidents and 10 detectors in GUIDE_Test": "499, the same set as in the label file",
+  "queue size: min, median, mean, max": [50, 162, 415.7, 7887],
+  "development / confirm queues (old hash)": [154, 345],
+  "mean K/n for K = 5, 10, 20": [0.0366, 0.0732, 0.1464],
+  "open point": "The AIP paper prints 5.4, 10.9 and 21.7 percent for random order. The queues rebuilt here give 3.7, 7.3 and 14.6 percent. The published organisations are reproduced exactly, the published random level is not."
+ }
+}
