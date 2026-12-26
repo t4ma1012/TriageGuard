@@ -79,8 +79,9 @@ rows += ["\\midrule", ["AUC, all five", *(dec(q(w, "auc", "tdcme", m).estimate) 
 table("feat2_models", ["Column", "SVM", "LR", "XGB", "SVM", "LR", "XGB", "Inside new org.", "known", "new"], rows, "lrrrrrrrrr", "& \\multicolumn{3}{c}{Known} & \\multicolumn{3}{c}{New} & & \\multicolumn{2}{c}{Later incidents} \\\\ \\cmidrule(lr){2-4} \\cmidrule(lr){5-7} \\cmidrule(lr){9-10}")
 
 # loss of a single column in parts
-rows = [[c, dec(L.known[c], 2), dec(L.new[c], 2), dec(L.loss[c], 2), *(f"{dec(L[k][c], 2)} {ci(*L[f'{k}_ci'][c], lambda x: dec(x, 2))}" for k in ("unseen", "level", "grading")), dec(L.level_only[c], 2)] for c in (FIVE[k] for k in order)]
-table("feat2_parts", ["Column", "Known", "New", "Lost", "Values not met", "Organisation level", "Rest", "TP rates only"], rows, "lrrrrrrr")
+fine = lambda x: dec(x, 3 if round(x, 3) and not round(x, 2) else 2)  # noqa: E731
+rows = [[c, dec(L.known[c], 2), dec(L.new[c], 2), dec(L.loss[c], 2), *(x for k in ("unseen", "level", "grading") for x in (f"{dec(L[k][c], 2)} {ci(*L[f'{k}_ci'][c], fine)}", f"{dec(L[f'{k}_lo'][c], 2)}--{dec(L[f'{k}_hi'][c], 2)}")), dec(L.level_only[c], 2)] for c in (FIVE[k] for k in order)]
+table("feat2_parts", ["Column", "Known", "New", "Lost", *["95\\% interval", "orders"] * 3, "TP rates only"], rows, "lrrrrrrrrrr", "& & & & \\multicolumn{2}{c}{Values not met} & \\multicolumn{2}{c}{Organisation level} & \\multicolumn{2}{c}{Rest} & \\\\ \\cmidrule(lr){5-6} \\cmidrule(lr){7-8} \\cmidrule(lr){9-10}")
 
 # columns and own-history features one at a time
 OWN = dict(own_alerts="Alerts in the first hour", own_evidence="Evidence rows in the first hour", own_entity_types="Entity types in the first hour", own_techniques="Techniques in the first hour", own_detectors="Detectors in the first hour",
@@ -90,15 +91,15 @@ table("feat2_single", ["Feature", "Known", "New", "Inside new org."], [[OWN.get(
 # readable values with a direction, then the most frequent mixed ones
 KIND = dict(c="Category", m="Technique", e="Entity type")
 show = pd.concat([V[V.direction == "towards TP"].sort_values("diff", ascending=False), V[V.direction == "away from TP"].sort_values("diff"), V[V.direction == "mixed"].sort_values("incidents", ascending=False).head(6)])
-sign = lambda r: " ".join("$+$" if r[f"{m}_up"] >= 2 / 3 else "$-$" if r[f"{m}_up"] <= 1 / 3 else "$\\cdot$" for m in ("svm", "lr", "xgb"))  # noqa: E731
+sign = lambda r: " ".join("$+$" if r[f"{m}_up"] >= 2 / 3 else "$-$" if r[f"{m}_down"] >= 2 / 3 else "$\\cdot$" for m in ("svm", "lr", "xgb"))  # noqa: E731
 rows, last = [], None
 for v, r in show.iterrows():
     if last not in (None, r.direction):
         rows.append("\\midrule")
     last = r.direction
     rows.append([f"{KIND[v[0]]} {v.split('=', 1)[1]}", f"{int(r.incidents):,}", int(r.compared_orgs), pct(r.rate), pct(r.rate_without), f"{pct(r['diff'])} {ci(r.lo, r.hi, pct)}", pct(r.up), pct(r.down), sign(r), r.direction])
-TECH = {"T1078": "valid accounts", "T1087": "account discovery", "T1098": "account manipulation", "T1210": "exploitation of remote services"}
-main = V[(V.direction == "away from TP") & (V.compared_orgs >= 40)].sort_values("diff")
+TECH = {"T1078": "valid accounts", "T1003": "credential dumping", "T1210": "exploitation of remote services"}
+main = V[V.direction == "away from TP"].sort_values("diff")
 table("feat2_values_main", ["Value", "Incidents", "Org.", "with", "without", "with $-$ without", "Org. with a fall, \\%"],
       [[f"{KIND[v[0]]} {v[2:]}" + (f" ({TECH[v[2:]]})" if v[2:] in TECH else ""), f"{int(r.incidents):,}", int(r.compared_orgs), pct(r.rate), pct(r.rate_without), f"{pct(r['diff'])} {ci(r.lo, r.hi, pct)}", pct(r.down)] for v, r in main.iterrows()],
       "lrrrrrr", "& & & \\multicolumn{2}{c}{TPs overall, \\%} & Inside organisations & \\\\ \\cmidrule(lr){4-5}")
@@ -174,11 +175,17 @@ for w in ("known", "new"):
     r = q(w, "auc", "o")
     put(f"GsOwnAlone{W}CI", ci(r.lo, r.hi))
 put("GsEntityBaseNew", dec(res["base"]["new"]["EntityType"]))
-for item, n in (("e", "EntityAlone"), ("cme", "NoCodes"), ("td", "CodesOnly")):
+for item, n in (("e", "EntityAlone"), ("cme", "NoCodes"), ("td", "CodesOnly"), ("t", "TitleAlone"), ("d", "DetectorAlone")):
     for w in ("known", "new"):
         put(f"Gs{n}{w.capitalize()}", dec(q(w, "auc", item).estimate)), put(f"Gs{n}{w.capitalize()}CI", ci(q(w, "auc", item).lo, q(w, "auc", item).hi))
 for c, n in SHORT.items():
     put(f"Gs{n}Within", dec(q("new", "within", c).estimate)), put(f"Gs{n}WithinCI", ci(q("new", "within", c).lo, q("new", "within", c).hi))
+post = json.loads((R / "post_lock.json").read_text())
+two = {c: q("known", "auc", c).estimate for c in ("t", "d", "td")}
+put("GsTwoTitleFirst", dec(two["t"] - .5)), put("GsTwoTitleSecond", dec(two["td"] - two["d"])), put("GsTwoTitle", dec((two["t"] - .5 + two["td"] - two["d"]) / 2)), put("GsTwoDetector", dec((two["d"] - .5 + two["td"] - two["t"]) / 2))
+span = lambda x: f"{min(x):,}--{max(x):,}"  # noqa: E731
+put("GsScored", span([z["scored"] for z in post["sizes"]])), put("GsScoredTp", span([z["tp"] for z in post["sizes"]])), put("GsScoredOrgs", span([z["orgs"] for z in post["sizes"]])), put("GsTrain", span([n for z in post["sizes"] for n in z["train"]]))
+put("GsNoPast", pct(post["no_past_share"], 1)), put("GsPastFixed", dec(post["past_alerts"]["new"])), put("GsPastLocked", dec(S.new["own_past_alerts"]))
 put("GsWithinNewCI", ci(q("new", "within_auc", "tdcme").lo, q("new", "within_auc", "tdcme").hi))
 put("GsBaseShare", pct((res["base"]["known"]["all"] - .5) / (total("known") - .5)))
 for v, n in (("e=MailMessage", "Mail"), ("e=Url", "Url"), ("e=CloudLogonSession", "Session"), ("c=Exfiltration", "Exfil")):

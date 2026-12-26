@@ -1,0 +1,39 @@
+{
+ "locked_in": "93d998e",
+ "changed_after_lock": {
+  "src/feat2_values.py": "effects of exactly zero no longer count as negative; stored effects are reused instead of refitted",
+  "scripts/recheck_feat2.py": "stage `more`, same correction",
+  "scripts/feat2_post_lock.py": "new"
+ },
+ "python": "3.12.16",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.1",
+  "scikit-learn": "1.9.1",
+  "xgboost": "3.4.1",
+  "pyarrow": "26.0.1"
+ },
+ "sha256": {
+  "configs/feat2_protocol.json": "35e8c1fd9617a688b1f6be51ae2c403ff7439bcef8ba5d6fe0d4c4393f75673c",
+  "src/feat.py": "7ffdcdcadc39ac8378fd94c9672546a35ea116f3b057ec7531865fc3bf07e586",
+  "src/feat2.py": "6ac986c65a121d5104f5bcd2d39cbcb4b1869ab0209ff083dd68438533930bc2",
+  "src/feat2_labs.py": "139d5c8c34b81fd81cdf445d9e2758353ba48f6cd92f4d8af524866f6be472b7",
+  "src/feat2_report.py": "1d694b7168d4f8b98bfd381b26c95d7240676496592bc042ae57826ea2007cf1",
+  "src/feat2_values.py": "4c76d3d470a4b16e3d3c9e121b82164e20ef3c43289ab95ebf6b820921b20cc2",
+  "src/feat_data.py": "7bb7b17068ac2ef1689328f1b3d58cd4d028398c32442c92168e5fcb0ddc08de",
+  "src/feat_report.py": "287319772fcc95733923928c6b9c39cb9c5a59109a3e22f77ce1de76bee13ac8",
+  "src/feat_sets.py": "79224bd85cb245b1d7787fa5520d3f3b72ab7eec9a71bb6467886a0a098cc9df",
+  "src/orgrisk.py": "5536ad642bf79bdb65bc3d2a350797e62365b38c9a66e8eabe0640044e39cc7a",
+  "src/orgrisk_data.py": "3cffa2287e2e411c80a8bafdaad596169bef898393aee631488c52590666d047",
+  "scripts/recheck_feat2.py": "0b3de0818b4ee2a0a356d3075572df4eab3cfea9c7d68f9aa69edc39d21df8c6",
+  "scripts/feat2_post_lock.py": "bd3e04e4ac274f7f3ac0e26a814478105312df41cd755ec4e39d2ae14f8be28d",
+  "scripts/raid_tables_feat2.py": "1f722530a38043da54e031a5327484166f90fff077d447217020147e7f5bfef5",
+  "results/feat2/dev.json": "a052fece1b984837b752c3e954cacf9e75f4cd358854a50d499470aa649e0aa8",
+  "results/feat2/labs.json": "a78161239d2a75b4558d3c915c7bc456282d58d15b406f56a0d0a3b6373dbb39",
+  "results/feat2/own_bins.json": "dc137b48f54f217e3004a24824290d07e8953837fba1fb8cb41068981ea0c2d4",
+  "results/feat2/post_lock.json": "57b48d093fdf53cd7d0bae6a90aedcaaad35dfe25d80b48b040de51d5d6346a4",
+  "results/feat2/results.json": "6f428dc661c3d05a2a15e2e89fa07165f47143fc08f73c96f03d41f791cb3035",
+  "results/feat2/width.json": "c21d33b75c5955d78c0ff842e7a22de4130f871eacbd9ef0f5a505f546c7678c"
+ }
+}

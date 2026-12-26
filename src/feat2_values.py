@@ -177,7 +177,7 @@ def direction(r):
     if not r.compared_orgs >= 20:
         return "too few organisations"
     for word, s, share in (("towards TP", 1, r.up), ("away from TP", -1, r.down)):
-        if min(s * r.lo, s * r.hi) > 0 and share >= 2 / 3 and r.fits >= 6 and all((r[f"{m}_up"] if s > 0 else 1 - r[f"{m}_up"]) >= 2 / 3 for m in o.MODELS):
+        if min(s * r.lo, s * r.hi) > 0 and share >= 2 / 3 and r.fits >= 6 and all(r[f"{m}_{'up' if s > 0 else 'down'}"] >= 2 / 3 for m in o.MODELS):
             return word
     return "mixed"
 
@@ -252,13 +252,15 @@ if __name__ == "__main__":
                 pd.DataFrame(r).assign(lock=f.fingerprint()).to_parquet(f.WORK / f"{name}_{part}.parquet")
     elif stage == "values":
         seeds = int(sys.argv[3])
-        with Pool(3, init, (part,)) as p:
-            r = pd.DataFrame([x for y in p.imap_unordered(value_job, [(s, e) for s in range(seeds) for e in (0, 1)]) for x in y])
-        r.to_parquet(f.WORK / f"effects_{part}.parquet")
+        effects = f.WORK / f"effects_{part}.parquet"
+        if not effects.exists():
+            with Pool(3, init, (part,)) as p:
+                pd.DataFrame([x for y in p.imap_unordered(value_job, [(s, e) for s in range(seeds) for e in (0, 1)]) for x in y]).to_parquet(effects)
+        r = pd.read_parquet(effects)
         init(part)
         e = r[~r.value.str.startswith("block")].pivot(index=["value", "seed", "direction"], columns="model", values="effect").dropna()  # fits in which all three models can judge the value
         g = e.groupby("value")
-        t = inside(D).merge(pd.concat([g.mean(), g.agg(lambda z: (z > 0).mean()).add_suffix("_up"), g.size().rename("fits")], axis=1).reset_index(), on="value", how="left")
+        t = inside(D).merge(pd.concat([g.mean(), g.agg(lambda z: (z > 0).mean()).add_suffix("_up"), g.agg(lambda z: (z < 0).mean()).add_suffix("_down"), g.size().rename("fits")], axis=1).reset_index(), on="value", how="left")
         t["direction"] = t.apply(direction, axis=1)
         out = dict(lock=f.fingerprint(), values=json.loads(t.to_json(orient="records")), overlap=overlap(D), cases=cases(D), blocks=r[r.value.str.startswith("block")].groupby("value").effect.mean().to_dict())
         (f.WORK / f"values_{part}.json").write_text(json.dumps(out, indent=1) + "\n")

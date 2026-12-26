@@ -108,3 +108,9 @@ def test_deleted_groups_are_those_of_the_earlier_studies():
     jack = (f1.o.unit("orgrisk-jack", real) * f1.GROUPS).astype(int)[d.org]
     left = f1.Incidents("dev", drop=3)
     assert set(d.key[jack != 3]) == set(left.key)
+
+
+def test_a_value_the_trees_ignore_has_no_direction():
+    r = pd.Series(dict(compared_orgs=50, fits=10, lo=-.2, hi=-.1, up=.1, down=.9) | {f"{m}_{k}": v for m in f1.o.MODELS for k, v in (("up", 0.), ("down", 1.))})
+    assert fv.direction(r) == "away from TP"
+    assert fv.direction(r.where(r.index != "xgb_down", 0.)) == "mixed"  # neither up nor down: effect exactly zero

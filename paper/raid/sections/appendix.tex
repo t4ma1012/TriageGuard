@@ -23,7 +23,7 @@ Table~\ref{tab:models} gives the shares by model, inside new organisations with 
 \end{table}
 
 \begin{table}[!htbp]
-\caption{AUC of a column alone at known and new organisations, and three parts that add up to the loss, with pointwise 95\% intervals. A part is the mean over the six orders in which the parts can be switched. TP rates only: AUC at known organisations if every training grade is replaced by the TP rate of its organisation.}
+\caption{AUC of a column alone at known and new organisations, and three parts that add up to the loss, with pointwise 95\% intervals. A part is the mean over the six orders in which the parts can be switched, and \emph{orders} gives the range over them. TP rates only: AUC at known organisations if every training grade is replaced by the TP rate of its organisation.}
 \label{tab:parts}
 \centering
 \setlength{\tabcolsep}{3pt}
@@ -40,7 +40,7 @@ Table~\ref{tab:models} gives the shares by model, inside new organisations with 
 
 \section{Direction of Readable Values}
 \label{app:values}
-Table~\ref{tab:allvalues} lists all values with a direction, then the six most frequent mixed ones. For SVM and LR the sign is that of the coefficient. For XGB it is the mean TreeSHAP contribution where the value is present minus where it is absent. A sign is shown if at least two thirds of the ten fits agree.
+Table~\ref{tab:allvalues} lists all values with a direction, then the six most frequent mixed ones. For SVM and LR the sign is that of the coefficient. For XGB it is the mean TreeSHAP contribution where the value is present minus where it is absent. A sign is shown if at least two thirds of the fits agree in which all three models can judge the value (at least six of ten). An effect of exactly zero, which occurs when the trees do not use a value, counts for neither side.
 
 \begin{table}[!htbp]
 \caption{Readable values and their direction on confirm organisations. Up and down: share of the compared organisations in which the TP share is higher or lower with the value. Models: signs for SVM, LR and XGB.}

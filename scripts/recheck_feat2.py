@@ -197,7 +197,7 @@ def full(a):
                     cnt += (on * w).sum(0)
                 ok = [j for j in readable if 0 < cnt[j] < len(new)]
                 effect = {label[j]: h[0, j] / cnt[j] - (tot[j] - h[0, j]) / (len(new) - cnt[j]) for j in ok}
-            signs += [dict(value=v, model=model, seed=seed, direction=direction, up=e > 0) for v, e in effect.items()]
+            signs += [dict(value=v, model=model, seed=seed, direction=direction, sign=float(np.sign(e))) for v, e in effect.items()]
             if seed == 0:
                 story[direction, model] = f, col, z
     if seed == 0 and s == "tdcme":
@@ -265,13 +265,14 @@ def more():
             z = R["ranks"][w][COLS[c]]
             for name, v in (("rank", 1 + sum(a > s[c] for a in s.values())), ("lowest", 1 + above), ("highest", 5 - below)):
                 check("rank", (w, c, name), v, z[name], 0)
-    t = pd.DataFrame([r for g in got for r in g[1]]).pivot(index=["value", "seed", "direction"], columns="model", values="up").dropna().astype(float).groupby("value")
-    up, n = t.mean(), t.size()
+    t = pd.DataFrame([r for g in got for r in g[1]]).pivot(index=["value", "seed", "direction"], columns="model", values="sign").dropna().groupby("value")
+    share, n = {"up": t.agg(lambda z: (z > 0).mean()), "down": t.agg(lambda z: (z < 0).mean())}, t.size()
     for q in R["values"]:
         if q.get("fits"):
             check("value: fits", q["value"], n[q["value"]], q["fits"], 0)
             for m in ("svm", "lr", "xgb"):
-                check("value: share of fits up", (q["value"], m), up[m][q["value"]], q[f"{m}_up"], .1001 if m != "xgb" else 1e-9)  # a linear weight near zero may flip in one of ten fits
+                for k in share:
+                    check(f"value: share of fits {k}", (q["value"], m), share[k][m][q["value"]], q[f"{m}_{k}"], 1 / q["fits"] + 1e-9 if m != "xgb" else 1e-9)  # a linear weight near zero may flip in one fit
     for r in [r for g in got for r in g[2]]:
         q = R["cases"][r["case"]][r["who"]]
         z = q if r["model"] == "xgb" else q[r["model"]]
@@ -455,7 +456,7 @@ def rest():
     for q in R["values"]:
         rule = q.get("compared_orgs", 0) >= 20 and q.get("fits") and q["fits"] >= 6
         for word, s, share in (("towards TP", 1, "up"), ("away from TP", -1, "down")):
-            ok = rule and min(s * q["lo"], s * q["hi"]) > 0 and q[share] >= 2 / 3 and all((q[f"{m}_up"] if s > 0 else 1 - q[f"{m}_up"]) >= 2 / 3 for m in ("svm", "lr", "xgb"))
+            ok = rule and min(s * q["lo"], s * q["hi"]) > 0 and q[share] >= 2 / 3 and all(q[f"{m}_{share}"] >= 2 / 3 for m in ("svm", "lr", "xgb"))
             check("value: direction rule", (q["value"], word), bool(ok), q["direction"] == word, 0)
     z = mats["dt"].copy()
     z.data = np.expm1(z.data)

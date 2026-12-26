@@ -383,3 +383,10 @@
 | 12-26 10:27 | GPT:codex | -m gpt-6.2-sol -c model_reasoning_effort=high -s read-only "$(cat $S/sol1.txt)" < /dev/null > $S/sol1.md 2> $… |  |
 | 12-26 10:28 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' p='scripts/recheck_feat2.py'; s=open(p).rea… |  |
 | 12-26 10:28 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' p='scripts/recheck_feat2.py'; s=open(p).rea… |  |
+| 12-26 10:32 | GPT:codex | ` phải kèm `< /dev/null`. '''+t[i:]) E git add -A docs scripts results/feat2 paper/raid && git status --short… |  |
+| 12-26 10:34 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; tail -2 data/interim/feat2/recheck_confirm_more.log / cut -… |  |
+| 12-26 10:35 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' def edit(p,*ab): s=open(p).read() for a,b i… |  |
+| 12-26 10:40 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; W=data/interim/feat2; grep -c FAIL $W/recheck_confirm_more.… |  |
+| 12-26 10:40 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; W=data/interim/feat2; grep FAIL $W/recheck_confirm_more.log… |  |
+| 12-26 10:40 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' p='scripts/recheck_feat2.py'; s=open(p).rea… |  |
+| 12-26 10:42 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk python3 - <<'E' from pathlib import Path S=Path('paper/raid/… |  |
