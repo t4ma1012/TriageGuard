@@ -39,3 +39,13 @@ Because title and detector repeat each other, leaving out one of them may look h
 \setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{\input{tables/feat2_measures}}
 \end{table}
+
+Table~\ref{tab:gap} compares the two measures directly. At new organisations every interval includes zero. At known organisations the pooled AUC gives more to the detector and to both columns together in both parts of the data, while the gain of five over three columns is about the same on the confirm organisations.
+
+\begin{table}[!htbp]
+\caption{Share or gain in the AUC inside organisations minus the same in the pooled AUC, with paired pointwise 95\% intervals from the stored refits. Descriptive; point estimates were known when the list was fixed. With a Bonferroni correction over the four rows, the intervals at new organisations include zero all the more.}
+\label{tab:gap}
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tables/feat5_gap}}
+\end{table}

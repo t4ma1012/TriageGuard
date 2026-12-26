@@ -20,7 +20,7 @@ from src.feat4_report import mean_ci
 
 WORK, OUT = Path("data/interim/feat5"), Path("results/feat5")
 INFO = ("others", "own")
-P = ["p5", "p10", "p20"]
+P = ["p5", "p10", "p20", "tenth"]
 D = None
 
 
