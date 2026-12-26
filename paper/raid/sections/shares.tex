@@ -31,6 +31,9 @@ On title and detector, yes (Table~\ref{tab:measures}, Appendix~\ref{app:shares})
 
 On the category the measures disagree. At new organisations shuffling it costs as much (\GsCategoryShufNew{}) as shuffling the entity type (\GsEntityShufNew{}), whereas leaving it out and refitting costs \GsCategoryOutNew{} against \GsEntityOutNew{}. The three model families give the same picture, with a larger share for the entity type in the boosted trees (Appendix~\ref{app:shares}). So does a split by time, in which the models train on earlier and are tested on later incidents.
 
+\paragraph{Inside organisations.}
+An analyst ranks incidents of one organisation, where its TP rate does not help. We therefore also average the AUC inside organisations with at least five incidents of each class. This measure was secondary in our plan, and its intervals are pointwise. It falls from \GsWithinKnown{} at known to \GsWithinNew{} \GsWithinNewCI{} at new organisations. The title loses \GsTitleWithinLoss{} \GsTitleWithinLossCI{} of its share and the detector \GsDetectorWithinLoss{} \GsDetectorWithinLossCI{}. At new organisations detector (\GsDetectorWithin{}), entity type (\GsEntityWithin{}) and title (\GsTitleWithin{}) contribute about equally, and the intervals of all five shares lie above zero (Appendix~\ref{app:shares}). The entity type alone, which equals all five columns over all incidents (\GsEntityAloneNew{}), reaches only \GsEntityAloneWithin{} here. The two measures thus give different advice: title and detector codes are not worthless at a new customer.
+
 \subsection{Which values push a score, and in which direction?}
 
 \begin{table}[!htbp]

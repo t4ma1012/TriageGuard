@@ -1,4 +1,29 @@
-# RAID-paper: kết quả (cập nhật đợt 4, 2026-12-26)
+# RAID-paper: kết quả (cập nhật đợt 5, 2026-12-26)
+
+## Đợt 5: tổ chức mới có vài nhãn của chính mình thì sao
+**Chưa xác nhận.** Mọi số ở mục này lấy từ 30% tổ chức phát triển. Cổng khả thi đặt trước đã trượt ở một trong bốn đại lượng, nên tôi dừng và không chạy 70% tổ chức xác nhận. Có chạy tiếp hay không là câu 21 trong `docs/CAU_HOI.md`; Codex Astra khuyên dừng. Số ở `results/feat3/dev.json`. Giải thích và hỏi đáp: `docs/GIAI_THICH/2026-12-26-raid-feature-3.md`.
+
+| k = số ca đầu tiên đã có nhãn | 0 | 5 | 10 | 20 | 50 |
+|---|---|---|---|---|---|
+| **AUC gộp mọi ca**, mô hình + nhãn riêng | 0,602 | 0,870 | 0,900 | 0,931 | 0,947 |
+| AUC gộp, mô hình + chỉ số lượng TP trong k ca | 0,602 | 0,828 | 0,847 | 0,886 | 0,909 |
+| **AUC trong nội bộ tổ chức**, mô hình + nhãn riêng | 0,685 | 0,745 | 0,764 | 0,783 | 0,803 |
+| AUC nội bộ, mô hình + chỉ số lượng TP | 0,685 | 0,685 | 0,685 | 0,685 | 0,685 |
+
+| Bốn đại lượng chính, k = 20 | Ước lượng | Khoảng đồng thời 95% | Đọc là |
+|---|---|---|---|
+| Phần tăng nhờ chỉnh theo số TP (gộp) | 0,284 | [0,084; 0,483] | tăng |
+| Giá trị của cột thêm vào đó (gộp) | 0,045 | [−0,011; 0,101] | không kết luận được |
+| Riêng việc ghép nhãn với giá trị (gộp) | 0,044 | [−0,004; 0,092] | không kết luận được |
+| Phần tăng trong nội bộ tổ chức | 0,099 | [0,062; 0,136] | tăng |
+
+- **Ý chính:** khoảng 86% mức tăng của AUC gộp đến từ việc biết tổ chức nào hay có TP. Đó **không phải** là feature hồi phục. Chỉ tỉ lệ TP của 20 ca, không cần mô hình, đã đạt 0,863.
+- **Trong nội bộ tổ chức** thì giá trị của cột có giúp, nhưng chưa xếp hạng được cột nào giúp nhiều nhất.
+- **Chỉ học từ 20 nhãn của chính nó** gần như ngang mô hình toàn cục khi tính gộp (chênh 0,003 [−0,007; 0,014]) và kém hơn trong nội bộ (0,032 [0,015; 0,048]).
+- **Lệch mẫu:** chỉ đo được 460 trên 1.797 tổ chức (26%), là các tổ chức lớn: trung vị 171 ca so với 8. Năm tổ chức giữ 40% số TP.
+- **Không trả lời được "cần bao nhiêu nhãn":** k nhỏ cũng là nhãn cũ hơn, mô hình học cả dữ liệu tương lai của tổ chức khác, và giả định có nhãn ngay.
+- **Tính lại bằng bản viết thứ hai:** hai lượt trên phần phát triển, 36.450 và 40.216 phép kiểm, 0 chỗ vượt dung sai, có học lại đủ 20 lần bỏ nhóm cho bốn đại lượng chính. Dung sai của từng lượt học tuyến tính đã nới từ 0,01 lên 0,02 sau khi thấy 4 lượt SVM lệch 0,011 đến 0,013 (do bộ giải dừng sớm); số trung bình lệch dưới 0,001. Chi tiết `results/feat3/provenance.json`
+- **Codex Astra chấm cả bài: 5/10, Weak Reject** (dưới mốc 6/10). Người chấm khác đợt 4 (Sol, 6/10) nên hai điểm không so trực tiếp được. Đã sửa theo nhận xét, chưa chấm lại. `docs/critiques/feat3-paper-astra.md`
 
 ## Đợt 4: feature nào quyết định, và còn quyết định ở tổ chức mới không
 Bài đã viết lại quanh câu hỏi này; phần ngưỡng tự đóng của các đợt trước thành một mục riêng và phụ lục. Kế hoạch `configs/feat2_protocol.json`, khóa ở commit `93d998e` trước khi chạy trên 70% tổ chức xác nhận (GUIDE và các tổ chức này đã dùng ở đợt trước, nên không gọi là dữ liệu chưa thấy). Số ở `results/feat2/`. Giải thích và hỏi đáp: `docs/GIAI_THICH/2026-12-26-raid-feature-2.md`.

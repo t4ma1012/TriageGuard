@@ -438,3 +438,12 @@
 | 12-26 17:48 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; python3 - <<'E' P='paper/raid/sections/' def ed(f,pairs): s… |  |
 | 12-26 17:49 | claude | python3 - <<'E' p='paper/raid/sections/appendix.tex';t=open(p).read() i=t.index("\\label{app:sets}\n")+len("\… |  |
 | 12-26 17:49 | claude | sed -i 's/to have a 95\\% interval of at most/to have a simultaneous 95\\% interval of at most/' paper/raid/s… |  |
+| 12-26 17:56 | claude | timeout 30 orca orchestration check; git add -A docs results/feat3 src scripts tests configs paper/raid && gi… |  |
+| 12-26 17:57 | GPT:codex | --skip-git-repo-check -s read-only -m gpt-6.3-astra -c model_reasoning_effort=high -o $S/r${i}_out.md "$(cat … |  |
+| 12-26 18:01 | claude | S=/tmp/claude-1000/s/439803434253/scratchpad; cp $S/r1_out.md docs/critiques/feat3-results-astra.md; cp $S/r2… |  |
+| 12-26 18:02 | claude | python3 - <<'E' import re P='paper/raid/' def ed(f,pairs): s=open(f).read() for a,b in pairs: assert s.count(… |  |
+| 12-26 18:02 | claude | grep -n "^1[0-9]\.\/^[0-9]\.\/^##" docs/CAU_HOI.md / cut -c1-170; python3 - <<'E' p='docs/CAU_HOI.md';s=open(… |  |
+| 12-26 18:12 | claude | tail -2 data/interim/feat3/dev.log; python3 - <<'E' import re p='docs/CAU_HOI.md';s=open(p).read() i=s.index(… |  |
+| 12-26 18:13 | claude | python3 - <<'E' p='paper/raid/sections/appendix.tex';s=open(p).read() a="A second implementation refitted all… |  |
+| 12-26 18:25 | claude | cp /tmp/claude-1000/s/439803434253/scratchpad/example.py scripts/feat3_example.py sed -i '1s/^.*$/"""One orga… |  |
+| 12-26 18:25 | claude | pdftotext -f 13 -l 15 -layout paper/raid/main.pdf - / cut -c1-110 / sed -n '/Discussion/,/References/p'; pdft… |  |

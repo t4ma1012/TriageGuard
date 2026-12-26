@@ -1,0 +1,43 @@
+{
+ "status": "development organisations only; protocol never locked; nothing run on the confirm organisations except loading them once to measure memory",
+ "gate_set_in": "d72a755",
+ "python": "3.12.16",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.1",
+  "scikit-learn": "1.9.1",
+  "xgboost": "3.4.1",
+  "pyarrow": "26.0.1"
+ },
+ "recheck": {
+  "dev": {
+   "checks": 36450,
+   "beyond_tolerance": 0,
+   "note": "all runs without deletions, all averages, alert groups rebuilt from raw rows"
+  },
+  "dev jack": {
+   "checks": 40216,
+   "beyond_tolerance": 0,
+   "largest_single_fit_difference": 0.0064,
+   "note": "20 deletions refitted for the four main quantities"
+  },
+  "tolerance": "single linear fits .02 (.04 inside organisations), raised from .01 on development data after four SVM fits differed by .011 to .013; averages .002; main quantities .001"
+ },
+ "sha256": {
+  "configs/feat3_protocol_draft.json": "892e90ff484a97fd63caf78a3443f1f7e1e49eaddd84ee5f818a270584a5abc3",
+  "src/feat3.py": "f9072f315f3f2da8ec074d86a809100f9b427766bb799d905f8164a20e608afb",
+  "src/feat3_report.py": "630f75c0f8656db3d0362371f096029859467d057886bfeb0e02d230f5c49202",
+  "src/feat3_checks.py": "4e818b1176eef73da77d077e3c7f76db525a023c454beddadbaa84126fc1e8d2",
+  "src/feat2.py": "6ac986c65a121d5104f5bcd2d39cbcb4b1869ab0209ff083dd68438533930bc2",
+  "src/feat.py": "7ffdcdcadc39ac8378fd94c9672546a35ea116f3b057ec7531865fc3bf07e586",
+  "src/orgrisk.py": "5536ad642bf79bdb65bc3d2a350797e62365b38c9a66e8eabe0640044e39cc7a",
+  "scripts/recheck_feat3.py": "19aa210dd3cee20dc9e8132749d488202f6dc8d102828035a3ec197a365dc7cc",
+  "scripts/raid_tables_feat3.py": "73908357ecc907804ad59810afce1e540365e2d29a1fae2048ebe848b2cef57c",
+  "results/feat3/checks_dev.json": "9025bda191bca5355c91b62b8364b10841359226b23891152b4f84055722e035",
+  "results/feat3/dev.json": "aafa533b6997a18b10997c9e5a1a881cb3f6bc2af365a1b74edd6dab20d45190",
+  "results/feat3/feasibility_dev.json": "9df8e05227d59819a665eec194a8093d0158ebf2b756bd849cc77cf8734f811d",
+  "results/feat3/tune.json": "bc55d943f024db9ee8d3926df451f3214aecfe28741c652b15d0f0126ec2dfc1",
+  "results/feat3/width.json": "98074b082d25f78dc911093925264a59dbc99342d12f9a3acd5870b8ad625b97"
+ }
+}

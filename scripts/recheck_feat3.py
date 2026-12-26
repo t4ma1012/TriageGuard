@@ -43,6 +43,27 @@ def start():
             FIRST[g], TEST[g] = head.index.to_numpy(), tail.index.to_numpy()
 
 
+def groups_again():
+    """The alert-sharing groups, rebuilt from the raw rows by spreading the smallest key, and the gap between first and test incidents."""
+    r = r2.pq.read_table(r2.OLD / "wide.parquet", columns=["OrgId", "IncidentId", "AlertId"]).to_pandas()
+    r["key"] = r.OrgId.astype("int64") * 10 ** 8 + r.IncidentId
+    r = r[r.key.isin(INC.key)].drop_duplicates()
+    alert = r.OrgId.astype("int64") * 10 ** 10 + r.AlertId
+    label = r.key.copy()
+    while True:
+        new = label.groupby(alert).transform("min").groupby(r.key).transform("min")
+        if (new == label).all():
+            break
+        label = new
+    mine = label.groupby(r.key).first().reindex(INC.key).to_numpy()
+    pairs = pd.DataFrame(dict(a=mine, b=INC.group)).drop_duplicates()
+    r2.check("alert groups: same partition", "a to b", pairs.a.duplicated().sum(), 0, 0), r2.check("alert groups: same partition", "b to a", pairs.b.duplicated().sum(), 0, 0)
+    seen = alert.groupby(r.key).agg(set)
+    for g in FIRST:
+        head, tail = (set().union(*seen[INC.key[rows[g]]]) for rows in (FIRST, TEST))
+        r2.check("alerts on both sides", g, len(head & tail), 0, 0)
+
+
 def mode(z, off, y):
     """Penalised logistic coefficients (unit prior) by Newton's method in the space of the columns."""
     b, step = np.zeros(z.shape[1]), 1.
@@ -207,6 +228,8 @@ if __name__ == "__main__":
         mine = pd.DataFrame([r for x in p.imap_unordered(one, [(k, s, g) for g in drops for s in sorted(subsets, key=len, reverse=True) for k in range(first.seed.max() + 1)]) for r in x])
     mine.to_parquet(NEW / f"recheck_{PART}_{'jack' if JACK else DROP}.parquet")
     compare(mine, first)
+    if not JACK:
+        groups_again()
     if JACK:
         whole = family(pd.read_parquet(NEW / f"recheck_{PART}_-1.parquet"))
         each = pd.DataFrame([family(mine[mine["drop"] == g]) for g in range(20)])
@@ -248,5 +271,5 @@ if __name__ == "__main__":
                 r2.check("order of gains", (m, name), 1 + sum(a < 0 for a, b in gap.values()), want[name]["rank"], 0)
         assert len(again) == len(R["quantities"])
     print({k: float(f"{v:.2g}") for k, v in r2.worst.items()})
-    print(r2.n_checks, "checks,", r2.bad, "mismatches")
+    print(r2.n_checks, "checks,", r2.bad, "beyond tolerance")
     sys.exit(r2.bad > 0)

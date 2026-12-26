@@ -174,6 +174,10 @@ for w in ("known", "new"):
     put(f"GsOwnAdded{W}", dec(r.estimate)), put(f"GsOwnAdded{W}CI", ci(r.lo, r.hi)), put(f"GsOwnAlone{W}", dec(q(w, "auc", "o").estimate))
     r = q(w, "auc", "o")
     put(f"GsOwnAlone{W}CI", ci(r.lo, r.hi))
+for c, n in SHORT.items():
+    r = q("loss", "within", c)
+    put(f"Gs{n}WithinLoss", dec(r.estimate)), put(f"Gs{n}WithinLossCI", ci(r.lo, r.hi))
+put("GsEntityAloneWithin", dec(q("new", "within_auc", "e").estimate))
 put("GsEntityBaseNew", dec(res["base"]["new"]["EntityType"]))
 for item, n in (("e", "EntityAlone"), ("cme", "NoCodes"), ("td", "CodesOnly"), ("t", "TitleAlone"), ("d", "DetectorAlone")):
     for w in ("known", "new"):

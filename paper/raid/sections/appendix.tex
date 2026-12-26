@@ -59,7 +59,7 @@ One feature departs from the protocol: the count of earlier alerts lacks the pro
 
 \section{Grades of a New Organisation: All Arms}
 \label{app:labels}
-All numbers of this section come from development organisations (Sect.~\ref{sec:labels}). The prior variances of the correction were chosen on the same organisations, one pair per arm, so the absolute AUCs may be slightly optimistic. Table~\ref{tab:labelarms} lists every arm. The two indented rows see the values of the $k$ incidents but not which of them were TPs. Inside organisations they fall below the global model, since they attach the rate to whatever values occurred. The AUCs of \LcOrgs{} organisations rest on few large ones: their TPs are as concentrated as those of \LcEff{} organisations of equal size, and \LcBoth{} organisations have five test incidents of each class. An organisation needed a median of \LcDaysTwenty{} days for its first 20 incidents and \LcDaysFifty{} for 50. In \LcNoTpFive{}\% of the organisations none of the first five incidents was a TP. Scoring every organisation by the TP rate of its own \emph{test} incidents, the most that a rate can give, yields AUC \LcCeiling{}.
+All numbers of this section come from development organisations (Sect.~\ref{sec:labels}). The prior variances of the correction were chosen on the same organisations, one pair per arm. The bias from this choice was not measured, so all intervals are exploratory. Table~\ref{tab:labelarms} lists every arm. The two indented rows see the values of the $k$ incidents but not which of them were TPs. Inside organisations the row with the rate lies above the global model at $k=5$ and below it from $k=10$ on, and the shuffled row is below it throughout. The AUCs of \LcOrgs{} organisations rest on few large ones: their TPs are as concentrated as those of \LcEff{} organisations of equal size, and \LcBoth{} organisations have five test incidents of each class. An organisation needed a median of \LcDaysTwenty{} days for its first 20 incidents and \LcDaysFifty{} for 50. In \LcNoTpFive{}\% of the organisations none of the first five incidents was a TP. Scoring every organisation by the TP rate of its own \emph{test} incidents, the most that a rate can give, yields AUC \LcCeiling{}. The TP rate of the first $k$ incidents alone, without any model, reaches \LcRateOnlyFive{}, \LcRateOnlyTen{}, \LcRateOnlyTwenty{} and \LcRateOnlyFifty{}.
 
 \begin{table}[!htbp]
 \caption{AUC at new organisations after $k$ graded incidents of their own, with pointwise 95\% intervals. Development organisations.}
@@ -69,10 +69,10 @@ All numbers of this section come from development organisations (Sect.~\ref{sec:
 \resizebox{\linewidth}{!}{\input{tables/feat3_arms}}
 \end{table}
 
-Table~\ref{tab:labelshares} divides what the values add to the TP rate among the columns, by Shapley values of the difference between the two arms. Table~\ref{tab:labelchecks} repeats the main arms with one more day between the 50th incident and the test, and with all organisations of more than 20 incidents. A second implementation refitted all runs without deletions and the main runs with each of the 20 groups deleted, and reproduced the four main quantities and their verdicts.
+Table~\ref{tab:labelshares} divides the difference between the full correction and the intercept alone among the columns by Shapley values. The two arms also differ in the variance of their intercept (10 and 30), so these parts describe two methods; only the comparison with the row of replaced grades isolates the pairing of grades and values. Table~\ref{tab:labelchecks} repeats the main arms with at least 24 hours instead of one between the 50th incident and the test, and with all organisations of more than 20 incidents. A second implementation refitted all runs without deletions and, for the four main quantities, the runs with each of the 20 groups deleted. It rebuilt the alert-sharing groups from the raw rows. No number was beyond its tolerance and all four verdicts agreed. The averages differed by less than .001 and single linear fits by at most .0064 in AUC. An earlier check of one deletion had shown four SVM fits that differed by .011 to .013, and we had then raised the tolerance for single linear fits from .01 to .02 (.04 inside organisations), because the default solver stops early.
 
 \begin{table}[!htbp]
-\caption{Which columns carry what the values add to the local TP rate, with pointwise 95\% intervals. Development organisations.}
+\caption{Which columns carry the difference between the full correction and the intercept alone, with pointwise 95\% intervals. Development organisations.}
 \label{tab:labelshares}
 \centering
 \setlength{\tabcolsep}{3pt}
@@ -104,6 +104,9 @@ Table~\ref{tab:allvalues} lists all values with a direction, then the six most f
 
 \section{All Column Sets}
 \label{app:sets}
+\paragraph{Changing the columns does not remove the problem.}
+With each of \FtSets{} sets of columns, new organisations exceeded the budget more often (\FtNewMin{}--\FtNewMax{}\% of splits) than the same organisations (at most \FtSameMax{}\%). The one contrast that was tested, leaving out the detector, was inconclusive: \FtOver{} points \FtOverCI{} in over-budget splits and \FtClosed{} points \FtClosedCI{} in closure.
+
 After permuting the scores of TPs across organisations, the over-budget figure for new organisations falls to \FtShufMin{}--\FtShufMax{}\%. The permutation also breaks up groups of linked incidents, so this points to clustered TP scores without separating the two levels. Fewer over-budget splits can also just mean that less is closed: with the title alone, \FtTitleOnlyNew{}\% of splits exceed the budget, but only \FtTitleOnlyClosed{}\% of incidents are closed, against \FtFullClosed{}\% with all five columns.
 
 Table~\ref{tab:sets} lists all \FtSets{} column sets of Sect.~\ref{sec:threshold}. No set contains the last verdict, the suspicion level, the evidence role or the action fields.

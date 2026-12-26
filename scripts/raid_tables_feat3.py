@@ -29,7 +29,7 @@ def dec(x, d=3):
 
 
 def ci(r):
-    return "[" + ", ".join(dec(x, 3 if round(x, 3) else 4) for x in (r.lo, r.hi)) + "]"
+    return "[" + ", ".join(dec(x, next((d for d in range(3, 8) if round(x, d)), 3)) for x in (r.lo, r.hi)) + "]"
 
 
 def put(name, value):
@@ -45,7 +45,7 @@ def table(name, head, rows, spec, over=""):
 value = lambda m, arm, k: Q.loc[(m, k, "value", "tdcme") if arm == "full" or not k else (m, k, "arm", arm)]  # noqa: E731
 
 # appendix: every arm at every k, then who carries the part beyond the TP rate
-ARMS = [("full", "Global model, local grades"), ("level", "Global model, local TP rate"), ("rate", "\\quad each grade replaced by the rate"), ("shuffled", "\\quad grades shuffled"), ("local", "Local grades only"), ("last_t", "Last grade of the title"), ("last_d", "Last grade of the detector")]
+ARMS = [("full", "Global model, local grades"), ("level", "Global model, intercept only (TP count)"), ("rate", "\\quad each grade replaced by the rate"), ("shuffled", "\\quad grades shuffled"), ("local", "Local grades only"), ("last_t", "Last grade of the title"), ("last_d", "Last grade of the detector")]
 rows = []
 for m, title in (("auc", "All incidents together"), ("within", "Inside organisations")):
     rows += (["\\midrule"] if rows else []) + [f"\\multicolumn{{6}}{{l}}{{\\emph{{{title}}}}}"]
@@ -56,17 +56,17 @@ for m, title in (("auc", "All incidents together"), ("within", "Inside organisat
     rows += (["\\midrule"] if rows else []) + [f"\\multicolumn{{6}}{{l}}{{\\emph{{{title}}}}}"]
     rows += [[c, dec(Q.loc[(m, 0, "share", i)].estimate), *(f"{dec(Q.loc[(m, k, 'values_by', i)].estimate)} {ci(Q.loc[(m, k, 'values_by', i)])}" for k in KS)] for i, c in FIVE.items()]
     rows += [["Sum", dec(value(m, "full", 0).estimate - .5), *(dec(Q.loc[(m, k, "gain", "values")].estimate) for k in KS)]]
-table("feat3_shares", ["Column", "Share, $k=0$", *(f"$k={k}$" for k in KS)], rows, "lrrrrr", "& & \\multicolumn{4}{c}{Part of what the values add to the local TP rate} \\\\ \\cmidrule(lr){3-6}")
+table("feat3_shares", ["Column", "Share, $k=0$", *(f"$k={k}$" for k in KS)], rows, "lrrrrr", "& & \\multicolumn{4}{c}{Part of full correction $-$ intercept only} \\\\ \\cmidrule(lr){3-6}")
 rows = []
-for name, title in (("day", "One more day before the test"), ("smaller", "More than 20 incidents")):
+for name, title in (("day", "At least 24 h before the test"), ("smaller", "More than 20 incidents")):
     c = pd.DataFrame(checks[name]["rows"]).set_index(["arm", "k"])
     for m, t in (("auc", "all"), ("within", "inside")):
-        for a, n in (("full", "local grades"), ("level", "TP rate")):
+        for a, n in (("full", "local grades"), ("level", "intercept only")):
             rows.append([title if (m, a) == ("auc", "full") else "", t, n, dec(c[m]["full", 0]), *(dec(c[m][a, k]) if (a, k) in c.index else "--" for k in KS)])
 table("feat3_checks", ["Check", "AUC", "Model gets", "0", *map(str, KS)], rows, "lllrrrrr")
 
 # figure
-SHOW = [("full", "#1f4e9e", "o", "-", "model + local grades"), ("level", "#c8501e", "s", "--", "model + local TP rate"), ("local", "#1a9e78", "^", "-.", "local grades only"), ("last_d", "#8a5cd0", "D", ":", "last grade of the detector")]
+SHOW = [("full", "#1f4e9e", "o", "-", "model + local grades"), ("level", "#c8501e", "s", "--", "model + intercept (TP count)"), ("local", "#1a9e78", "^", "-.", "local grades only"), ("last_d", "#8a5cd0", "D", ":", "last grade of the detector")]
 fig, axes = plt.subplots(1, 2, figsize=(6., 1.8), sharex=True)
 x = {k: i for i, k in enumerate((0, *KS))}
 for ax, m, title in zip(axes, ("auc", "within"), ("AUC over all incidents", "Mean AUC inside organisations"), strict=True):
@@ -112,6 +112,8 @@ put("LcRateShare", f"{100 * F.estimate['auc', 'level'] / Q.loc[('auc', MAIN, 'ga
 put("LcOrgs", size["tested"]), put("LcInc", f"{size['test_incidents']:,}"), put("LcTp", f"{size['test_tp']:,}"), put("LcBoth", size["five_of_each"]), put("LcMedian", f"{size['median_size_tested']:.0f}"), put("LcMedianAll", f"{size['median_size_all']:.0f}")
 put("LcOrgShare", f"{100 * size['tested'] / size['organisations']:.0f}"), put("LcIncShare", f"{100 * size['test_incidents'] / size['incidents']:.0f}"), put("LcEff", f"{size['effective_tp_organisations']:.0f}")
 put("LcDaysTwenty", f"{size['per_k']['20']['days'][1]:.1f}"), put("LcDaysFifty", f"{size['per_k']['50']['days'][1]:.1f}"), put("LcNoTpFive", f"{100 * size['per_k']['5']['no_tp']:.0f}"), put("LcCeiling", dec(checks["ceiling"]))
+for k in KS:
+    put(f"LcRateOnly{WORD[k]}", dec(.5 + Q.loc[("auc", k, "share", "rate alone")].estimate))
 gate = [r["half_width"] for r in load("width")["rows"] if r["shrink"] == .65]
 put("LcGateWorst", dec(max(gate), 2)), put("LcGateOthers", dec(sorted(gate)[-2], 2))
 put("LcMetLast", f"{100 * res['met'][f'last_d_{MAIN}']:.0f}")

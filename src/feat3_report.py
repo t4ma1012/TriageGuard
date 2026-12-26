@@ -77,7 +77,7 @@ def report(part):
     s_, l_, h_ = interval(est[fam], [j[fam] for j in jack], len(fam))
     out = dict(fingerprint=fingerprint(), part=part, main_k=MAIN, within_orgs=raw[-1].groupby("direction").within_orgs.mean().tolist(),
                met={f"{a}_{k}": x for (a, k), x in raw[-1][raw[-1].arm.str.startswith("last")].groupby(["arm", "k"]).met.mean().items()})
-    out["family"] = [dict(measure=k[0], k=k[1], contrast=k[3], estimate=est[k], se=s_[k], lo=l_[k], hi=h_[k], one_group_deleted=[min(j[k] for j in jack), max(j[k] for j in jack)],
+    out["family"] = [dict(measure=k[0], k=k[1], contrast=k[3], estimate=est[k], se=s_[k], lo=l_[k], hi=h_[k], one_group_deleted=[j[k] for j in jack], fragile=any(j[k] * est[k] <= 0 for j in jack),
                           verdict="above" if l_[k] > 0 else "below" if h_[k] < 0 else "inconclusive") for k in fam]
     _, l20, h20 = interval(est, jack, 20)  # which column gains most: ten pairs, pooled and inside organisations together
     out["order_of_gains"] = {}
