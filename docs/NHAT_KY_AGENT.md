@@ -482,3 +482,17 @@
 | 12-26 18:43 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; D=/tmp/claude-1000/s/130056867679/scratchpad; python3 - <<'… |  |
 | 12-26 18:43 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; cat > docs/GIAI_THICH/2026-12-26-raid-cat-gon.md <<'E' # RA… |  |
 | 12-26 18:43 | claude | git add -A docs paper scripts results && git commit -q -m "RAID round 6 done: Astra review of the shortened p… |  |
+| 12-26 18:43 | claude | sed -i '1s/18:50/18:43/' docs/PROGRESS.md && git add docs && git commit -q -m "RAID round 6: progress log tim… |  |
+| 12-26 19:57 | claude | cd /tmp/claude-1000/s/686173484013/scratchpad/aip; pdftotext aip.pdf raw.txt; python3 - <<'E' import re t=ope… |  |
+| 12-26 19:57 | claude | cd /tmp/claude-1000/s/686173484013/scratchpad/aip; python3 - <<'E' t=open('raw.txt').read() import re for k i… |  |
+| 12-26 19:58 | claude | git branch raid-draft-dot6 b7946c6; git branch --list 'raid*' cat > /tmp/claude-1000/s/686173484013/scratchpa… |  |
+| 12-26 19:58 | GPT:codex | " docs/*.md ~/.claude/skills/lam-viec/SKILL.md / head -8; curl -sL https://www.kaggle.com/api/v1/datasets/vie… |  |
+| 12-26 19:58 | claude | curl -sL https://www.kaggle.com/api/v1/datasets/view/microsoft/microsoft-security-incident-prediction / pytho… |  |
+| 12-26 19:58 | claude | export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; PYTHONPATH=. uv run --no-sync python /tmp/claude-1000/s/6861… |  |
+| 12-26 19:59 | claude | cat > configs/feat4_gate.json <<'E' { "status": "Committed after counting keys and queue sizes only. No relat… |  |
+| 12-26 20:00 | claude | cat > scripts/feat2_added.py <<'E' """Four descriptive numbers of configs/feat2_added_protocol.json, on eithe… |  |
+| 12-26 20:00 | claude | python3 - <<'E' p='scripts/feat2_added.py'; s=open(p).read() s=s.replace(''' (f.OUT / ("added.json" if len(ou… |  |
+| 12-26 20:02 | claude | head -2 data/interim/feat4/added_confirm.log / cut -c1-300; python3 - <<'E' import json a=json.load(open('res… |  |
+| 12-26 20:11 | claude | cat >> src/feat4.py <<'E' TEACHERS = ("expert10", "grade") def plan(part): seeds = range(3) if part == "dev" … |  |
+| 12-26 20:12 | claude | cat > configs/feat4_protocol_draft.json <<'E' { "status": "DRAFT, never locked, never run on the confirm queu… |  |
+| 12-26 20:13 | claude | cat > scripts/raid_tables_feat4.py <<'E' """results/feat2/added.json and results/feat4/dev.json -> two tables… |  |

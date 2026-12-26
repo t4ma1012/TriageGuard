@@ -43,3 +43,8 @@
 25. **Có cho tính thêm bốn số trên phần xác nhận không?** Brief cấm nên tôi chưa tính, chỉ có số tương ứng ở phần phát triển: (a) phần TP nằm trong các tổ chức đủ điều kiện; (b) AUC gộp trên đúng nhóm tổ chức đó; (c) khoảng tin cậy khi bỏ cả AlertTitle và DetectorId trong nội bộ; (d) đối chứng xáo nhãn trong nội bộ. Astra coi (b) là lý do từ chối mạnh nhất. (a) và (b) phải mở lại dữ liệu; (c) và (d) chỉ cần đọc kết quả từng lượt đã lưu. Mã đã có cho phần phát triển (chạy dưới một phút), cần sửa nhỏ. *Đề xuất:* cho phép, và bài ghi rõ là thêm sau khi đã thấy số và theo yêu cầu người chấm. Tất cả là mô tả thêm trên thiết kế đợt 4, không dính đến đợt 5.
 26. **Tên bài đổi lần nữa** (thay câu 22): "Which Alert Fields Help to Rank Incidents Inside One Organisation, Known or New?". *Đề xuất:* giữ nếu bạn duyệt câu 24.
 27. **Điểm vẫn 5/10 sau khi cắt.** Bài rõ hơn nhưng tính mới và ý nghĩa vẫn bị chấm thấp (2–3/4 và 2/4). Cắt gọn không bù được việc chỉ có một bộ dữ liệu nhiều tổ chức. *Đề xuất:* nhắm Computers & Security như câu 16; chưa nộp RAID.
+
+## Đợt 7 (2026-12-26)
+
+28. **Có mở nhãn chuyên gia của 345 tổ chức xác nhận không?** Cổng đặt trước đã trượt: nửa khoảng dự kiến 0,056, mức cho phép 0,05. Tôi dừng, chưa chạy gì trên phần này. Phần lớn độ rộng đến từ việc chỉ học trên 154 hàng đợi. Nếu bỏ hiệu chỉnh ba phép so thì khoảng 0,045, nhưng làm vậy sau khi đã thấy số là nới cổng. *Đề xuất:* giữ kết quả ở mức thăm dò, không mở.
+29. **Bài đang dài 17 trang, thêm 2 trang so với đợt 6** (brief cho tối đa 1,5). *Đề xuất:* cắt khoảng nửa trang ở mục 5 hoặc mục 8 trong phiên sau.
