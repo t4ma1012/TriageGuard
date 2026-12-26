@@ -502,3 +502,9 @@
 | 12-26 21:42 | claude | python3 - <<'E' import re B='paper/raid/sections/' def sub(f,*prs): s=open(B+f).read() for a,b in prs: assert… |  |
 | 12-26 21:43 | claude | python3 - <<'E' B='paper/raid/sections/' s=open(B+'inside.tex').read() i=s.index('\\begin{table}[!htbp]\n\\ca… |  |
 | 12-26 21:43 | GPT:codex | --skip-git-repo-check -m gpt-6.3-astra -c model_reasoning_effort=high -s read-only -o out.md "$(cat prompt.tx… |  |
+| 12-26 21:43 | claude | cd /home/t4ma/orca/workspaces/PPHM/raid-org-risk; F=/tmp/claude-1000/s/686173484013/scratchpad/ex.py; python3… |  |
+| 12-26 21:50 | claude | cat > scripts/feat4_matched.py <<'E' """Development only, added after a review: the rarity rule with inverse … |  |
+| 12-26 21:50 | claude | python3 - <<'E' p='scripts/raid_tables_feat4.py'; s=open(p).read() s=s.replace('C, dev, mac = A["confirm"], A… |  |
+| 12-26 21:50 | claude | python3 - <<'E' B='paper/raid/sections/' def cut(f,a,b,new): s=open(B+f).read(); assert s.count(a)==1,(f,a); … |  |
+| 12-26 21:51 | claude | grep -ln "nine" paper/raid/sections/sup_*.tex; sed -i 's/S:sec:single/S:app:single/' paper/raid/sections/insi… |  |
+| 12-26 21:51 | claude | cd /tmp/claude-1000/s/686173484013/scratchpad && /home/t4ma/projects/PPHM/.venv/bin/python -c " from PIL impo… |  |

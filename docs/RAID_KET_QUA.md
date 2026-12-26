@@ -1,4 +1,31 @@
-# RAID-paper: kết quả (cập nhật đợt 6, 2026-12-26)
+# RAID-paper: kết quả (cập nhật đợt 7, 2026-12-26)
+
+## Đợt 7: cột nào đưa đúng ca chuyên gia muốn xem lên đầu
+**Việc A chỉ là thăm dò trên 154 hàng đợi phát triển.** Cổng đặt trước đã trượt (nửa khoảng dự kiến 0,056, cho phép 0,05), nên tôi dừng. Nhãn chuyên gia của 345 tổ chức xác nhận chưa từng được so với cột hay điểm nào. Có mở hay không là câu 28 trong `docs/CAU_HOI.md`. Giải thích, ví dụ một hàng đợi và hỏi đáp: `docs/GIAI_THICH/2026-12-26-raid-nhan-chuyen-gia.md`.
+
+| Cách xếp hàng đợi ở tổ chức chưa gặp | Precision@10 |
+|---|---:|
+| Đoán bừa | 0,071 |
+| Học nhãn TP của khách hàng, năm cột | 0,148 |
+| Học nhãn chuyên gia, chỉ EntityType | 0,379 |
+| Học nhãn chuyên gia, ba cột | 0,547 |
+| Học nhãn chuyên gia, năm cột | 0,576 |
+| Quy tắc hiếm (detector + kỹ thuật), chỉ biết các tổ chức học | 0,546–0,645 |
+| Quy tắc hiếm, được đếm cả ca chưa có nhãn của tổ chức đó | 0,713 |
+
+- **Đọc là:** ca chuyên gia muốn mở trước khác với ca khách hàng chấm TP. Biết trước nhãn TP cũng chỉ đạt 0,108.
+- **AlertTitle và DetectorId:** chưa kết luận được có giúp không, +0,029 [−0,030; 0,088].
+- **Cẩn thận với quy tắc hiếm:** nhãn và quy tắc do cùng một nhóm làm, và lợi thế của nó cần dữ liệu của chính tổ chức đó.
+
+**Việc B: bốn số thêm trên phần xác nhận** (mô tả, danh sách khóa trước khi tính, học lại khớp số cũ hoàn toàn):
+- (a) 20% tổ chức đủ điều kiện chứa 91% số ca TP.
+- (b) Phần Title và Detector thêm vào AUC ở tổ chức mới: −0,004 khi gộp mọi ca, −0,002 khi chỉ giữ tổ chức đủ điều kiện, 0,048 khi chỉ so ca cùng tổ chức, 0,031 khi mỗi tổ chức một phiếu. **Phần phát triển không lặp lại số 0 lúc gộp** (+0,042).
+- (c) Bỏ cả hai cột: AUC nội bộ ở nơi mới giảm 0,031 [0,001; 0,061], ở nơi đã gặp giảm 0,082 [0,047; 0,117].
+- (d) **Bất lợi:** xáo nhãn mà AUC nội bộ vẫn còn 0,631 (đã gặp) và 0,608 (mới), so với 0,724 và 0,647.
+- Chia theo thời gian, phần phát triển: AUC nội bộ 0,723 (đã gặp) và 0,658 (mới).
+
+**Codex Astra chấm: 5/10, Weak Reject.** Không thấy lỗi chép số. Lý do mạnh nhất: trọng tâm chọn sau khi thấy số. Đã sửa theo nhận xét, bản sửa chưa chấm lại. `docs/critiques/feat5-paper-astra.md`
+**Kiểm:** bản tính lại độc lập không còn chỗ lệch (`scripts/recheck_feat4.py`, `scripts/recheck_inside.py`); toàn bộ 177 test đạt, 1 bỏ qua. Bài 17 trang, phần chính kết thúc giữa trang 14.
 
 ## Đợt 6: cắt gọn bài quanh việc xếp hạng trong một tổ chức
 **Trọng tâm này chọn SAU khi thấy số.** AUC nội bộ là đại lượng phụ trong giao thức đợt 4, khoảng từng điểm, không hiệu chỉnh. Đây không phải kiểm định chính, cũng không phải xác nhận. Bạn chưa duyệt hướng này (câu 24 trong `docs/CAU_HOI.md`). Bản cũ còn nguyên ở nhánh `raid-draft-dot5`.

@@ -1,0 +1,62 @@
+{
+ "all organisations d": {
+  "p5": 0.5165568578816185,
+  "p10": 0.5205663021906819,
+  "p20": 0.5799424827519788
+ },
+ "training organisations d, unseen values ignored": {
+  "p5": 0.41240994203436965,
+  "p10": 0.3951830729459749,
+  "p20": 0.4100128102166368
+ },
+ "training organisations d, unseen values as rare as possible": {
+  "p5": 0.45483234519726107,
+  "p10": 0.4715360563165162,
+  "p20": 0.5227968385488023
+ },
+ "all organisations dm": {
+  "p5": 0.7069684146576452,
+  "p10": 0.7134245832824672,
+  "p20": 0.7259186538299098
+ },
+ "training organisations dm, unseen values ignored": {
+  "p5": 0.5646356124740469,
+  "p10": 0.5464375020693627,
+  "p20": 0.5474854140986116
+ },
+ "training organisations dm, unseen values as rare as possible": {
+  "p5": 0.6412390248242312,
+  "p10": 0.6449095227436771,
+  "p20": 0.6775225381720897
+ },
+ "all organisations cme": {
+  "p5": 0.5167052415071752,
+  "p10": 0.5255367016954959,
+  "p20": 0.543261586299603
+ },
+ "training organisations cme, unseen values ignored": {
+  "p5": 0.5070732068751405,
+  "p10": 0.5218208971918765,
+  "p20": 0.5245485147732322
+ },
+ "training organisations cme, unseen values as rare as possible": {
+  "p5": 0.5083719081738419,
+  "p10": 0.5244028390595327,
+  "p20": 0.5337205926953101
+ },
+ "all organisations tdcme": {
+  "p5": 0.5763972991228422,
+  "p10": 0.5920800071578968,
+  "p20": 0.6339684912427962
+ },
+ "training organisations tdcme, unseen values ignored": {
+  "p5": 0.5187377400671793,
+  "p10": 0.518091454966518,
+  "p20": 0.5218824891209297
+ },
+ "training organisations tdcme, unseen values as rare as possible": {
+  "p5": 0.5434058263099407,
+  "p10": 0.5474795412890127,
+  "p20": 0.5917086795875738
+ }
+}

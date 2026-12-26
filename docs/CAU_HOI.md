@@ -46,5 +46,6 @@
 
 ## Đợt 7 (2026-12-26)
 
-28. **Có mở nhãn chuyên gia của 345 tổ chức xác nhận không?** Cổng đặt trước đã trượt: nửa khoảng dự kiến 0,056, mức cho phép 0,05. Tôi dừng, chưa chạy gì trên phần này. Phần lớn độ rộng đến từ việc chỉ học trên 154 hàng đợi. Nếu bỏ hiệu chỉnh ba phép so thì khoảng 0,045, nhưng làm vậy sau khi đã thấy số là nới cổng. *Đề xuất:* giữ kết quả ở mức thăm dò, không mở.
-29. **Bài đang dài 17 trang, thêm 2 trang so với đợt 6** (brief cho tối đa 1,5). *Đề xuất:* cắt khoảng nửa trang ở mục 5 hoặc mục 8 trong phiên sau.
+28. **Có mở nhãn chuyên gia của 345 tổ chức xác nhận không?** Cổng đặt trước đã trượt: nửa khoảng dự kiến 0,056, mức cho phép 0,05. Tôi dừng, chưa chạy gì trên phần này. Phần lớn độ rộng đến từ việc chỉ học trên 154 hàng đợi. Thêm hàng đợi để chấm cũng không đủ. Nếu bỏ hiệu chỉnh ba phép so thì khoảng 0,045, nhưng làm vậy sau khi đã thấy số là nới cổng. Astra cũng khuyên không mở. *Đề xuất:* giữ kết quả ở mức thăm dò, không mở.
+29. **Nộp ở đâu (câu 16, 27)?** Astra vẫn chấm 5/10: Weak Reject cho RAID, Major Revision cho Computers & Security. *Đề xuất:* Computers & Security.
+30. **Có cho làm thêm ba phép Astra gợi ý không?** (a) Khoảng tin cậy cho chính chênh lệch giữa AUC gộp và AUC nội bộ, chỉ đọc các lượt đã lưu; (b) xáo nhãn nhiều lần trên cùng cách chia; (c) thêm "độ hiếm của mã" làm feature cho mô hình, chỉ trên phần phát triển. (a) và (b) đụng phần xác nhận nên tôi chưa làm. *Đề xuất:* làm (a) và (c).
